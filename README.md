@@ -44,3 +44,7 @@ The test fixtures cover route generation, project IDs, bootstrap data, sitemap a
 - [Publishing a project](./docs/add-project.md)
 - [Documentation index](./docs/README.md)
 - [Contributing conventions](./AGENTS.md)
+
+## License
+
+The source code is available under the [MIT License](./LICENSE). Personal content, including biography text, photos, project descriptions and project images, is not covered by that license and remains © Galip Efe Öncü.
