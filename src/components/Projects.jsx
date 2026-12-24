@@ -2,57 +2,41 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { getProjectContent } from '../utils/projectContent';
-import { normalizeProjectArrays } from '../utils/projectData';
+import { readCachedProjects, writeCachedProjects } from '../utils/projectCache';
+import { applyProjectImages } from '../utils/projectImages';
 import { projectPath } from '../utils/projectSlug';
+import { publicProjectService } from '../services/publicProjectService';
 import useSEO from '../hooks/useSEO';
+import { PROJECT_STATUSES, projectStatusView } from '../utils/projectStatus';
 
 // Prefetch Modal chunk on first card hover to eliminate lazy-load delay
 const prefetchModal = () => import('./Modal');
 let modalPrefetched = false;
-const PROJECT_CACHE_KEY = 'galipefe_projects_cache_v1';
 const CATEGORY_KEYS = ['AI/Automation', 'Web', 'Games', 'Tools', 'Other'];
 
 function getCategory(project) {
     return CATEGORY_KEYS.includes(project.category) ? project.category : 'Other';
 }
 
-function readCachedProjects() {
-    if (typeof window === 'undefined') return [];
-    try {
-        const value = window.localStorage.getItem(PROJECT_CACHE_KEY);
-        const projects = value ? JSON.parse(value) : [];
-        return Array.isArray(projects) ? projects.map(normalizeProjectArrays) : [];
-    } catch {
-        return [];
-    }
-}
-
 function StatusBadge({ status }) {
     const { t } = useLanguage();
-    const cls = status === 'Completed' ? 'completed' : status === 'Discontinued' ? 'disc' : 'wip';
-    const label = t(
-        status === 'Completed'
-            ? 'projects.filters.completed'
-            : status === 'Discontinued'
-                ? 'projects.filters.discontinued'
-                : 'projects.filters.wip'
-    );
+    const { className, labelKey } = projectStatusView(status);
     return (
-        <span className={`status ${cls}`}>
+        <span className={`status ${className}`}>
             <span className="led" />
-            {label}
+            {t(labelKey)}
         </span>
     );
 }
 
-function ProjectImage({ project, height = 140, className = '', loading = 'lazy' }) {
-    const [failed, setFailed] = useState(false);
-    if (project.image && !failed) {
+function ProjectImage({ project, height = 140, className = '', loading = 'lazy', onLoadError }) {
+    const [failedImage, setFailedImage] = useState(null);
+    if (project.image && project.image !== failedImage) {
         return (
             <img
                 src={project.image}
                 alt={project.title}
-                onError={() => setFailed(true)}
+                onError={() => { setFailedImage(project.image); onLoadError(project); }}
                 className={className}
                 loading={loading}
                 decoding="async"
@@ -78,10 +62,25 @@ export default function Projects({ initialProjects, onOpenModal }) {
     const [showStaleNotice, setShowStaleNotice] = useState(false);
     const isMounted = useRef(false);
     const projectListRef = useRef(projectList);
+    const recoveredImagesRef = useRef(new Set());
 
-    useEffect(() => {
-        projectListRef.current = projectList;
-    }, [projectList]);
+    const showProjects = useCallback((projects) => {
+        projectListRef.current = projects;
+        writeCachedProjects(projects);
+        if (isMounted.current) setProjectList(projects);
+    }, []);
+
+    const loadImages = useCallback(async (docIds) => {
+        const images = await publicProjectService.getProjectImages(docIds);
+        if (images.size > 0) showProjects(applyProjectImages(projectListRef.current, images));
+    }, [showProjects]);
+
+    // A remembered cover can point at a build file that a later deployment removed.
+    const recoverImage = useCallback((project) => {
+        if (!project.docId || project.image.startsWith('data:') || recoveredImagesRef.current.has(project.docId)) return;
+        recoveredImagesRef.current.add(project.docId);
+        loadImages([project.docId]);
+    }, [loadImages]);
 
     const handleCardMouseEnter = () => {
         if (!modalPrefetched) {
@@ -98,23 +97,13 @@ export default function Projects({ initialProjects, onOpenModal }) {
             setShowStaleNotice(false);
         }
         try {
-            const { projectService } = await import('../services/projectService');
-            const result = await projectService.getProjects();
+            const result = await publicProjectService.getProjects({
+                getKnownProjects: () => [...projectListRef.current, ...readCachedProjects()],
+            });
             if (!isMounted.current) return;
-            if (result.ok && result.projects.length > 0) {
-                setProjectList(result.projects);
-                try {
-                    window.localStorage.setItem(PROJECT_CACHE_KEY, JSON.stringify(result.projects));
-                } catch {
-                    // Caching is a progressive enhancement; Firestore remains the source of truth.
-                }
-            } else if (result.ok) {
-                setProjectList([]);
-                try {
-                    window.localStorage.removeItem(PROJECT_CACHE_KEY);
-                } catch {
-                    // An unavailable cache must not affect the Firestore response.
-                }
+            if (result.ok) {
+                showProjects(result.projects);
+                if (result.pendingImages.length > 0) loadImages(result.pendingImages);
             } else {
                 setLoadError(true);
                 setShowStaleNotice(projectListRef.current.length > 0);
@@ -127,7 +116,7 @@ export default function Projects({ initialProjects, onOpenModal }) {
         } finally {
             if (isMounted.current) setLoading(false);
         }
-    }, []);
+    }, [loadImages, showProjects]);
 
     useEffect(() => {
         isMounted.current = true;
@@ -136,7 +125,7 @@ export default function Projects({ initialProjects, onOpenModal }) {
             if (cachedProjects.length > 0) {
                 projectListRef.current = cachedProjects;
                 setProjectList(cachedProjects);
-                setShowStaleNotice(true);
+                setLoading(false);
             }
         }
         loadProjects();
@@ -148,9 +137,11 @@ export default function Projects({ initialProjects, onOpenModal }) {
         : projectList.filter((project) => getCategory(project) === categoryFilter);
     const filters = [
         { key: 'All', label: t('projects.filters.all'), count: categorizedList.length },
-        { key: 'Completed', label: t('projects.filters.completed'), count: categorizedList.filter(p => p.status === 'Completed').length },
-        { key: 'Work in Progress', label: t('projects.filters.wip'), count: categorizedList.filter(p => p.status === 'Work in Progress').length },
-        { key: 'Discontinued', label: t('projects.filters.discontinued'), count: categorizedList.filter(p => p.status === 'Discontinued').length },
+        ...PROJECT_STATUSES.map((status) => ({
+            key: status,
+            label: t(projectStatusView(status).labelKey),
+            count: categorizedList.filter((project) => project.status === status).length,
+        })),
     ];
 
     const filteredList = filter === 'All' ? categorizedList : categorizedList.filter(p => p.status === filter);
@@ -264,6 +255,7 @@ export default function Projects({ initialProjects, onOpenModal }) {
                                             height="100%" 
                                             className="proj-featured-img" 
                                             loading="eager"
+                                            onLoadError={recoverImage}
                                         />
                                     </div>
 
@@ -354,7 +346,7 @@ export default function Projects({ initialProjects, onOpenModal }) {
                     <div className="projects-grid">
                         {rest.map(p => (
                             <article
-                                key={p.id}
+                                key={p.docId ?? p.id}
                                 className="proj-grid-card"
                                 onMouseEnter={handleCardMouseEnter}
                             >
@@ -363,6 +355,7 @@ export default function Projects({ initialProjects, onOpenModal }) {
                                         project={p} 
                                         height="100%" 
                                         className="proj-grid-img" 
+                                        onLoadError={recoverImage}
                                     />
                                 </div>
                                 <div className="proj-grid-body">

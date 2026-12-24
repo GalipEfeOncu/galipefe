@@ -40,7 +40,7 @@ Ziyaretçiye görünen metinleri JSX içinde `lang === 'tr'` koşuluyla veya yal
 rg -n "old\.key|oldKey" src docs
 ```
 
-İki locale tanımını, bütün `t()` çağrılarını ve varsa `projects.js` içindeki `translationKey` değerini tek değişiklikte güncelleyin. Eski anahtarı kullanım kalmadıktan sonra kaldırın.
+İki locale tanımını, bütün `t()` çağrılarını ve bağlı dokümanları tek değişiklikte güncelleyin. Firestore kayıtlarındaki `translationKey` değişmezdir; onu yeniden adlandırmayın. Eski anahtarı kullanım kalmadıktan sonra kaldırın.
 
 ## Anahtar silmek
 
@@ -59,6 +59,8 @@ Proje vaka metinleri statik çeviri dosyasında tutulmaz. Firestore kayıtların
 - Diziler ve stringler birbirinin yerine kullanılamaz; iki locale'de tipleri eş tutun.
 
 ## Doğrulama
+
+`tests/translations.test.mjs`, iki locale'in anahtar yollarını, tiplerini ve placeholder'larını karşılaştırır; boş metinleri ve kodda düz yazılmış `t('...')` çağrılarının eksik anahtarlarını da yakalar. Kullanılmayan anahtarı yakalamaz; onu `rg` ile kontrol edin.
 
 ```bash
 rg -n "yeni\.anahtar" src/data/translations.js src/components

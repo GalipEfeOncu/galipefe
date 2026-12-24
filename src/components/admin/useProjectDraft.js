@@ -2,24 +2,26 @@ import { useEffect, useMemo, useState } from 'react';
 
 const keyFor = (projectId) => `galipefe_admin_draft_${projectId}`;
 
-export function useProjectDraft(initialForm, projectId) {
-    const [form, setForm] = useState(initialForm);
-    const [baseline, setBaseline] = useState(initialForm);
+function restoreDraft(initialForm, projectId) {
+    try {
+        const saved = window.localStorage.getItem(keyFor(projectId));
+        return saved ? { ...initialForm, ...JSON.parse(saved) } : initialForm;
+    } catch {
+        return initialForm;
+    }
+}
 
-    useEffect(() => {
-        const key = keyFor(projectId);
-        try {
-            const saved = window.localStorage.getItem(key);
-            const next = saved ? { ...initialForm, ...JSON.parse(saved) } : initialForm;
-            setForm(next);
-            setBaseline(initialForm);
-        } catch {
-            setForm(initialForm);
-            setBaseline(initialForm);
-        }
-    // Switching records resets the draft. The parent memoizes its initial form.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [projectId]);
+export function useProjectDraft(initialForm, projectId) {
+    const [form, setForm] = useState(() => restoreDraft(initialForm, projectId));
+    const [baseline, setBaseline] = useState(initialForm);
+    const [loadedId, setLoadedId] = useState(projectId);
+
+    // Only switching records resets the draft; a refreshed project list must not.
+    if (loadedId !== projectId) {
+        setLoadedId(projectId);
+        setForm(restoreDraft(initialForm, projectId));
+        setBaseline(initialForm);
+    }
 
     const dirty = useMemo(() => JSON.stringify(form) !== JSON.stringify(baseline), [form, baseline]);
 

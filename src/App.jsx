@@ -73,8 +73,34 @@ function ModalLoader() {
     );
 }
 
-function ScrollToTop() {
-    const { pathname } = useLocation();
+const HASH_TARGET_TIMEOUT_MS = 10000;
+
+function findHashTarget(hash) {
+    const id = hash.slice(1);
+    try {
+        return document.getElementById(decodeURIComponent(id));
+    } catch {
+        return document.getElementById(id);
+    }
+}
+
+function scrollToTarget(target) {
+    const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({
+        top: window.scrollY + target.getBoundingClientRect().top - headerBottom - 24,
+        behavior: reduceMotion ? 'auto' : 'smooth',
+    });
+    target.focus({ preventScroll: true });
+    if (document.activeElement !== target) {
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+    }
+}
+
+function ScrollManager() {
+    const { pathname, hash, key } = useLocation();
+
     useEffect(() => {
         window.scrollTo(0, 0);
         const frame = window.requestAnimationFrame(() => {
@@ -82,6 +108,37 @@ function ScrollToTop() {
         });
         return () => window.cancelAnimationFrame(frame);
     }, [pathname]);
+
+    // `key` changes on every navigation, so following the same hash link again scrolls again.
+    useEffect(() => {
+        if (hash.length < 2) return undefined;
+
+        // The target belongs to a lazy page, so wait for it, but not forever.
+        let observer;
+        let timer;
+        const stopWaiting = () => {
+            observer?.disconnect();
+            window.clearTimeout(timer);
+        };
+        const tryScroll = () => {
+            const target = findHashTarget(hash);
+            if (!target) return false;
+            stopWaiting();
+            scrollToTarget(target);
+            return true;
+        };
+        const frame = window.requestAnimationFrame(() => {
+            if (tryScroll()) return;
+            observer = new MutationObserver(tryScroll);
+            observer.observe(document.getElementById('main-content'), { childList: true, subtree: true });
+            timer = window.setTimeout(stopWaiting, HASH_TARGET_TIMEOUT_MS);
+        });
+        return () => {
+            window.cancelAnimationFrame(frame);
+            stopWaiting();
+        };
+    }, [pathname, hash, key]);
+
     return null;
 }
 
@@ -123,7 +180,7 @@ function App({ prerenderData }) {
 
     return (
         <>
-            <ScrollToTop />
+            <ScrollManager />
             <a
                 href="#main-content"
                 className="skip-link"

@@ -48,8 +48,10 @@ export default function Header({ theme, toggleTheme }) {
                         <Link to="/" className="dock-logo" onClick={() => setIsMobileMenuOpen(false)}>
                             <img
                                 className="dock-logo-mark"
-                                src={`${import.meta.env.BASE_URL}brand-mark.png`}
+                                src={`${import.meta.env.BASE_URL}brand-mark-64.png`}
                                 alt=""
+                                width="22"
+                                height="22"
                             />
                             galipefe
                         </Link>

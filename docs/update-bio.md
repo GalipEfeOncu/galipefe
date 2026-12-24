@@ -8,10 +8,8 @@ Her değişikliği hem `en` hem `tr` altında yapın:
 
 - `hero.welcome`
 - `hero.role`
-- `hero.status`
 - `hero.desc`
 - `hero.interests.*`
-- `hero.quote`
 
 İlgi alanı ikonları `About.jsx` içindeki `interests` dizisinde tutulur. Yeni ilgi alanında iki locale anahtarı ile emoji kaydını birlikte ekleyin.
 
@@ -33,7 +31,7 @@ JavaScript ay değeri sıfır tabanlıdır; `8` Eylül anlamına gelir. Yaşı h
 
 ## Facts ve CTA alanları
 
-Facts değerleri `about.facts.*`, panel etiketleri `about.kv*`, bağlantı kartları ise `about.cta.*` anahtarlarından gelir. JSX'te kullanılan gerçek anahtarları değiştirmeden önce `rg` ile bulun:
+Facts değerleri `about.facts.*Val`, panel etiketleri `about.kv*`, bağlantı kartları ise `about.cta.*` anahtarlarından gelir. JSX'te kullanılan gerçek anahtarları değiştirmeden önce `rg` ile bulun:
 
 ```bash
 rg -n "about\.(facts|kv|cta)" src/components/About.jsx src/data/translations.js

@@ -1,6 +1,6 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
+import { browserLocalPersistence, browserSessionPersistence, indexedDBLocalPersistence, initializeAuth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore/lite';
 
 const firebaseConfig = {
     apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -22,7 +22,10 @@ let db;
 if (isFirebaseConfigured) {
     try {
         app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
+        // Same as getAuth(), minus popup sign-in: that loads a Google script the CSP blocks.
+        auth = initializeAuth(app, {
+            persistence: [indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence],
+        });
         db = getFirestore(app);
     } catch (error) {
         console.error('Failed to initialize Firebase:', error);

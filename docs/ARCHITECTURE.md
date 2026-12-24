@@ -1,6 +1,6 @@
 # Mimari
 
-Bu belge uygulamanın güncel teknik haritasıdır. Günlük kurallar için önce kökteki [`AGENTS.md`](../AGENTS.md) dosyasını okuyun.
+Bu belge uygulamanın güncel teknik haritasıdır. Günlük kurallar için önce kökteki [`CLAUDE.md`](../CLAUDE.md) dosyasını okuyun.
 
 ## Çalışma zamanı
 
@@ -48,12 +48,17 @@ Projects
     └─ Firestore `projects` (`published == true`, `archived == false`, `order` artan)
            ├─ npm run build: public HTML, detail route'ları ve sitemap üretir
            ├─ Tarayıcı: son başarılı yanıt localStorage önbelleğinden anında gösterilebilir
-           └─ Runtime Firebase yok/istek başarısızsa açık hata ve yeniden deneme gösterilir
+           └─ Runtime yapılandırma yok/istek başarısızsa açık hata ve yeniden deneme gösterilir
 ```
 
-- Firestore erişimi `src/services/projectService.js` üzerinden yapılır ve üç saniyelik timeout uygular.
+- Public sayfalar (`Projects`, `ProjectDetail`) Firebase SDK'sını yüklemez; `src/services/publicProjectService.js` Firestore REST API'sini `fetch` ile okur. İstek 10 saniyede iptal edilir; bağlantı hatası veya timeout'ta bir kez yinelenir. `src/services/projectService.js` ve `src/config/firebase.js` yalnızca `/admin` içindir; public bileşenlerden import etmeyin.
+- REST sorgusu, alan listesi ve belge çözümü `src/utils/firestoreRest.js` içindedir. Yeni bir public proje alanı oradaki `PROJECT_FIELDS` listesine eklenmezse sayfaya ulaşmaz.
+- Kapak görselleri büyük data URL olabildiği için liste sorgusu `image` alanını istemez. `src/utils/projectImages.js`, `docId` ve `updatedAt` aynıysa prerender verisindeki veya localStorage önbelleğindeki (`galipefe_projects_cache_v2`) kapağı yeniden kullanır; yalnızca yeni/değişen kapaklar belge bazında indirilir. `imageUpdatedAt`, eldeki kapağın hangi sürüme ait olduğunu tutar; indirme başarısızsa eski kapak ekranda kalır ve sonraki ziyarette yeniden denenir. `updatedAt` alanı olmayan kayıtların kapağı her katalog yüklemesinde yeniden indirilir.
+- Önbellekteki kapak önceki deployment'ın silinmiş dosyasını gösteriyorsa görsel hatasında kapak Firestore'dan bir kez istenir.
+- `ProjectDetail`, istek başarısızsa yeniden deneme düğmeli hata durumunu gösterir; "bulunamadı" durumu ve `noindex` yalnızca katalog başarıyla okunup proje bulunmadığında kullanılır.
 - `Projects` ile `Modal`, proje metinlerini `src/utils/projectContent.js` üzerinden seçili dildeki Firestore alanlarından (`subtitleEn/Tr`, `descriptionEn/Tr`, `roleEn/Tr`, `outcomeEn/Tr`, `learningsEn/Tr`) çözer; eksik alanda diğer locale, ardından ortak alan kullanılır.
 - `scripts/prerender.mjs`, aynı public Firestore filtresini build-time REST API ile sorgular. Vercel'de Firebase env değerleri eksik veya public sorgu başarısızsa build hata verir; eksik katalogla deployment oluşturulmaz. Yerel ortamda Firebase erişilemiyorsa profil rotaları üretilebilir, fakat proje rotaları ve proje sitemap kayıtları atlanır.
+- Build, data URL kapakları `scripts/prerender-images.mjs` ile `dist/assets/projects/<slug>-<hash>` dosyalarına bir kez yazar; HTML ve başlangıç verisi yalnızca bu adresi taşır. Hazır HTML'de satır içi script'le açılan gizli içerik varsa build hata verir.
 - Proje detay yolu `src/utils/projectSlug.js` tarafından Firestore'un değişmez `docId` alanı üzerinden üretilir (`/projects/<docId>`); bu alan yoksa benzersiz proje `id` yedek kullanılır. Başlık veya çeviri anahtarı değişse de URL değişmez. Build, slug çakışmalarında yanlış içeriği yayımlamak yerine hata verir. Yeni proje ya da Firestore içerik değişikliği statik HTML'e/sitemap'e ancak sonraki deployment'ta yansır.
 - Featured proje, yalnızca featured sıralama seçiliyken ilk kayıttır; Firestore tarafında sıralamayı `order` alanı belirler.
 
@@ -85,7 +90,6 @@ Bu veri statiktir; Firestore tarafından değiştirilmez.
 - `Projects`: Firestore verisi, önbellek, hata/yeniden deneme durumu, status filtresi, çalışan sıralama kontrolü, featured kart ve modal tetikleme. Featured kart ile modal, proje rolü ve doğrulanabilir sonuç alanlarını case-study özeti olarak gösterebilir.
 - `Contact`: iletişim kartları, sosyal bağlantılar ve Formspree destekli form. Form kimliği şu anda bileşendeki `FORMSPREE_FORM_ID` sabitidir; sabit boş bırakılırsa form demo modunda gönderimi simüle eder.
 - `Admin`: Firebase email/password girişi; taslak/yayın akışı, arşivleme, 700 KB sınırlandırılmış data URL kapak işleme, local recovery draft ve tek batch sıralama kaydı.
-- `InteractiveCanvas`: bağımsız canvas animasyonu; şu anda herhangi bir rota tarafından render edilmez.
 
 ## SEO
 
@@ -94,6 +98,7 @@ Bu veri statiktir; Firestore tarafından değiştirilmez.
 - `index.html` ana sayfa için favicon, canonical, meta, Open Graph, Twitter ve `WebSite` + `ProfilePage` + `Person` JSON-LD varsayılanlarını içerir. Person entity `sameAs` profilleri ve `knowsAbout` alanlarıyla kişiyi portfolyo domainine bağlar.
 - `src/hooks/useSEO.js` SPA içi gezinme, dil ve tema kullanımında sayfa başlığı/meta/canonical/sosyal alanları istemci tarafında eşitler; arama motorunun ilk yanıtı için bu hook tek başına yeterli sayılmaz, prerender çıktısı esas alınır.
 - Sayfa açıklamaları `seo.*Desc` anahtarlarından gelir.
+- Paylaşım görseli proje sayfalarında projenin kapağı, diğer sayfalarda 1200x630 `public/assets/images/og-default.jpg` dosyasıdır; ortak kural `src/hooks/shareImage.js` içindedir.
 - `/admin`, `/typing-test` ve `/tr` altındaki eşleri, `noindex` meta + Vercel `X-Robots-Tag` ile dışarıda tutulur; canonical ve JSON-LD içermez, sitemap'e alınmaz.
 - Firestore yayınlanmış proje detayları da dahil olmak üzere yalnızca canonical public sayfalar dinamik sitemap'te yer alır. Proje `lastmod` değeri sadece Firestore `updatedAt` alanı geçerli bir tarihse eklenir; statik rotalara uydurma tarih yazılmaz.
 - Vercel clean URL ayarları `.html` dosyalarını uzantısız sunar; bilinmeyen yollar catch-all SPA rewrite yerine gerçek `404.html` üzerinden `noindex` ile döner.
@@ -105,7 +110,7 @@ Bu veri statiktir; Firestore tarafından değiştirilmez.
 - Bütün aktif stiller `src/styles/design-system.css` içindedir.
 - `src/index.css` yalnızca boş/legacy import olarak durur; yeni stil eklemeyin.
 - Tema tokenları `html[data-theme='light']` ve varsayılan koyu tema üzerinden çalışır.
-- Kayıtlı veya sistem teması, React yüklenmeden önce `index.html` içindeki küçük başlangıç script'iyle uygulanır; bu açık/koyu tema parlamasını önler.
+- Kayıtlı veya sistem teması, React yüklenmeden önce `index.html` tarafından yüklenen `public/theme.js` ile uygulanır; bu açık/koyu tema parlamasını önler.
 - Responsive kurallar aynı CSS dosyasındaki media query'lerdedir; ana kırılım 768px'tir.
 - `prefers-reduced-motion: reduce` etkin olduğunda animasyon, transition ve smooth scroll süreleri etkisizleştirilir.
 - About sayfası normal belge kaydırmasını kullanır; bölüm düğmeleri kullanıcı tercihine göre smooth/instant kaydırır.
@@ -117,7 +122,7 @@ Bu veri statiktir; Firestore tarafından değiştirilmez.
 - Firebase yapılandırması yoksa uygulama çalışmaya devam eder, ancak `/admin` yapılandırma uyarısı gösterir.
 - `/admin` rotasının menü bağlantısı yoktur; gizli rota olmak yetkilendirme değildir. Gerçek koruma Firebase Authentication ve custom `admin: true` claim'i isteyen sürüm kontrollü Firestore Security Rules tarafında uygulanır. Public sorgular yalnızca yayınlanmış ve arşivlenmemiş projeleri döndürür.
 - `firestore.rules`, proje belge alanlarının tür/uzunluk/enum sınırlarını doğrular. Yeni proje öncesi allocator mevcut kayıtlarla başlatılır; proje yaratma transaction'ı allocator'a tam bir yeni kimlik ekler ve projeyi birlikte yazar. Rules önceki ve sonraki allocator durumunu, benzersiz değerleri, allocator'daki son `docId`/kimlik bağlantısını ve ortak sunucu zamanını denetler; allocator tek başına güncellenemez. Public ve prerender katalogları bozuk liste elemanlarını metin dışıysa atar.
-- CSP şu anda Vercel `Content-Security-Policy-Report-Only` başlığıyla ölçüm modundadır. `/api/csp-report` direktifleri doğrular, URL'lerin yalnız orijinini ve satır numarasını tutar, aynı raporu bir warm function instance içinde tekrar loglamaz ve farklı raporları instance başına 25 kayıtla sınırlar. Enforcing moda geçmeden önce canlı tarayıcı raporları ve auth, Firestore, görsel, font, iletişim, Analytics akışları kontrol edilmelidir.
+- CSP, `vercel.json` içindeki `Content-Security-Policy` başlığıyla zorunlu olarak uygulanır; izin listesinde olmayan kaynaklar ve satır içi script'ler tarayıcıda engellenir. Vercel önizleme araç çubuğu (`vercel.live`) da bu yüzden çalışmaz. `/api/csp-report` direktifleri doğrular, URL'lerin yalnız orijinini ve satır numarasını tutar, aynı raporu bir warm function instance içinde tekrar loglamaz ve farklı raporları instance başına 25 kayıtla sınırlar. Politika değişirse auth, Firestore, görsel, font, iletişim ve Analytics akışları tarayıcıda kontrol edilmelidir.
 - Yönetim paneli yayın/arsiv/silme işleminin Firestore'a yazıldığını, statik sayfa ve sitemap'in ise bir sonraki Vercel deployment'ında güncelleneceğini açıkça bildirir.
 - `.env` dosyaları ignore edilir. Gerçek değerleri dokümana, fixture'a veya commit'e eklemeyin.
 
@@ -129,6 +134,7 @@ Kurulum ayrıntıları: [`firebase-admin.md`](./firebase-admin.md).
 - `npm run build` önce `npm test` çalıştırır, ardından Vite varlıklarını oluşturur ve `scripts/prerender.mjs` route HTML'i ile Firestore tabanlı `sitemap.xml` yazar. Production katalog üretimi için Vercel'de `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID` ve `VITE_FIREBASE_APP_ID` gerekir.
 - `npm test` prerender manifesti, slug çakışması, sitemap filtreleri, 404/bootstrap çıktısı ve atomik kimlik yardımcılarını fixture verisiyle doğrular.
 - `vercel.json` `cleanUrls: true` ve `trailingSlash: false` kullanır; `/tr` yolu `tr.html`, diğer Türkçe yollar `tr/` altındaki HTML dosyalarıyla sunulur. SPA catch-all rewrite kullanılmaz. Yeni public rota prerender üretim listesine her iki dilde de eklenmelidir; yönetim ve utility sayfaları shell + noindex olarak kalır.
+- Adında içerik özeti bulunan JS/CSS ve `/assets/projects/` kapakları bir yıl önbelleklenir; özetsiz dosyalar (ör. `pp.webp`) her seferinde yeniden doğrulanır.
 - Vercel Analytics ve Speed Insights `main.jsx` içinde provider ağacına eklenmiştir.
 - Production build çıktısı `dist/` klasörüdür ve Git tarafından ignore edilir.
 

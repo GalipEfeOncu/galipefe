@@ -1,30 +1,35 @@
-import { collection, getDocs, doc, setDoc, deleteDoc, writeBatch, query, orderBy, where, serverTimestamp, runTransaction } from 'firebase/firestore';
+import { collection, getDocs, doc, setDoc, deleteDoc, writeBatch, query, orderBy, where, serverTimestamp, runTransaction } from 'firebase/firestore/lite';
 import { db, isFirebaseConfigured } from '../config/firebase';
 import { mergeProjectIdentities, nextAvailableIdFrom } from '../utils/projectIdentity';
 import { normalizeProjectArrays } from '../utils/projectData';
 
 const COLLECTION_NAME = 'projects';
-const TIMEOUT_MS = 3000; // 3 seconds timeout
+const READ_TIMEOUT_MS = 15_000;
+const WRITE_TIMEOUT_MS = 60_000;
 const documentIdFor = (project) => String(project.docId ?? project.id);
 
-// Helper to prevent database calls from hanging indefinitely (e.g. misconfigured keys or network blocks)
-const withTimeout = (promise, ms = TIMEOUT_MS) => {
-    return new Promise((resolve, reject) => {
-        const timer = setTimeout(() => {
-            reject(new Error("Firebase connection timed out. Check your .env config and Firestore status."));
-        }, ms);
-        promise.then(
-            (res) => {
-                clearTimeout(timer);
-                resolve(res);
-            },
-            (err) => {
-                clearTimeout(timer);
-                reject(err);
-            }
-        );
+// Old records hold `null` in empty text fields. The rules check the whole merged
+// record and accept only strings, so every update has to repair those fields.
+const OPTIONAL_TEXT_FIELDS = ['icon', 'image', 'link', 'demoLink'];
+const repairedTextFields = (project) => Object.fromEntries(
+    OPTIONAL_TEXT_FIELDS.filter((field) => project[field] === null).map((field) => [field, '']),
+);
+
+const withTimeout = (promise, ms, code, message) => {
+    let timer;
+    const limit = new Promise((_, reject) => {
+        timer = setTimeout(() => reject(Object.assign(new Error(message), { code })), ms);
     });
+    return Promise.race([promise, limit]).finally(() => clearTimeout(timer));
 };
+
+const withReadTimeout = (promise) => withTimeout(promise, READ_TIMEOUT_MS, 'project/read-timeout',
+    'Firestore zamanında yanıt vermedi. İnternet bağlantısını kontrol edip yeniden deneyin.');
+
+// A timer cannot cancel a write that is already on its way, so running out of
+// time means "result unknown", never "failed".
+const withWriteTimeout = (promise) => withTimeout(promise, WRITE_TIMEOUT_MS, 'project/write-unknown',
+    'Firestore zamanında yanıt vermedi.');
 
 export const projectService = {
     /**
@@ -44,7 +49,7 @@ export const projectService = {
                 );
             }
             const q = query(projectsRef, ...constraints);
-            const querySnapshot = await withTimeout(getDocs(q));
+            const querySnapshot = await withReadTimeout(getDocs(q));
             
             const projectsList = [];
             querySnapshot.forEach((doc) => {
@@ -59,7 +64,13 @@ export const projectService = {
             };
         } catch (error) {
             console.error('Error fetching projects from Firestore:', error);
-            return { ok: false, error: error.message || 'Firestore projects could not be loaded' };
+            const unreachable = ['unknown', 'unavailable'].includes(error.code);
+            return {
+                ok: false,
+                error: unreachable
+                    ? 'Firestore’a ulaşılamadı. İnternet bağlantısını kontrol edip yeniden deneyin.'
+                    : error.message || 'Firestore projects could not be loaded',
+            };
         }
     },
 
@@ -76,9 +87,9 @@ export const projectService = {
         const docRef = doc(db, COLLECTION_NAME, docId);
         
         try {
-            const data = { ...project };
+            const data = { ...project, ...repairedTextFields(project) };
             delete data.docId;
-            await withTimeout(setDoc(docRef, { ...data, updatedAt: serverTimestamp() }, { merge: true }));
+            await withWriteTimeout(setDoc(docRef, { ...data, updatedAt: serverTimestamp() }, { merge: true }));
             return { ...data, docId };
         } catch (error) {
             console.error('Error saving project to Firestore:', error);
@@ -86,9 +97,14 @@ export const projectService = {
         }
     },
 
+    /** Document ID for one new-project editor session; retries must reuse it. */
+    newProjectDocId() {
+        return doc(collection(db, COLLECTION_NAME)).id;
+    },
+
     async ensureProjectIdentityAllocator(knownProjects = []) {
         const identitiesRef = doc(db, 'systemMetadata', 'project-identities');
-        return withTimeout(runTransaction(db, async (transaction) => {
+        return runTransaction(db, async (transaction) => {
             const snapshot = await transaction.get(identitiesRef);
             if (snapshot.exists()) return snapshot.data();
 
@@ -101,7 +117,7 @@ export const projectService = {
                 updatedAt: serverTimestamp(),
             });
             return identities;
-        }));
+        });
     },
 
     /**
@@ -109,22 +125,31 @@ export const projectService = {
      * in the same Firestore transaction, so concurrent admin tabs cannot reuse
      * either identity. The allocator is initialized from the complete admin
      * catalogue in a separate transaction the first time it is needed.
+     *
+     * `project.docId` makes retries idempotent: when an earlier attempt already
+     * created that document, its identity is kept and the content is updated
+     * instead of allocating a second project.
      */
     async createProject(project, knownProjects = []) {
         if (!isFirebaseConfigured || !db) throw new Error('Firebase is not configured');
 
-        const projectRef = doc(collection(db, COLLECTION_NAME));
+        const projectRef = doc(db, COLLECTION_NAME, project.docId ?? this.newProjectDocId());
         const identitiesRef = doc(db, 'systemMetadata', 'project-identities');
 
         try {
-            await this.ensureProjectIdentityAllocator(knownProjects);
-            return await withTimeout(runTransaction(db, async (transaction) => {
+            return await withWriteTimeout(this.ensureProjectIdentityAllocator(knownProjects).then(() => runTransaction(db, async (transaction) => {
                 const [projectSnapshot, identitiesSnapshot] = await Promise.all([
                     transaction.get(projectRef),
                     transaction.get(identitiesRef),
                 ]);
 
-                if (projectSnapshot.exists()) throw new Error('A project record with this document ID already exists.');
+                if (projectSnapshot.exists()) {
+                    const { id, translationKey, order } = projectSnapshot.data();
+                    const data = { ...project, id, translationKey, order, updatedAt: serverTimestamp() };
+                    delete data.docId;
+                    transaction.set(projectRef, data, { merge: true });
+                    return { ...data, docId: projectRef.id };
+                }
                 if (!identitiesSnapshot.exists()) throw new Error('Project identity allocator is unavailable.');
 
                 const identities = mergeProjectIdentities(identitiesSnapshot.data());
@@ -154,7 +179,7 @@ export const projectService = {
                 transaction.set(projectRef, data);
 
                 return { ...data, docId: projectRef.id };
-            }));
+            })));
         } catch (error) {
             console.error('Error creating project in Firestore:', error);
             throw error;
@@ -169,7 +194,7 @@ export const projectService = {
 
         const docRef = doc(db, COLLECTION_NAME, documentIdFor(project));
         try {
-            await withTimeout(deleteDoc(docRef));
+            await withWriteTimeout(deleteDoc(docRef));
         } catch (error) {
             console.error('Error deleting project from Firestore:', error);
             throw error;
@@ -179,22 +204,25 @@ export const projectService = {
     async setArchived(project, archived) {
         if (!isFirebaseConfigured || !db) throw new Error('Firebase is not configured');
         const docRef = doc(db, COLLECTION_NAME, documentIdFor(project));
-        await withTimeout(setDoc(docRef, { archived, updatedAt: serverTimestamp() }, { merge: true }));
+        await withWriteTimeout(setDoc(docRef, { ...repairedTextFields(project), archived, updatedAt: serverTimestamp() }, { merge: true }));
     },
 
     /**
-     * Updates the ordering indices of multiple projects using a write batch.
+     * Updates the ordering indices of multiple projects using a write batch and
+     * returns the records as saved, so later edits do not write old positions back.
      */
     async updateProjectsOrder(projectsList) {
         if (!isFirebaseConfigured || !db) throw new Error('Firebase is not configured');
         
         try {
             const batch = writeBatch(db);
-            projectsList.forEach((project, index) => {
-                const docRef = doc(db, COLLECTION_NAME, documentIdFor(project));
-                batch.update(docRef, { order: index });
+            const saved = projectsList.map((project, index) => {
+                const changes = { ...repairedTextFields(project), order: index };
+                batch.update(doc(db, COLLECTION_NAME, documentIdFor(project)), changes);
+                return { ...project, ...changes };
             });
-            await withTimeout(batch.commit());
+            await withWriteTimeout(batch.commit());
+            return saved;
         } catch (error) {
             console.error('Error updating projects order in Firestore:', error);
             throw error;
