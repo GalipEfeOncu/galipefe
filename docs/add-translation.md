@@ -40,7 +40,7 @@ Ziyaretçiye görünen metinleri JSX içinde `lang === 'tr'` koşuluyla veya yal
 rg -n "old\.key|oldKey" src docs
 ```
 
-İki locale tanımını, bütün `t()` çağrılarını ve varsa `projects.js` içindeki `translationKey` değerini tek değişiklikte güncelleyin. Eski anahtarı kullanım kalmadıktan sonra kaldırın.
+İki locale tanımını, bütün `t()` çağrılarını ve bağlı dokümanları tek değişiklikte güncelleyin. Firestore kayıtlarındaki `translationKey` değişmezdir; onu yeniden adlandırmayın. Eski anahtarı kullanım kalmadıktan sonra kaldırın.
 
 ## Anahtar silmek
 

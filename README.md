@@ -57,10 +57,11 @@ public/             favicon, robots.txt ve optimize görseller
 docs/               mimari ve görev rehberleri
 ```
 
-## Ajanlar ve dokümantasyon
+## Claude Code ve dokümantasyon
 
-- [`AGENTS.md`](./AGENTS.md): Codex ve diğer kod ajanları için ana repository talimatları.
+- [`CLAUDE.md`](./CLAUDE.md): Claude Code için ana repository talimatları. `AGENTS.md` yalnızca bu dosyaya yönlendirir.
+- [`.claude/`](./.claude): paylaşılan Claude Code izinleri (`settings.json`) ve önizleme sunucuları (`launch.json`).
 - [`docs/README.md`](./docs/README.md): görev bazlı doküman dizini.
 - [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md): runtime, state, veri önceliği, i18n, Firebase, SEO ve deployment mimarisi.
 
-Bir görevde önce `AGENTS.md`, sonra yalnızca ilgili rehber okunmalıdır. Komut, veri şeması veya mimari değiştiğinde doküman aynı değişiklikte güncellenir.
+Bir görevde önce `CLAUDE.md`, sonra yalnızca ilgili rehber okunmalıdır. Komut, veri şeması veya mimari değiştiğinde doküman aynı değişiklikte güncellenir.

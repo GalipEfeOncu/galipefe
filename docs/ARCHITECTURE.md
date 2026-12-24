@@ -1,6 +1,6 @@
 # Mimari
 
-Bu belge uygulamanın güncel teknik haritasıdır. Günlük kurallar için önce kökteki [`AGENTS.md`](../AGENTS.md) dosyasını okuyun.
+Bu belge uygulamanın güncel teknik haritasıdır. Günlük kurallar için önce kökteki [`CLAUDE.md`](../CLAUDE.md) dosyasını okuyun.
 
 ## Çalışma zamanı
 
@@ -85,7 +85,6 @@ Bu veri statiktir; Firestore tarafından değiştirilmez.
 - `Projects`: Firestore verisi, önbellek, hata/yeniden deneme durumu, status filtresi, çalışan sıralama kontrolü, featured kart ve modal tetikleme. Featured kart ile modal, proje rolü ve doğrulanabilir sonuç alanlarını case-study özeti olarak gösterebilir.
 - `Contact`: iletişim kartları, sosyal bağlantılar ve Formspree destekli form. Form kimliği şu anda bileşendeki `FORMSPREE_FORM_ID` sabitidir; sabit boş bırakılırsa form demo modunda gönderimi simüle eder.
 - `Admin`: Firebase email/password girişi; taslak/yayın akışı, arşivleme, 700 KB sınırlandırılmış data URL kapak işleme, local recovery draft ve tek batch sıralama kaydı.
-- `InteractiveCanvas`: bağımsız canvas animasyonu; şu anda herhangi bir rota tarafından render edilmez.
 
 ## SEO
 
@@ -105,7 +104,7 @@ Bu veri statiktir; Firestore tarafından değiştirilmez.
 - Bütün aktif stiller `src/styles/design-system.css` içindedir.
 - `src/index.css` yalnızca boş/legacy import olarak durur; yeni stil eklemeyin.
 - Tema tokenları `html[data-theme='light']` ve varsayılan koyu tema üzerinden çalışır.
-- Kayıtlı veya sistem teması, React yüklenmeden önce `index.html` içindeki küçük başlangıç script'iyle uygulanır; bu açık/koyu tema parlamasını önler.
+- Kayıtlı veya sistem teması, React yüklenmeden önce `index.html` tarafından yüklenen `public/theme.js` ile uygulanır; bu açık/koyu tema parlamasını önler.
 - Responsive kurallar aynı CSS dosyasındaki media query'lerdedir; ana kırılım 768px'tir.
 - `prefers-reduced-motion: reduce` etkin olduğunda animasyon, transition ve smooth scroll süreleri etkisizleştirilir.
 - About sayfası normal belge kaydırmasını kullanır; bölüm düğmeleri kullanıcı tercihine göre smooth/instant kaydırır.

@@ -1,10 +1,10 @@
 # Dokümantasyon
 
-Bu klasör, kaynak kodu tekrar taramadan sık yapılan değişiklikleri güvenli biçimde tamamlamak için hazırlanmıştır. Codex ve diğer kod ajanları için ana talimat dosyası repository kökündeki [`AGENTS.md`](../AGENTS.md) dosyasıdır.
+Bu klasör, kaynak kodu tekrar taramadan sık yapılan değişiklikleri güvenli biçimde tamamlamak için hazırlanmıştır. Ana talimat dosyası repository kökündeki [`CLAUDE.md`](../CLAUDE.md) dosyasıdır; Claude Code onu her oturumda otomatik yükler, buradaki rehberleri ise yalnızca gerektiğinde okur.
 
 ## Okuma sırası
 
-1. [`AGENTS.md`](../AGENTS.md) — kalıcı kurallar, komutlar ve tamamlanma ölçütü.
+1. [`CLAUDE.md`](../CLAUDE.md) — kalıcı kurallar, komutlar ve tamamlanma ölçütü.
 2. Göreve özel kısa tarif — yalnızca yapacağınız işle ilgili dosya.
 3. [`ARCHITECTURE.md`](./ARCHITECTURE.md) — veri akışı veya sistem sınırları gerektiğinde.
 
@@ -23,15 +23,15 @@ Bu klasör, kaynak kodu tekrar taramadan sık yapılan değişiklikleri güvenli
 
 - Çalışan kaynak kodu gerçeğin ana kaynağıdır.
 - Bu dokümanlar komut, yol, veri şeması veya davranış açısından koddan ayrışırsa aynı değişiklikte güncellenmelidir.
-- `QA_REPORT.md` benzeri tarihsel audit çıktıları kalıcı mimari kaynağı olarak kullanılmamalıdır.
+- `test-plan.md`, `test-results.md` ve benzeri tarihsel audit çıktıları kalıcı mimari kaynağı olarak kullanılmamalıdır.
 
 ## Doküman bakım tablosu
 
 | Değişiklik | Birlikte güncellenecek dosya |
 |---|---|
-| Komut, bağımlılık veya runtime | `AGENTS.md`, gerekirse kök `README.md` |
+| Komut, bağımlılık veya runtime | `CLAUDE.md`, gerekirse kök `README.md` |
 | Rota, provider, global state veya veri önceliği | `docs/ARCHITECTURE.md` |
-| Proje veri şeması veya status değerleri | `AGENTS.md`, `docs/add-project.md` |
+| Proje veri şeması veya status değerleri | `CLAUDE.md`, `docs/add-project.md` |
 | Locale yapısı veya `t()` davranışı | `docs/add-translation.md`, `docs/ARCHITECTURE.md` |
 | Profil veri şeması | `docs/add-skill.md` veya `docs/update-bio.md` |
 | Firebase env değişkeni ya da admin davranışı | `docs/firebase-admin.md`, `docs/ARCHITECTURE.md` |
