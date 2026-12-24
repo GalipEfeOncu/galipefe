@@ -3,11 +3,15 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "vite",
     "build": "npm test && vite build && node scripts/prerender.mjs",
     "lint": "eslint .",
-    "test": "node --test",
+    "test": "node --test \"tests/{,!(rules)/**/}*.test.{js,mjs}\"",
+    "test:rules": "npx --yes firebase-tools@16.0.1 emulators:exec --only firestore --project demo-galipefe \"node --test tests/rules/*.test.mjs\"",
     "preview": "vite preview"
   },
   "dependencies": {
