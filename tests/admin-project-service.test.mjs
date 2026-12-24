@@ -143,6 +143,14 @@ test('saving and archiving replace null text fields that the rules reject', asyn
     assert.equal(store.get('projects/one').icon, '');
 });
 
+test('saving a project after a reorder keeps its new position', async () => {
+    store.set('projects/a', { title: 'A', order: 0 });
+    store.set('projects/b', { title: 'B', order: 1, icon: null });
+    const reordered = await projectService.updateProjectsOrder([{ docId: 'b', title: 'B', order: 1, icon: null }, { docId: 'a', title: 'A', order: 0 }]);
+    await projectService.saveProject({ ...reordered[0], title: 'B2' }, 'b');
+    assert.deepEqual([store.get('projects/b').order, store.get('projects/b').icon, store.get('projects/a').order], [0, '', 1]);
+});
+
 test('rejected writes are still described as failures', () => {
     assert.match(describeWriteError('Kaydetme', { code: 'permission-denied' }), /^Kaydetme başarısız/);
     assert.match(describeWriteError('Silme', new Error('neden')), /^Silme başarısız: neden/);

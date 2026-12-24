@@ -208,18 +208,21 @@ export const projectService = {
     },
 
     /**
-     * Updates the ordering indices of multiple projects using a write batch.
+     * Updates the ordering indices of multiple projects using a write batch and
+     * returns the records as saved, so later edits do not write old positions back.
      */
     async updateProjectsOrder(projectsList) {
         if (!isFirebaseConfigured || !db) throw new Error('Firebase is not configured');
         
         try {
             const batch = writeBatch(db);
-            projectsList.forEach((project, index) => {
-                const docRef = doc(db, COLLECTION_NAME, documentIdFor(project));
-                batch.update(docRef, { ...repairedTextFields(project), order: index });
+            const saved = projectsList.map((project, index) => {
+                const changes = { ...repairedTextFields(project), order: index };
+                batch.update(doc(db, COLLECTION_NAME, documentIdFor(project)), changes);
+                return { ...project, ...changes };
             });
             await withWriteTimeout(batch.commit());
+            return saved;
         } catch (error) {
             console.error('Error updating projects order in Firestore:', error);
             throw error;

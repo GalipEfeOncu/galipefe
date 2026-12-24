@@ -185,7 +185,7 @@ export default function Admin() {
         handle.setPointerCapture?.(event.pointerId);
     };
     useEffect(() => () => dragSessionRef.current?.cleanup(), []);
-    const saveOrder = async () => { try { await projectService.updateProjectsOrder(projects); setOrderDirty(false); notice('Sıralama kaydedildi.'); } catch (error) { notice(describeWriteError('Sıralama kaydı', error), true); load(); } };
+    const saveOrder = async () => { try { setProjects(await projectService.updateProjectsOrder(projects)); setOrderDirty(false); notice('Sıralama kaydedildi.'); } catch (error) { notice(describeWriteError('Sıralama kaydı', error), true); load(); } };
     const redeploy = async () => {
         if (!window.confirm('Site yeniden oluşturulup yayınlansın mı? Kayıtlı ve yayında olan projeler statik sayfalara ve site haritasına yansır; işlem birkaç dakika sürer.')) return;
         setRedeploying(true);
