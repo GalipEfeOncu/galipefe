@@ -57,6 +57,7 @@
   /* Light Mode Colors - Cozy Warm Cream & Terracotta */
   --bg: #faf9f6;
   --bg-2: #f4f3ee;
+  --mat: #ece8de;
   --panel: #ffffff;
   --panel-hover: #faf9f6;
   --card: #ffffff;
@@ -1152,6 +1153,11 @@ main:has(> .typing-test-page) {
 .proj-grid-details:hover { text-decoration: underline; text-underline-offset: 3px; }
 .proj-grid-quick-view { display: grid; place-items: center; flex: 0 0 32px; width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
 .proj-grid-quick-view:hover { border-color: var(--accent-line); color: var(--accent); }
+
+/* Most covers are dark screenshots. On light cards a warm mat keeps them from reading as black blocks. */
+[data-theme="light"] :is(.showcase-cover, .proj-grid-img-wrap, .proj-featured-img-wrap) { padding: 6% 6% 0; background: var(--mat); }
+[data-theme="light"] :is(.showcase-cover, .proj-grid-img-wrap, .proj-featured-img-wrap) > img { object-fit: cover; object-position: top; border-radius: 8px 8px 0 0; box-shadow: 0 10px 28px -8px rgba(60, 40, 25, 0.45); }
+[data-theme="light"] .project-detail-image { box-shadow: 0 18px 40px -18px rgba(60, 40, 25, 0.45); }
 
 .project-detail-page { padding-top: 104px; padding-bottom: 76px; }
 .project-detail-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 24px; color: var(--muted); font-size: 13px; text-decoration: none; }
