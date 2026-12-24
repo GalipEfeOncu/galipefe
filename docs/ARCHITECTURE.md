@@ -58,6 +58,7 @@ Projects
 - `ProjectDetail`, istek başarısızsa yeniden deneme düğmeli hata durumunu gösterir; "bulunamadı" durumu ve `noindex` yalnızca katalog başarıyla okunup proje bulunmadığında kullanılır.
 - `Projects` ile `Modal`, proje metinlerini `src/utils/projectContent.js` üzerinden seçili dildeki Firestore alanlarından (`subtitleEn/Tr`, `descriptionEn/Tr`, `roleEn/Tr`, `outcomeEn/Tr`, `learningsEn/Tr`) çözer; eksik alanda diğer locale, ardından ortak alan kullanılır.
 - `scripts/prerender.mjs`, aynı public Firestore filtresini build-time REST API ile sorgular. Vercel'de Firebase env değerleri eksik veya public sorgu başarısızsa build hata verir; eksik katalogla deployment oluşturulmaz. Yerel ortamda Firebase erişilemiyorsa profil rotaları üretilebilir, fakat proje rotaları ve proje sitemap kayıtları atlanır.
+- Build, data URL kapakları `scripts/prerender-images.mjs` ile `dist/assets/projects/<slug>-<hash>` dosyalarına bir kez yazar; HTML ve başlangıç verisi yalnızca bu adresi taşır. Hazır HTML'de satır içi script'le açılan gizli içerik varsa build hata verir.
 - Proje detay yolu `src/utils/projectSlug.js` tarafından Firestore'un değişmez `docId` alanı üzerinden üretilir (`/projects/<docId>`); bu alan yoksa benzersiz proje `id` yedek kullanılır. Başlık veya çeviri anahtarı değişse de URL değişmez. Build, slug çakışmalarında yanlış içeriği yayımlamak yerine hata verir. Yeni proje ya da Firestore içerik değişikliği statik HTML'e/sitemap'e ancak sonraki deployment'ta yansır.
 - Featured proje, yalnızca featured sıralama seçiliyken ilk kayıttır; Firestore tarafında sıralamayı `order` alanı belirler.
 
@@ -97,6 +98,7 @@ Bu veri statiktir; Firestore tarafından değiştirilmez.
 - `index.html` ana sayfa için favicon, canonical, meta, Open Graph, Twitter ve `WebSite` + `ProfilePage` + `Person` JSON-LD varsayılanlarını içerir. Person entity `sameAs` profilleri ve `knowsAbout` alanlarıyla kişiyi portfolyo domainine bağlar.
 - `src/hooks/useSEO.js` SPA içi gezinme, dil ve tema kullanımında sayfa başlığı/meta/canonical/sosyal alanları istemci tarafında eşitler; arama motorunun ilk yanıtı için bu hook tek başına yeterli sayılmaz, prerender çıktısı esas alınır.
 - Sayfa açıklamaları `seo.*Desc` anahtarlarından gelir.
+- Paylaşım görseli proje sayfalarında projenin kapağı, diğer sayfalarda 1200x630 `public/assets/images/og-default.jpg` dosyasıdır; ortak kural `src/hooks/shareImage.js` içindedir.
 - `/admin`, `/typing-test` ve `/tr` altındaki eşleri, `noindex` meta + Vercel `X-Robots-Tag` ile dışarıda tutulur; canonical ve JSON-LD içermez, sitemap'e alınmaz.
 - Firestore yayınlanmış proje detayları da dahil olmak üzere yalnızca canonical public sayfalar dinamik sitemap'te yer alır. Proje `lastmod` değeri sadece Firestore `updatedAt` alanı geçerli bir tarihse eklenir; statik rotalara uydurma tarih yazılmaz.
 - Vercel clean URL ayarları `.html` dosyalarını uzantısız sunar; bilinmeyen yollar catch-all SPA rewrite yerine gerçek `404.html` üzerinden `noindex` ile döner.

@@ -34,9 +34,10 @@ npm run preview
 | Uygulama rotaları, tema, modal | `src/App.jsx` |
 | Dil seçimi ve `t()` | `src/context/LanguageContext.jsx` |
 | Bütün statik çeviriler | `src/data/translations.js` |
-| Firestore kataloğu, kalıcı proje URL'leri ve statik üretim | `src/services/projectService.js`, `src/utils/projectSlug.js`, `scripts/prerender.mjs` |
+| Public katalog (SDK'sız REST), kalıcı proje URL'leri ve statik üretim | `src/services/publicProjectService.js`, `src/utils/firestoreRest.js`, `src/utils/projectSlug.js`, `scripts/prerender*.mjs` |
 | İletişim, sosyal ağlar, yetenekler | `src/data/profile.js` |
-| Firestore ayarları ve veri erişimi | `src/config/firebase.js`, `src/services/projectService.js` |
+| Yalnızca `/admin` için Firebase SDK ve yazma işlemleri | `src/config/firebase.js`, `src/services/projectService.js` |
+| Sunucu uçları (CSP raporu, site yenileme) | `api/` |
 | Yönetim ekranı | `src/components/Admin.jsx` |
 | Tasarım sistemi | `src/styles/design-system.css` |
 | Sayfa SEO meta verileri | `src/hooks/useSEO.js`, `index.html` |
@@ -48,7 +49,7 @@ npm run preview
 
 - Kullanıcıya görünen yeni metinleri `t('...')` ile verin ve aynı anahtarı `translations.en` ile `translations.tr` altında ekleyin.
 - Proje durumları yalnızca `Completed`, `Work in Progress` veya `Discontinued` olabilir.
-- Firestore `docId` public detay URL'lerinin kalıcı kimliğidir; yoksa benzersiz proje `id` yedek olarak kullanılır. `translationKey` de benzersiz kalmalı ve gerekiyorsa `projectData.<translationKey>` ile eşleşmelidir.
+- Firestore `docId` public detay URL'lerinin kalıcı kimliğidir; yoksa benzersiz proje `id` yedek olarak kullanılır. `translationKey` de benzersiz kalmalıdır; çeviri dosyasında karşılığı yoktur.
 - Public varlık yollarını `import.meta.env.BASE_URL` üzerinden kurun. Yeni görseller için WebP ve yaklaşık 16:9 oranını tercih edin.
 - Yeni renk/boşluk değerleri üretmeden önce mevcut CSS token ve sınıflarını kullanın. CSS-in-JS, Tailwind veya UI kütüphanesi eklemeyin.
 - `BrowserRouter` ve Vite `base: '/'` birlikteliğini koruyun; public route HTML'i, admin/typing-test shell'leri, clean URL'ler ve gerçek 404 davranışı `vercel.json` ile `scripts/prerender.mjs` arasında tutarlı olmalıdır. Bilinmeyen rotalara SPA catch-all rewrite eklemeyin.
@@ -78,6 +79,6 @@ Yalnızca yapılacak işle ilgili rehberi okuyun:
 ## Kod incelemesi ölçütleri
 
 - Ham çeviri yollarının UI'a sızmasını, eksik locale eşlerini ve kullanıcıya görünen hardcoded metinleri hata sayın.
-- Proje durum enum'u, `translationKey` eşleşmesi, benzersiz kimlikler, Firestore yayın filtresi, build-time HTML/sitemap ve runtime katalog yenilemesindeki regresyonları önceliklendirin.
+- Proje durum enum'u, `translationKey` benzersizliği, benzersiz kimlikler, Firestore yayın filtresi, build-time HTML/sitemap ve runtime katalog yenilemesindeki regresyonları önceliklendirin.
 - Klavye erişimi, focus yönetimi, `aria-*`, dış linklerde `rel="noopener noreferrer"` ve görsel `alt` metinlerini kontrol edin.
 - Sır sızıntısı, korumasız yönetim akışı veya üretim verisini yanlışlıkla değiştiren işlemleri yüksek önemle raporlayın.
