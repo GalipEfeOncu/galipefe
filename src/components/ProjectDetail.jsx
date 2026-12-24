@@ -1,9 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { getProjectContent } from '../utils/projectContent';
+import { readCachedProjects } from '../utils/projectCache';
+import { applyProjectImages, isImagePending } from '../utils/projectImages';
 import { projectPath, projectSlug } from '../utils/projectSlug';
+import { publicProjectService } from '../services/publicProjectService';
 import useSEO from '../hooks/useSEO';
+
+// Result of the catalogue request: loading | ready | missing | error
+const LOADING = { slug: null, status: 'loading', project: null };
 
 function truncateDescription(value, maxLength = 160) {
     const clean = String(value ?? '').replace(/\s+/g, ' ').trim();
@@ -31,18 +37,18 @@ function StatusBadge({ status }) {
     );
 }
 
-function ProjectImage({ project }) {
+function ProjectImage({ project, onLoadError }) {
     const { t } = useLanguage();
-    const [failed, setFailed] = useState(false);
+    const [failedImage, setFailedImage] = useState(null);
 
-    if (project.image && !failed) {
+    if (project.image && project.image !== failedImage) {
         return (
             <img
                 src={project.image}
                 alt={project.title}
                 className="project-detail-image"
                 decoding="async"
-                onError={() => setFailed(true)}
+                onError={() => { setFailedImage(project.image); onLoadError(project); }}
             />
         );
     }
@@ -60,53 +66,88 @@ export default function ProjectDetail({ initialProject }) {
     const { lang, t } = useLanguage();
     const locationProject = location.state?.project;
     const routeProject = [initialProject, locationProject].find((item) => item && projectSlug(item) === slug) ?? null;
-    const [project, setProject] = useState(routeProject);
-    const [loading, setLoading] = useState(!routeProject);
+    const [result, setResult] = useState(LOADING);
+    const [images, setImages] = useState(() => new Map());
+    const [attempt, setAttempt] = useState(0);
+    const recoveredImageRef = useRef(null);
+    const { status, project: storedProject } = routeProject
+        ? { status: 'ready', project: routeProject }
+        : result.slug === slug ? result : LOADING;
+    const project = storedProject && applyProjectImages([storedProject], images)[0];
+
+    const loadImage = useCallback(({ docId }) => {
+        publicProjectService.getProjectImages([docId]).then((loadedImages) => {
+            setImages((current) => new Map([...current, ...loadedImages]));
+        });
+    }, []);
+
+    // A remembered cover can point at a build file that a later deployment removed.
+    const recoverImage = (item) => {
+        if (!item.docId || item.image.startsWith('data:') || recoveredImageRef.current === item.docId) return;
+        recoveredImageRef.current = item.docId;
+        loadImage(item);
+    };
+
+    const retry = () => {
+        setResult(LOADING);
+        setAttempt((count) => count + 1);
+    };
 
     useEffect(() => {
         if (routeProject) {
-            setProject(routeProject);
-            setLoading(false);
+            if (isImagePending(routeProject)) loadImage(routeProject);
             return undefined;
         }
 
         let active = true;
-        setLoading(true);
-        import('../services/projectService').then(({ projectService }) => projectService.getProjects())
-            .then((result) => {
-                if (!active || !result.ok) return;
-                const match = result.projects.find((item) => projectSlug(item) === slug) ?? null;
-                setProject(match);
+        publicProjectService.getProjects({ getKnownProjects: readCachedProjects })
+            .then((response) => {
+                if (!active) return;
+                if (!response.ok) {
+                    setResult({ slug, status: 'error', project: null });
+                    return;
+                }
+                const match = response.projects.find((item) => projectSlug(item) === slug) ?? null;
+                setResult({ slug, status: match ? 'ready' : 'missing', project: match });
+                if (match && isImagePending(match)) loadImage(match);
             })
             .catch(() => {
-                if (active) setProject(null);
-            })
-            .finally(() => {
-                if (active) setLoading(false);
+                if (active) setResult({ slug, status: 'error', project: null });
             });
 
         return () => { active = false; };
-    }, [routeProject, slug]);
+    }, [routeProject, slug, attempt, loadImage]);
 
     const content = project ? getProjectContent(project, lang) : null;
     const canonicalPath = project ? projectPath(project) : `/projects/${slug}`;
-    const pageTitle = project ? `${project.title} | Galip Efe Öncü` : t('projectDetail.notFoundTitle');
-    const descriptionText = [content?.subtitle, content?.description].filter(Boolean).join(' ') || t('projectDetail.notFoundDescription');
+    const fallback = {
+        loading: { title: t('projectDetail.loading') },
+        error: { title: t('projects.loadErrorTitle'), description: t('projects.loadErrorDesc') },
+    }[status] ?? { title: t('projectDetail.notFoundTitle'), description: t('projectDetail.notFoundDescription') };
+    const pageTitle = project ? `${project.title} | Galip Efe Öncü` : fallback.title;
+    const descriptionText = [content?.subtitle, content?.description].filter(Boolean).join(' ') || fallback.description;
     const pageDescription = truncateDescription(descriptionText);
 
     useSEO({
         title: pageTitle,
         description: pageDescription,
         canonicalPath,
-        noIndex: !project,
+        ogImage: project?.image,
+        ogImageAlt: project?.title,
+        noIndex: status === 'missing',
     });
 
     if (!project) {
         return (
             <div className="page project-detail-page container">
                 <Link to="/projects" className="project-detail-back">← {t('projectDetail.backToProjects')}</Link>
-                <h1 className="page-title">{loading ? t('projectDetail.loading') : t('projectDetail.notFoundTitle')}</h1>
-                {!loading && <p className="page-subtitle">{t('projectDetail.notFoundDescription')}</p>}
+                <div role={status === 'error' ? 'alert' : undefined}>
+                    <h1 className="page-title">{fallback.title}</h1>
+                    {fallback.description && <p className="page-subtitle">{fallback.description}</p>}
+                </div>
+                {status === 'error' && (
+                    <button className="btn" type="button" onClick={retry}>{t('projects.retry')}</button>
+                )}
             </div>
         );
     }
@@ -131,7 +172,7 @@ export default function ProjectDetail({ initialProject }) {
 
             <div className="project-detail-grid">
                 <div className="project-detail-media-column">
-                    <ProjectImage project={project} />
+                    <ProjectImage project={project} onLoadError={recoverImage} />
                     <div className="project-detail-actions">
                         {project.link && (
                             <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn">
