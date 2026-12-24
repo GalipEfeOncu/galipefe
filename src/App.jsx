@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense, useRef, useCallback, useSyncExternalStore } from 'react';
+import { useState, useEffect, lazy, Suspense, useRef, useSyncExternalStore } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -10,7 +10,6 @@ const About = lazy(() => import('./components/About'));
 const Projects = lazy(() => import('./components/Projects'));
 const Contact = lazy(() => import('./components/Contact'));
 const TypingTest = lazy(() => import('./components/TypingTest'));
-const Modal = lazy(() => import('./components/Modal'));
 const Admin = lazy(() => import('./components/Admin'));
 const NotFound = lazy(() => import('./components/NotFound'));
 const ProjectDetail = lazy(() => import('./components/ProjectDetail'));
@@ -59,18 +58,6 @@ function PageLoader() {
         <div className="page-loader" role="status" aria-live="polite">
             <span className="page-loader-spinner" aria-hidden="true" />
             <span>{t('app.loadingPage')}</span>
-        </div>
-    );
-}
-
-function ModalLoader() {
-    const { t } = useLanguage();
-    return (
-        <div className="modal-overlay" role="status" aria-live="polite">
-            <div className="modal-loading-card">
-                <span className="page-loader-spinner" aria-hidden="true" />
-                <span>{t('app.loadingProject')}</span>
-            </div>
         </div>
     );
 }
@@ -146,7 +133,6 @@ function ScrollManager() {
 
 function App({ prerenderData }) {
     const { t } = useLanguage();
-    const [selectedProject, setSelectedProject] = useState(null);
     const theme = useSyncExternalStore(subscribeToTheme, getPreferredTheme, () => 'dark');
 
     useEffect(() => {
@@ -173,8 +159,6 @@ function App({ prerenderData }) {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    const closeProject = useCallback(() => setSelectedProject(null), []);
-
     const scrollToTop = () => {
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
@@ -197,7 +181,7 @@ function App({ prerenderData }) {
                 <Suspense fallback={<PageLoader />}>
                     <Routes>
                         <Route path="/" element={<About initialAge={prerenderData?.age} initialProjects={prerenderData?.homeProjects} />} />
-                        <Route path="/projects" element={<Projects initialProjects={prerenderData?.projects} onOpenModal={setSelectedProject} />} />
+                        <Route path="/projects" element={<Projects initialProjects={prerenderData?.projects} />} />
                         <Route path="/projects/:slug" element={<ProjectDetail initialProject={prerenderData?.project} />} />
                         <Route path="/contact" element={<Contact />} />
                         <Route path="/typing-test" element={<TypingTest />} />
@@ -207,11 +191,6 @@ function App({ prerenderData }) {
                 </Suspense>
             </main>
             <Footer year={prerenderData?.year} />
-            {selectedProject && (
-                <Suspense fallback={<ModalLoader />}>
-                    <Modal project={selectedProject} onClose={closeProject} />
-                </Suspense>
-            )}
             <button
                 onClick={scrollToTop}
                 className="scroll-to-top"

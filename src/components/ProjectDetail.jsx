@@ -58,6 +58,8 @@ export default function ProjectDetail({ initialProject }) {
     const { status, project: storedProject } = routeProject
         ? { status: 'ready', project: routeProject }
         : result.slug === slug ? result : LOADING;
+    // The list keeps its filters in the address; going back restores them.
+    const listPath = `/projects${location.state?.listSearch ?? ''}`;
     const project = storedProject && applyProjectImages([storedProject], images)[0];
 
     const loadImage = useCallback(({ docId }) => {
@@ -125,7 +127,7 @@ export default function ProjectDetail({ initialProject }) {
     if (!project) {
         return (
             <div className="page project-detail-page container">
-                <Link to="/projects" className="project-detail-back"><Icon name="arrow-left" size={14} /> {t('projectDetail.backToProjects')}</Link>
+                <Link to={listPath} className="project-detail-back"><Icon name="arrow-left" size={14} /> {t('projectDetail.backToProjects')}</Link>
                 <div role={status === 'error' ? 'alert' : undefined}>
                     <h1 className="page-title">{fallback.title}</h1>
                     {fallback.description && <p className="page-subtitle">{fallback.description}</p>}
@@ -141,7 +143,7 @@ export default function ProjectDetail({ initialProject }) {
 
     return (
         <article className="page project-detail-page container" aria-labelledby="project-detail-title">
-            <Link to="/projects" className="project-detail-back"><Icon name="arrow-left" size={14} /> {t('projectDetail.backToProjects')}</Link>
+            <Link to={listPath} className="project-detail-back"><Icon name="arrow-left" size={14} /> {t('projectDetail.backToProjects')}</Link>
 
             <header className="project-detail-header">
                 <div className="project-detail-heading-row">
