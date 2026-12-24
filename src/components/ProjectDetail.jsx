@@ -10,6 +10,7 @@ import { publicProjectService } from '../services/publicProjectService';
 import useSEO from '../hooks/useSEO';
 import { projectStatusView } from '../utils/projectStatus';
 import Icon from './Icon';
+import ProjectLink from './ProjectLink';
 import StatusBadge from './StatusBadge';
 
 // Result of the catalogue request: loading | ready | missing | error
@@ -246,7 +247,7 @@ export default function ProjectDetail({ initialProject, initialNeighbors }) {
             {(neighbors?.previous || neighbors?.next) && (
                 <nav className="project-neighbors" aria-label={t('projectDetail.otherProjects')}>
                     {['previous', 'next'].map((direction) => neighbors[direction] && (
-                        <Link
+                        <ProjectLink
                             key={direction}
                             to={projectPath(neighbors[direction])}
                             state={{ project: neighbors[direction].tags ? neighbors[direction] : undefined, listSearch: location.state?.listSearch }}
@@ -258,7 +259,7 @@ export default function ProjectDetail({ initialProject, initialNeighbors }) {
                                 {direction === 'next' && <Icon name="arrow-right" size={14} />}
                             </span>
                             <span className="project-neighbor-title">{neighbors[direction].title}</span>
-                        </Link>
+                        </ProjectLink>
                     ))}
                 </nav>
             )}

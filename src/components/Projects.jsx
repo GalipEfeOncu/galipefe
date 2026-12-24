@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef, useSyncExternalStore } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { getProjectContent } from '../utils/projectContent';
 import { readCachedProjects, writeCachedProjects } from '../utils/projectCache';
@@ -10,6 +10,7 @@ import { publicProjectService } from '../services/publicProjectService';
 import useSEO from '../hooks/useSEO';
 import { PROJECT_STATUSES, projectStatusView } from '../utils/projectStatus';
 import Icon from './Icon';
+import ProjectLink from './ProjectLink';
 import StatusBadge from './StatusBadge';
 
 const subscribeToNothing = () => () => {};
@@ -228,7 +229,7 @@ export default function Projects({ initialProjects }) {
                                     <span className="proj-featured-label"><Icon name="star" size={12} /> {t('projects.featuredLabel')}</span>
                                     <div className="proj-featured-title-row">
                                         <h2 id="featured-title" className="proj-featured-title">
-                                            <Link to={projectPath(featured)} state={linkState(featured)} className="card-link">{featured.title}</Link>
+                                            <ProjectLink to={projectPath(featured)} state={linkState(featured)} className="card-link">{featured.title}</ProjectLink>
                                         </h2>
                                         <StatusBadge status={featured.status} />
                                     </div>
@@ -250,14 +251,14 @@ export default function Projects({ initialProjects }) {
                                             {t('modal.liveDemo')} <Icon name="external" />
                                         </a>
                                     )}
-                                    <Link
+                                    <ProjectLink
                                         to={projectPath(featured)}
                                         state={linkState(featured)}
                                         className={`btn ${featured.demoLink ? '' : 'primary'}`}
                                         aria-label={`${t('projects.viewDetails')}: ${featured.title}`}
                                     >
                                         {t('projects.viewDetails')} <Icon name="arrow-right" />
-                                    </Link>
+                                    </ProjectLink>
                                     {featured.link && (
                                         <a href={featured.link} target="_blank" rel="noopener noreferrer" className="btn ghost">
                                             <Icon name="repo" /> {t('modal.repo')}
@@ -316,7 +317,7 @@ export default function Projects({ initialProjects }) {
                                 <div className="proj-grid-body">
                                     <div className="proj-grid-header">
                                         <h2 className="proj-grid-title">
-                                            <Link to={projectPath(p)} state={linkState(p)} className="card-link">{p.title}</Link>
+                                            <ProjectLink to={projectPath(p)} state={linkState(p)} className="card-link">{p.title}</ProjectLink>
                                         </h2>
                                         {p.icon && <span className="proj-grid-icon" aria-hidden="true">{p.icon}</span>}
                                     </div>

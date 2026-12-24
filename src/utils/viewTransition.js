@@ -19,3 +19,18 @@ export function runViewTransition(kind, update) {
     // A newer transition or a hidden tab skips the animation; the update itself still runs.
     transition.ready.catch(() => {});
 }
+
+let announce = () => {};
+
+/** Resolves once the next route is on screen, or after a second if it never arrives. */
+export function nextRoute() {
+    return new Promise((resolve) => {
+        announce = resolve;
+        setTimeout(resolve, 1000);
+    });
+}
+
+/** Called by the app after a route change has been rendered and scrolled into place. */
+export function announceRoute() {
+    announce();
+}

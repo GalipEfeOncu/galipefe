@@ -4,7 +4,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import Icon from './components/Icon';
 import { useLanguage } from './context/LanguageContext';
-import { runViewTransition } from './utils/viewTransition';
+import { announceRoute, runViewTransition } from './utils/viewTransition';
 
 const About = lazy(() => import('./components/About'));
 const Projects = lazy(() => import('./components/Projects'));
@@ -92,6 +92,7 @@ function ScrollManager() {
 
     useEffect(() => {
         window.scrollTo(0, 0);
+        announceRoute();
         const frame = window.requestAnimationFrame(() => {
             document.getElementById('main-content')?.focus({ preventScroll: true });
         });

@@ -4,6 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { getProjectContent } from '../utils/projectContent';
 import { projectPath } from '../utils/projectSlug';
 import Icon from './Icon';
+import ProjectLink from './ProjectLink';
 import StatusBadge from './StatusBadge';
 
 // Build-time cards carry only a summary, which must not reach the detail page as a full project.
@@ -30,9 +31,9 @@ export function ShowcaseProject({ project, onImageError }) {
     const { t, lang } = useLanguage();
     return (
         <article className="showcase-card" aria-labelledby="showcase-title">
-            <Link to={projectPath(project)} state={linkState(project)} className="showcase-cover" tabIndex={-1} aria-hidden="true">
+            <ProjectLink to={projectPath(project)} state={linkState(project)} className="showcase-cover" tabIndex={-1} aria-hidden="true">
                 <Cover project={project} className="showcase-img" onLoadError={onImageError} />
-            </Link>
+            </ProjectLink>
             <div className="showcase-body">
                 <div className="showcase-top">
                     <span className="showcase-eyebrow">{t('home.showcase')}</span>
@@ -46,9 +47,9 @@ export function ShowcaseProject({ project, onImageError }) {
                             {t('home.tryLive')} <Icon name="external" />
                         </a>
                     )}
-                    <Link to={projectPath(project)} state={linkState(project)} className="btn">
+                    <ProjectLink to={projectPath(project)} state={linkState(project)} className="btn">
                         {t('projects.viewDetails')} <Icon name="arrow-right" />
-                    </Link>
+                    </ProjectLink>
                 </div>
             </div>
         </article>
@@ -66,7 +67,7 @@ export function SelectedProjects({ projects, onImageError }) {
             </div>
             <div className="projects-grid">
                 {projects.map((project) => (
-                    <Link
+                    <ProjectLink
                         key={project.docId ?? project.id}
                         to={projectPath(project)}
                         state={linkState(project)}
@@ -80,7 +81,7 @@ export function SelectedProjects({ projects, onImageError }) {
                             <span className="proj-grid-subtitle">{getProjectContent(project, lang).subtitle}</span>
                             <span className="proj-grid-footer"><StatusBadge status={project.status} /></span>
                         </span>
-                    </Link>
+                    </ProjectLink>
                 ))}
             </div>
         </div>
