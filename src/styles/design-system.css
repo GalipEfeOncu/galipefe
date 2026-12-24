@@ -1626,6 +1626,8 @@ textarea.form-input {
   object-fit: contain;
   flex: 0 0 auto;
 }
+/* The mark is white and would disappear on the light header. */
+[data-theme="light"] .dock-logo-mark { filter: invert(1); }
 
 .dock-separator {
   width: 1px;
