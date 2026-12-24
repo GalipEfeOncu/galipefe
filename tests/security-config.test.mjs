@@ -5,17 +5,27 @@ import { readFile } from 'node:fs/promises';
 const vercel = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
 const indexHtml = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 
-test('Vercel serves a report-only CSP with the application network sources and report endpoint', () => {
+test('Vercel enforces a CSP with the application network sources and report endpoint', () => {
     const headers = vercel.headers.find(({ source }) => source === '/(.*)').headers;
-    const reportOnly = headers.find(({ key }) => key === 'Content-Security-Policy-Report-Only');
+    const policy = headers.find(({ key }) => key === 'Content-Security-Policy');
 
-    assert.ok(reportOnly);
-    assert.match(reportOnly.value, /default-src 'self'/);
-    assert.match(reportOnly.value, /https:\/\/fonts\.googleapis\.com/);
-    assert.match(reportOnly.value, /https:\/\/firestore\.googleapis\.com/);
-    assert.match(reportOnly.value, /https:\/\/vitals\.vercel-insights\.com/);
-    assert.match(reportOnly.value, /report-uri \/api\/csp-report/);
-    assert.equal(headers.some(({ key }) => key === 'Content-Security-Policy'), false);
+    assert.ok(policy);
+    const directives = new Map(policy.value.split(';').map((directive) => {
+        const [name, ...sources] = directive.trim().split(/\s+/);
+        return [name, sources];
+    }));
+    assert.deepEqual(directives.get('default-src'), ["'self'"]);
+    assert.deepEqual(directives.get('script-src'), ["'self'"]);
+    assert.deepEqual(directives.get('report-uri'), ['/api/csp-report']);
+    assert.ok(directives.get('style-src').includes('https://fonts.googleapis.com'));
+    assert.ok(directives.get('font-src').includes('https://fonts.gstatic.com'));
+    for (const host of [
+        'https://firestore.googleapis.com',
+        'https://identitytoolkit.googleapis.com',
+        'https://securetoken.googleapis.com',
+        'https://formspree.io',
+    ]) assert.ok(directives.get('connect-src').includes(host), host);
+    assert.equal(headers.some(({ key }) => key === 'Content-Security-Policy-Report-Only'), false);
 });
 
 test('HTML loads the theme script from the same origin and has no inline event handlers', () => {
