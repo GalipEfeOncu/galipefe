@@ -1,4 +1,4 @@
-import { collection, getDocs, doc, setDoc, deleteDoc, writeBatch, query, orderBy, where, serverTimestamp, runTransaction } from 'firebase/firestore';
+import { collection, getDocs, doc, setDoc, deleteDoc, writeBatch, query, orderBy, where, serverTimestamp, runTransaction } from 'firebase/firestore/lite';
 import { db, isFirebaseConfigured } from '../config/firebase';
 import { mergeProjectIdentities, nextAvailableIdFrom } from '../utils/projectIdentity';
 import { normalizeProjectArrays } from '../utils/projectData';
