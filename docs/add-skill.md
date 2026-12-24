@@ -40,8 +40,8 @@ About sayfasındaki teknoloji grupları:
 
 ```js
 {
-    titleKey: 'about.skillCategories.frameworks',
-    items: ['React', 'Vite', 'Unity', '.NET', 'Git']
+    titleKey: 'about.skillCategories.web',
+    items: ['React', 'Next.js', 'TypeScript']
 }
 ```
 

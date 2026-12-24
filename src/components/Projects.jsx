@@ -8,6 +8,7 @@ import { projectPath } from '../utils/projectSlug';
 import { publicProjectService } from '../services/publicProjectService';
 import useSEO from '../hooks/useSEO';
 import { PROJECT_STATUSES, projectStatusView } from '../utils/projectStatus';
+import StatusBadge from './StatusBadge';
 
 // Prefetch Modal chunk on first card hover to eliminate lazy-load delay
 const prefetchModal = () => import('./Modal');
@@ -16,17 +17,6 @@ const CATEGORY_KEYS = ['AI/Automation', 'Web', 'Games', 'Tools', 'Other'];
 
 function getCategory(project) {
     return CATEGORY_KEYS.includes(project.category) ? project.category : 'Other';
-}
-
-function StatusBadge({ status }) {
-    const { t } = useLanguage();
-    const { className, labelKey } = projectStatusView(status);
-    return (
-        <span className={`status ${className}`}>
-            <span className="led" />
-            {t(labelKey)}
-        </span>
-    );
 }
 
 function ProjectImage({ project, height = 140, className = '', loading = 'lazy', onLoadError }) {

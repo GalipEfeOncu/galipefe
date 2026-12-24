@@ -84,6 +84,18 @@ test('static list and detail pages hydrate from the same fixture catalog', () =>
     assert.equal(detailData.lang, listData.lang);
 });
 
+test('the home page carries a summary of only the first four projects', () => {
+    const catalog = [1, 2, 3, 4, 5].map((id) => ({
+        docId: `project-${id}`, id, title: `Project ${id}`, status: 'Live', subtitleTr: 'Özet', description: 'Long text', tags: ['React'],
+    }));
+    const { homeProjects, projects: list } = buildPageData({ type: 'home' }, { lang: 'tr' }, catalog);
+
+    assert.deepEqual(homeProjects.map(({ docId }) => docId), ['project-1', 'project-2', 'project-3', 'project-4']);
+    assert.deepEqual(homeProjects[0], { docId: 'project-1', id: 1, title: 'Project 1', status: 'Live', subtitleTr: 'Özet' });
+    assert.equal(list, undefined);
+    assert.deepEqual(buildPageData({ type: 'home' }, { lang: 'tr' }, null).homeProjects, []);
+});
+
 test('404 output keeps its route metadata, noindex flag, and static 404 marker', () => {
     const page = makeNotFoundPage('/repo/dist', 'Not found', 'Missing page');
     const htmlPayload = serializePrerenderData({ lang: 'en' }, page.type === 'not-found');

@@ -71,7 +71,7 @@ Projects
 - Yeni statik UI metinleri iki locale altında aynı yapıda bulunmalıdır.
 - Dil seçicisi aynı sayfanın karşı dildeki adresine normal bağlantıyla gider; URL dili, kayıtlı tercih veya tarayıcı dili tarafından geçersiz kılınmaz. `<html lang>` ilk HTML'de doğru üretilir.
 - `BrowserRouter` ve `StaticRouter` Türkçe public sayfalarda `/tr` basename kullanır; bileşenlerdeki mevcut `/projects` gibi `Link` hedefleri bu önekle otomatik çözülür.
-- `about.bio1..bio3` içindeki yalnızca `<strong>` parçaları `About.formatSafeHTML()` tarafından React elemanına çevrilir. Kullanıcı girdisini HTML gibi işlemeyin.
+- `about.bio1` ve `about.bio2` içindeki yalnızca `<strong>` parçaları `About.formatSafeHTML()` tarafından React elemanına çevrilir. Kullanıcı girdisini HTML gibi işlemeyin.
 
 ## Profil içeriği
 
@@ -85,7 +85,7 @@ Bu veri statiktir; Firestore tarafından değiştirilmez.
 
 ## Sayfalar ve bileşenler
 
-- `About`: hero, dinamik yaş, yetenekler, ilgi alanları ve etkileşimli AgentWorkflow konsolu.
+- `About`: hero, dinamik yaş, yetenekler ve ilgi alanları. Katalogdaki ilk proje hero'daki vitrin kartında, sonraki üçü Hakkımda bölümünün altındaki şeritte görünür; 900 px ve altında vitrin kartı gizlenir, ilk proje şeridin başına geçer (`HomeProjects.jsx`, `useHomeProjects.js`). Hangi projelerin çıkacağını yalnızca `/admin` sıralaması belirler. Build, kartların gösterdiği alanları `homeProjects` olarak sayfaya yazar (`src/utils/homeProjects.js`); katalog alınamazsa kartlar gizlenir veya eldeki veriyle kalır.
 - `TypingTest`: Contact sayfasındaki Monkeytype easter egg bağlantısından açılan, süre seçilebilir yerel yazma testi; arama motorları için `noindex` olarak işaretlenir.
 - `Projects`: Firestore verisi, önbellek, hata/yeniden deneme durumu, status filtresi, çalışan sıralama kontrolü, featured kart ve modal tetikleme. Featured kart ile modal, proje rolü ve doğrulanabilir sonuç alanlarını case-study özeti olarak gösterebilir.
 - `Contact`: iletişim kartları, sosyal bağlantılar ve Formspree destekli form. Form kimliği şu anda bileşendeki `FORMSPREE_FORM_ID` sabitidir; sabit boş bırakılırsa form demo modunda gönderimi simüle eder.

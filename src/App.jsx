@@ -194,7 +194,7 @@ function App({ prerenderData }) {
             <main id="main-content" tabIndex="-1">
                 <Suspense fallback={<PageLoader />}>
                     <Routes>
-                        <Route path="/" element={<About initialAge={prerenderData?.age} />} />
+                        <Route path="/" element={<About initialAge={prerenderData?.age} initialProjects={prerenderData?.homeProjects} />} />
                         <Route path="/projects" element={<Projects initialProjects={prerenderData?.projects} onOpenModal={setSelectedProject} />} />
                         <Route path="/projects/:slug" element={<ProjectDetail initialProject={prerenderData?.project} />} />
                         <Route path="/contact" element={<Contact />} />
