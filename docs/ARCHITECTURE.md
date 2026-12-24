@@ -48,10 +48,14 @@ Projects
     └─ Firestore `projects` (`published == true`, `archived == false`, `order` artan)
            ├─ npm run build: public HTML, detail route'ları ve sitemap üretir
            ├─ Tarayıcı: son başarılı yanıt localStorage önbelleğinden anında gösterilebilir
-           └─ Runtime Firebase yok/istek başarısızsa açık hata ve yeniden deneme gösterilir
+           └─ Runtime yapılandırma yok/istek başarısızsa açık hata ve yeniden deneme gösterilir
 ```
 
-- Firestore erişimi `src/services/projectService.js` üzerinden yapılır ve üç saniyelik timeout uygular.
+- Public sayfalar (`Projects`, `ProjectDetail`) Firebase SDK'sını yüklemez; `src/services/publicProjectService.js` Firestore REST API'sini `fetch` ile okur. İstek 10 saniyede iptal edilir; bağlantı hatası veya timeout'ta bir kez yinelenir. `src/services/projectService.js` ve `src/config/firebase.js` yalnızca `/admin` içindir; public bileşenlerden import etmeyin.
+- REST sorgusu, alan listesi ve belge çözümü `src/utils/firestoreRest.js` içindedir. Yeni bir public proje alanı oradaki `PROJECT_FIELDS` listesine eklenmezse sayfaya ulaşmaz.
+- Kapak görselleri büyük data URL olabildiği için liste sorgusu `image` alanını istemez. `src/utils/projectImages.js`, `docId` ve `updatedAt` aynıysa prerender verisindeki veya localStorage önbelleğindeki (`galipefe_projects_cache_v2`) kapağı yeniden kullanır; yalnızca yeni/değişen kapaklar belge bazında indirilir. `imageUpdatedAt`, eldeki kapağın hangi sürüme ait olduğunu tutar; indirme başarısızsa eski kapak ekranda kalır ve sonraki ziyarette yeniden denenir. `updatedAt` alanı olmayan kayıtların kapağı her katalog yüklemesinde yeniden indirilir.
+- Önbellekteki kapak önceki deployment'ın silinmiş dosyasını gösteriyorsa görsel hatasında kapak Firestore'dan bir kez istenir.
+- `ProjectDetail`, istek başarısızsa yeniden deneme düğmeli hata durumunu gösterir; "bulunamadı" durumu ve `noindex` yalnızca katalog başarıyla okunup proje bulunmadığında kullanılır.
 - `Projects` ile `Modal`, proje metinlerini `src/utils/projectContent.js` üzerinden seçili dildeki Firestore alanlarından (`subtitleEn/Tr`, `descriptionEn/Tr`, `roleEn/Tr`, `outcomeEn/Tr`, `learningsEn/Tr`) çözer; eksik alanda diğer locale, ardından ortak alan kullanılır.
 - `scripts/prerender.mjs`, aynı public Firestore filtresini build-time REST API ile sorgular. Vercel'de Firebase env değerleri eksik veya public sorgu başarısızsa build hata verir; eksik katalogla deployment oluşturulmaz. Yerel ortamda Firebase erişilemiyorsa profil rotaları üretilebilir, fakat proje rotaları ve proje sitemap kayıtları atlanır.
 - Proje detay yolu `src/utils/projectSlug.js` tarafından Firestore'un değişmez `docId` alanı üzerinden üretilir (`/projects/<docId>`); bu alan yoksa benzersiz proje `id` yedek kullanılır. Başlık veya çeviri anahtarı değişse de URL değişmez. Build, slug çakışmalarında yanlış içeriği yayımlamak yerine hata verir. Yeni proje ya da Firestore içerik değişikliği statik HTML'e/sitemap'e ancak sonraki deployment'ta yansır.
