@@ -133,15 +133,16 @@ export default function About({ initialAge, initialProjects }) {
                 <div className="container">
                     <div className="about-grid-flow">
                         
-                        {/* Biography / Story */}
-                        <div className="about-biography">
-                            <div>
-                                <h3 className="about-bio-heading">{t('about.title')}</h3>
-                            </div>
-                            <div className="about-bio-text">
-                                <p>{formatSafeHTML(t('about.bio1').replace('{age}', age))}</p>
-                                <p>{formatSafeHTML(t('about.bio2'))}</p>
-                            </div>
+                        <div className="about-intro">
+                            {/* Biography / Story */}
+                            <div className="about-biography">
+                                <div>
+                                    <h3 className="about-bio-heading">{t('about.title')}</h3>
+                                </div>
+                                <div className="about-bio-text">
+                                    <p>{formatSafeHTML(t('about.bio1').replace('{age}', age))}</p>
+                                    <p>{formatSafeHTML(t('about.bio2'))}</p>
+                                </div>
                         </div>
 
                         {/* Facts Cards Grid */}
@@ -162,6 +163,7 @@ export default function About({ initialAge, initialProjects }) {
                                 <span className="metadata-card-label">{t('about.interestsPanel')}</span>
                                 <span className="metadata-card-value">{interests.join(' · ')}</span>
                             </div>
+                        </div>
                         </div>
 
                         {projects.length > 1 && <SelectedProjects projects={projects} onImageError={recoverImage} />}

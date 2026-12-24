@@ -40,7 +40,7 @@ export default function Header({ theme, toggleTheme }) {
     }, [isMobileMenuOpen]);
 
     return (
-        <header ref={headerRef} style={{ position: 'fixed', top: 12, left: 0, right: 0, zIndex: 100, padding: '0 16px' }}>
+        <header ref={headerRef} className="site-header">
             <div className="dock-wrapper">
                 <div className="dock-container">
                     

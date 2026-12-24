@@ -45,6 +45,9 @@
   --r-md: 14px;
   --r-lg: 20px;
 
+  --page-width: 1200px;
+  --gutter: 24px;
+
   --display: 'Lora', 'Lora Fallback', 'Georgia', serif;
   --sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
   --mono: 'JetBrains Mono', monospace;
@@ -234,9 +237,9 @@ main:has(> .typing-test-page) {
 
 .container {
   width: 100%;
-  max-width: 960px;
+  max-width: calc(var(--page-width) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--gutter);
 }
 
 .section-padding {
@@ -414,11 +417,6 @@ main:has(> .typing-test-page) {
   padding: 100px 0 60px;
 }
 
-.hero-section .container {
-  max-width: 1400px;
-  padding: 0 48px;
-}
-
 .hero-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -499,7 +497,7 @@ main:has(> .typing-test-page) {
   position: relative;
   width: 100%;
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
 }
 
@@ -517,7 +515,6 @@ main:has(> .typing-test-page) {
 .home-cover-fallback { display: grid; place-items: center; width: 100%; height: 100%; background: var(--bg-2); color: var(--muted); font-family: var(--mono); font-size: 13px; }
 .home-projects { display: flex; flex-direction: column; gap: 24px; }
 .home-projects-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; }
-.home-projects-heading .about-bio-heading { text-align: left; }
 .home-projects-all { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: none; }
 .home-projects-all:hover { text-decoration: underline; text-underline-offset: 3px; }
 .home-projects .proj-grid-card { text-decoration: none; }
@@ -602,10 +599,17 @@ main:has(> .typing-test-page) {
   gap: 64px;
 }
 
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+}
+
 /* Metadata Cards Grid */
 .about-metadata-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 
@@ -642,11 +646,8 @@ main:has(> .typing-test-page) {
 .about-biography {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
   gap: 24px;
   max-width: 768px;
-  margin: 0 auto;
 }
 
 .about-bio-heading {
@@ -656,7 +657,6 @@ main:has(> .typing-test-page) {
   color: var(--text);
   font-family: var(--display);
   letter-spacing: -0.02em;
-  text-align: center;
 }
 
 .about-bio-text {
@@ -666,8 +666,6 @@ main:has(> .typing-test-page) {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  align-items: center;
-  text-align: center;
 }
 
 .about-bio-text strong {
@@ -789,7 +787,6 @@ main:has(> .typing-test-page) {
 .projects-page-container {
   padding-top: 110px;
   padding-bottom: 100px;
-  max-width: 1200px; /* Wider Display */
 }
 
 .page-header {
@@ -1197,7 +1194,6 @@ main:has(> .typing-test-page) {
 .contact-page-container {
   padding-top: 110px;
   padding-bottom: 100px;
-  max-width: 1200px;
   display: flex;
   flex-direction: column;
   gap: 64px; /* Generous breathing room */
@@ -1562,9 +1558,18 @@ textarea.form-input {
 /* ============================================================
    Floating Dock Header (Desktop Spaced Out Navigation)
    ============================================================ */
+.site-header {
+  position: fixed;
+  top: 12px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 0 var(--gutter);
+}
+
 .dock-wrapper {
   width: 100%;
-  max-width: 1200px;
+  max-width: var(--page-width);
   margin: 0 auto;
 }
 
@@ -1826,8 +1831,8 @@ footer {
   text-align: center;
 }
 
-.site-footer { padding: 20px 24px; color: var(--dim); font-family: var(--mono); font-size: 11px; }
-.site-footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.site-footer { padding: 20px var(--gutter); color: var(--dim); font-family: var(--mono); font-size: 11px; }
+.site-footer-inner { max-width: var(--page-width); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 .site-footer-links { display: flex; gap: 14px; flex-wrap: wrap; }
 .site-footer-links a { color: var(--text-2); text-decoration: none; }
 .site-footer-links a:hover { color: var(--accent); }
@@ -1889,8 +1894,7 @@ footer {
   .hero-desc-text { max-width: 100%; }
   .hero-right { display: none; }
   .home-projects .proj-grid-card:first-child { display: flex; }
-  .about-biography { grid-template-columns: 1fr; gap: 24px; }
-  .about-metadata-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-intro { grid-template-columns: 1fr; gap: 40px; }
   .skills-categories { grid-template-columns: 1fr; }
   
   .projects-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1899,10 +1903,10 @@ footer {
 
 @media (max-width: 768px) {
   .hero-section { padding: 104px 0 100px; }
-  .hero-section .container { padding: 0 24px; }
   .hero-title-main { font-size: 40px; }
-  .about-bio-heading { font-size: 28px; text-align: center; }
+  .about-bio-heading { font-size: 28px; }
   .section-padding { padding: 60px 0; }
+  .about-details { padding-top: 96px; } /* the hero's scroll button must not leave the heading under the header */
   .dock-mobile-toggle { display: flex !important; }
   .dock-nav { display: none !important; }
   
@@ -1930,6 +1934,7 @@ footer {
 }
 
 @media (max-width: 480px) {
+  :root { --gutter: 16px; }
   .about-metadata-grid { gap: 12px; }
   .metadata-card { padding: 16px; }
   .hero-title-main { font-size: 34px; }
