@@ -1,67 +1,51 @@
-# Galip Efe Öncü — AI Agent Systems
+# Galip Efe Öncü — Portfolio
 
-Galip Efe Öncü'nün AI agent sistemleri, otomasyon, web uygulamaları ve geliştirici araçları çalışmalarını sergileyen iki dilli kişisel portfolyosu.
+The bilingual portfolio behind galipefeoncu.com, with an editable project catalog and statically generated public pages.
 
-Canlı site: [www.galipefeoncu.com](https://www.galipefeoncu.com/)
+**Status:** Live site · **Stack:** React · React Router · Vite · Firestore · Vercel
 
-## Teknolojiler
+[View the portfolio](https://www.galipefeoncu.com/) · [Browse projects](https://www.galipefeoncu.com/projects)
 
-- React 19, React Router 7, Vite 7
-- Vanilla CSS tasarım sistemi; koyu/açık tema
-- Özel TR/EN i18n context'i
-- Firebase Authentication + Firestore proje yönetimi ve build-time statik sayfa üretimi
-- Formspree destekli iletişim formu
-- Vercel Analytics, Speed Insights ve Vercel deployment
+## What it does
 
-## Yerelde çalıştırma
+- Publishes projects from Firestore with stable, document-ID-based detail URLs.
+- Prerenders the public pages and sitemap at build time and hydrates them with React for client interaction.
+- Provides English and Turkish content, light and dark modes, and authenticated editing for project entries.
 
-```bash
+## Getting started
+
+```sh
 npm ci
 npm run dev
 ```
 
-Varsayılan geliştirme adresi `http://localhost:5173/` olur.
+Node.js 24 is required. For a production build with the complete project catalog, copy [`.env.example`](./.env.example) to `.env` and configure Firebase as described in the [Firebase guide](./docs/firebase-admin.md). Vercel builds fail when they cannot read the published catalog. Publish Firestore changes by redeploying when the static pages and sitemap need to reflect them; the admin panel has a button for it.
 
-## Kontroller
+## Project structure
 
-```bash
+- [`src/`](./src/) contains the UI, routing, localization and Firebase access.
+- [`scripts/prerender.mjs`](./scripts/prerender.mjs) builds the public HTML and sitemap.
+- [`api/`](./api/) contains the Vercel functions for CSP reports and redeploys.
+- [`vercel.json`](./vercel.json) configures deployment and routing.
+
+## Validation
+
+```sh
 npm run lint
 npm test
 npm run build
 npm run preview
 ```
 
-`npm test`; proje verisi, prerender, sitemap, çeviri eşliği, yönetim servisi ve güvenlik ayarı testlerini çalıştırır. Firestore kuralları `npm run test:rules` ile test edilir (Java 21 gerekir). GitHub Actions aynı kontrolleri her PR'da ve `main` push'unda çalıştırır.
+The tests cover project data, prerendering, the sitemap, translations, the admin service and the security headers. `npm run test:rules` tests the Firestore rules and needs Java 21. GitHub Actions runs all of them on pull requests and pushes to `main`.
 
-`npm run build`, `/`, `/projects`, `/contact` ve yayınlanmış her proje için sunucu tarafında HTML üretir, istemci tarafında React ile hydrate eder. Proje detayları `/projects/<Firestore document ID>` biçiminde kalıcı URL alır. Firestore'daki yeni/yayımlanmış proje değişiklikleri arama motorlarına statik HTML ve sitemap olarak aktarılmak için yeni bir deployment gerektirir.
+## Documentation
 
-## Ortam değişkenleri
+- [Architecture](./docs/ARCHITECTURE.md)
+- [Publishing a project](./docs/add-project.md)
+- [Documentation index](./docs/README.md)
+- [Contributing conventions](./CLAUDE.md)
 
-Public proje kataloğunun tek kaynağı Firestore'dur. Tam proje sayfası ve dinamik sitemap üretimi için yerel build'de `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID` ve `VITE_FIREBASE_APP_ID` değerleri gerekir. Vercel build'i yayınlanmış Firestore kataloğunu okuyamazsa eksik proje sayfaları yayımlanmaması için hata verir. Değişken adları ve admin akışı için [`docs/firebase-admin.md`](./docs/firebase-admin.md) dosyasına bakın. Formspree form kimliği şu anda `src/components/Contact.jsx` içinde istemciye açık bir sabit olarak tanımlıdır.
+## License
 
-Değişken adları için [`.env.example`](./.env.example) dosyasını `.env` olarak kopyalayın. Gerçek `.env` değerlerini commit etmeyin.
-
-## Proje yapısı
-
-```text
-src/
-├─ components/      sayfalar, modal, admin ve etkileşimli bileşenler
-├─ context/         dil state'i ve t() fonksiyonu
-├─ data/            profil ve çeviri verileri
-├─ services/        Firestore veri erişimi
-├─ hooks/           sayfa SEO yönetimi
-└─ styles/          aktif tasarım sistemi
-scripts/
-└─ prerender.mjs    public HTML rotaları ve Firestore tabanlı sitemap üretimi
-public/             favicon, robots.txt ve optimize görseller
-docs/               mimari ve görev rehberleri
-```
-
-## Claude Code ve dokümantasyon
-
-- [`CLAUDE.md`](./CLAUDE.md): Claude Code için ana repository talimatları. `AGENTS.md` yalnızca bu dosyaya yönlendirir.
-- [`.claude/`](./.claude): paylaşılan Claude Code izinleri (`settings.json`) ve önizleme sunucuları (`launch.json`).
-- [`docs/README.md`](./docs/README.md): görev bazlı doküman dizini.
-- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md): runtime, state, veri önceliği, i18n, Firebase, SEO ve deployment mimarisi.
-
-Bir görevde önce `CLAUDE.md`, sonra yalnızca ilgili rehber okunmalıdır. Komut, veri şeması veya mimari değiştiğinde doküman aynı değişiklikte güncellenir.
+The source code is available under the [MIT License](./LICENSE). Personal content, including biography text, photos, project descriptions and project images, is not covered by that license and remains © Galip Efe Öncü.
