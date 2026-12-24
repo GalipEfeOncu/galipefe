@@ -1,10 +1,10 @@
 export const translations = {
     en: {
         seo: {
-            aboutTitle: "Galip Efe Öncü | AI Agent Systems",
-            aboutDesc: "Galip Efe Öncü builds AI agent systems for project research, positioning, and ad-content workflows.",
-            projectsDesc: "Explore AI agent systems, automation workflows, and experimental products by Galip Efe Öncü.",
-            contactDesc: "Get in touch with Galip Efe Öncü about AI agent systems, growth automation, or content workflows.",
+            aboutTitle: "Galip Efe Öncü | Software Developer",
+            aboutDesc: "Galip Efe Öncü is a software developer who uses AI tools to turn ideas into working web apps, desktop tools, and AI-powered software.",
+            projectsDesc: "Web apps, desktop tools, AI-powered software, and games built by Galip Efe Öncü.",
+            contactDesc: "Get in touch with Galip Efe Öncü about a project idea, a job offer, or a question.",
             typingTestDesc: "A private typing-test easter egg in Galip Efe Öncü's portfolio.",
             notFoundTitle: "Page Not Found | Galip Efe Öncü",
             notFoundDesc: "The requested page could not be found. Return to Galip Efe Öncü's portfolio homepage."
@@ -34,7 +34,7 @@ export const translations = {
             mobileNavigation: "Mobile navigation"
         },
         footer: {
-            builtWith: "AI systems & practical automation",
+            builtWith: "Web apps & AI-powered software",
             links: "Explore"
         },
         nav: {
@@ -44,8 +44,8 @@ export const translations = {
         },
         hero: {
             welcome: "Hi there, I'm",
-            role: "AI Agent Systems Builder",
-            desc: "I design AI agent systems that take a project from research and positioning to campaign ideas and usable ad content.",
+            role: "Software Developer",
+            desc: "I use AI tools to turn ideas into working products. I build web apps, desktop tools, and AI-powered software.",
             interests: {
                 gaming: "Gaming",
                 walking: "Walking",
@@ -53,52 +53,42 @@ export const translations = {
                 fitness: "Fitness"
             }
         },
-        agentWorkflow: {
-            label: "Example agent workflow",
-            eyebrow: "WORKFLOW CONSOLE",
-            title: "From signal to a usable handoff.",
-            state: "human review included",
-            outputLabel: "CURRENT STEP",
-            steps: {
-                research: { label: "Research", title: "Ground the work in real signals.", desc: "Collect the brief, market context, and source material before making a recommendation." },
-                build: { label: "Claude Code", title: "Turn decisions into working output.", desc: "Use an implementation agent to shape the site, workflow, or supporting tool around the approved direction." },
-                orchestrate: { label: "n8n", title: "Connect repeatable steps.", desc: "Orchestrate handoffs so research, content, and follow-ups can move through a reliable flow." },
-                review: { label: "Human review", title: "Keep judgment where it matters.", desc: "Check claims, tone, and delivery before anything becomes customer-facing." },
-                deliver: { label: "Delivery", title: "Hand off a usable next action.", desc: "Package the approved output as a clear brief, campaign direction, or implementation-ready asset." }
-            }
+        home: {
+            showcase: "Featured project",
+            tryLive: "Try it live",
+            moreProjects: "More projects",
+            allProjects: "All projects"
         },
         about: {
             title: "About Me",
-            bio1: "I'm <strong>{age}</strong> and based in <strong>Konya</strong>, Turkey. I build AI agent systems for people who need to move a project from an idea to a clearer, more repeatable execution plan.",
-            bio2: "My Software Engineering background at <strong>Fırat University</strong> gives those systems a practical foundation: clear inputs, reliable tools, and workflows people can actually use.",
-            bio3: "My focus is AI agent systems: turning repeated work into clear workflows for research, project positioning, campaign planning, and content production. I like making automation practical enough to use, not just interesting to demo.",
+            bio1: "I'm <strong>{age}</strong> and based in <strong>Konya</strong>, Turkey, with a software engineering background from <strong>Fırat University</strong>. I have built web apps, desktop tools, and games in areas ranging from shared household expenses to requirements analysis.",
+            bio2: "I use AI tools when I code. I decide what gets built, where its limits are, and when it is good enough. That lets me turn an idea into something people can try in a short time.",
             facts: {
                 locationVal: "Konya, Turkey",
                 universityVal: "Fırat University - Software Eng.",
                 languagesVal: "Turkish (Native) · English (B2)"
             },
             cta: {
-                projectsTitle: "What I build",
-                projectsDesc: "Agent workflows, automation, and practical product experiments.",
-                briefTitle: "Share a project brief",
-                briefDesc: "Tell me what you want to automate, clarify, or turn into a useful output."
+                projectsTitle: "See my projects",
+                briefTitle: "Get in touch",
+                briefDesc: "Have an idea, a job offer, or a question? Write to me."
             },
             interestsPanel: "interests",
-            stackPanel: "stack · what I work with",
+            stackPanel: "What I work with",
             skillCategories: {
-                agentSystems: "AI Agent Systems",
-                growthAutomation: "Growth Automation",
-                productDelivery: "Product Delivery",
-                foundations: "Technical Foundations"
+                web: "Web",
+                backend: "Backend & Data",
+                ai: "AI",
+                products: "Desktop, Games & Delivery"
             },
             kvLocation: "location",
             kvEdu: "edu",
             kvLang: "lang",
-            scrollToDetails: "about me – scroll down"
+            scrollToDetails: "projects – scroll down"
         },
         projects: {
             title: "Projects",
-            subtitle: "AI agent systems, automation workflows, and practical experiments built to turn ideas into action.",
+            subtitle: "Web apps, desktop tools, AI-powered software, and games I have built.",
             filters: {
                 all: "All",
                 live: "Live",
@@ -173,20 +163,20 @@ export const translations = {
         },
         contact: {
             title: "Let's Connect",
-            subtitle: "Have a project to position, a workflow to automate, or content to produce? Let's talk.",
+            subtitle: "Have an idea, a job offer, or a question? Write to me.",
             elsewhere: "Find Me Elsewhere",
             heading: "Say hi.",
             formName: "Name",
             formEmail: "Email",
-            formMessage: "Your project brief",
+            formMessage: "Your message",
             formNamePlaceholder: "Your name",
             formEmailPlaceholder: "you@example.com",
-            formMessagePlaceholder: "What are you trying to achieve, and where does the work get stuck?",
-            formSubmit: "Send brief",
+            formMessagePlaceholder: "What would you like to talk about?",
+            formSubmit: "Send message",
             formSubmitting: "Sending...",
             formSuccess: "Thanks! Your message has been sent successfully.",
             formError: "Oops! There was a problem submitting your message. Please try mail directly.",
-            formTitle: "Share a project brief",
+            formTitle: "Send me a message",
             availabilityStatus: "open to work",
             availabilityTypes: "full-time · freelance · side projects",
             responseLabel: "response",
@@ -200,8 +190,8 @@ export const translations = {
                 linkedin: "LinkedIn",
                 email: "Email"
             },
-            formInfoLive: "This form sends your brief directly to my inbox via Formspree.",
-            formBriefHint: "A few lines on your goal, current process, and desired outcome are enough to start.",
+            formInfoLive: "Your message goes straight to my inbox via Formspree.",
+            formBriefHint: "If it is about a project, a few lines on what you want to make are enough.",
             formInfoDemo: "Demo Mode: Formspree ID is not configured. Submissions will be logged to the console.",
             formPrivacy: "Your name, email, and message are sent to Formspree only to deliver this message.",
             formEmailLink: "Email me directly instead."
@@ -209,10 +199,10 @@ export const translations = {
     },
     tr: {
         seo: {
-            aboutTitle: "Galip Efe Öncü | Yapay Zeka Agent Sistemleri",
-            aboutDesc: "Galip Efe Öncü; proje araştırması, konumlandırma ve reklam içeriği iş akışları için yapay zeka agent sistemleri geliştirir.",
-            projectsDesc: "Galip Efe Öncü'nün yapay zeka agent sistemlerini, otomasyon iş akışlarını ve deneysel ürünlerini keşfedin.",
-            contactDesc: "Yapay zeka agent sistemleri, büyüme otomasyonu veya içerik iş akışları için Galip Efe Öncü ile iletişime geçin.",
+            aboutTitle: "Galip Efe Öncü | Yazılım Geliştirici",
+            aboutDesc: "Yazılım geliştirici Galip Efe Öncü, yapay zekâ araçlarını kullanarak fikirleri çalışan web uygulamalarına, masaüstü araçlarına ve yazılımlara dönüştürüyor.",
+            projectsDesc: "Galip Efe Öncü'nün geliştirdiği web uygulamaları, masaüstü araçları, yapay zekâ destekli yazılımlar ve oyunlar.",
+            contactDesc: "Proje fikri, iş teklifi veya soruların için Galip Efe Öncü ile iletişime geç.",
             typingTestDesc: "Galip Efe Öncü portfolyosundaki gizli yazma testi easter egg'i.",
             notFoundTitle: "Sayfa Bulunamadı | Galip Efe Öncü",
             notFoundDesc: "Aradığınız sayfa bulunamadı. Galip Efe Öncü'nün portfolyo ana sayfasına dönebilirsiniz."
@@ -242,7 +232,7 @@ export const translations = {
             mobileNavigation: "Mobil gezinme"
         },
         footer: {
-            builtWith: "Yapay zeka sistemleri ve pratik otomasyon",
+            builtWith: "Web uygulamaları ve yapay zekâ destekli yazılımlar",
             links: "Keşfet"
         },
         nav: {
@@ -252,8 +242,8 @@ export const translations = {
         },
         hero: {
             welcome: "Merhaba, ben",
-            role: "Yapay Zeka Agent Sistemleri Geliştiricisi",
-            desc: "Bir projeyi araştırmadan konumlandırmaya, kampanya fikrinden kullanılabilir reklam içeriğine taşıyan yapay zeka agent sistemleri tasarlıyorum.",
+            role: "Yazılım Geliştirici",
+            desc: "Yapay zekâ araçlarını kullanarak fikirleri çalışan ürünlere dönüştürüyorum. Web uygulamaları, masaüstü araçları ve yapay zekâ destekli yazılımlar geliştiriyorum.",
             interests: {
                 gaming: "Oyun",
                 walking: "Yürüyüş",
@@ -261,52 +251,42 @@ export const translations = {
                 fitness: "Spor"
             }
         },
-        agentWorkflow: {
-            label: "Örnek agent iş akışı",
-            eyebrow: "İŞ AKIŞI KONSOLU",
-            title: "Sinyalden kullanılabilir çıktıya.",
-            state: "insan onayı dahil",
-            outputLabel: "AKTİF ADIM",
-            steps: {
-                research: { label: "Araştırma", title: "İşi gerçek sinyallere dayandır.", desc: "Öneri üretmeden önce brief'i, pazar bağlamını ve kaynak materyali bir araya getir." },
-                build: { label: "Claude Code", title: "Kararı çalışan çıktıya dönüştür.", desc: "Onaylanan yön doğrultusunda siteyi, iş akışını veya destekleyici aracı bir uygulama agent'ıyla şekillendir." },
-                orchestrate: { label: "n8n", title: "Tekrarlanan adımları bağla.", desc: "Araştırma, içerik ve takip işlerinin güvenilir bir akışta ilerlemesi için geçişleri orkestre et." },
-                review: { label: "İnsan onayı", title: "Muhakemeyi doğru yerde tut.", desc: "Müşteriyle buluşacak her şeyden önce iddiaları, tonu ve teslimi kontrol et." },
-                deliver: { label: "Teslim", title: "Kullanılabilir bir sonraki adımı teslim et.", desc: "Onaylanan çıktıyı net bir brief, kampanya yönü veya uygulamaya hazır varlık olarak paketle." }
-            }
+        home: {
+            showcase: "Öne çıkan proje",
+            tryLive: "Canlı dene",
+            moreProjects: "Diğer projeler",
+            allProjects: "Tüm projeler"
         },
         about: {
             title: "Hakkımda",
-            bio1: "<strong>{age}</strong> yaşındayım ve <strong>Konya</strong>'dayım. Bir projeyi fikir aşamasından daha net, tekrarlanabilir bir uygulama planına taşıyan yapay zeka agent sistemleri geliştiriyorum.",
-            bio2: "<strong>Fırat Üniversitesi</strong> Yazılım Mühendisliği altyapım; bu sistemleri net girdiler, güvenilir araçlar ve gerçekten kullanılabilir iş akışlarıyla kurmama yardımcı oluyor.",
-            bio3: "Şu an odağım yapay zeka agent sistemleri. Tekrarlanan işleri; araştırma, proje konumlandırması, kampanya planı ve içerik üretimi için net iş akışlarına dönüştürüyorum. Benim için otomasyonun gösterişli olmasından çok, gerçekten kullanılabilir olması önemli.",
+            bio1: "<strong>{age}</strong> yaşındayım ve <strong>Konya</strong>'dayım. Yazılım mühendisliği altyapım <strong>Fırat Üniversitesi</strong>'nden geliyor. Ortak ev harcamalarından gereksinim analizine kadar farklı alanlarda web uygulamaları, masaüstü araçları ve oyunlar geliştirdim.",
+            bio2: "Kod yazarken yapay zekâ araçlarından yararlanıyorum. Neyin yapılacağına, sınırlarına ve ne zaman yeterince iyi olduğuna ben karar veriyorum. Böylece bir fikri kısa sürede denenebilir bir ürüne dönüştürebiliyorum.",
             facts: {
                 locationVal: "Konya, Türkiye",
                 universityVal: "Fırat Üniversitesi · Yazılım Müh.",
                 languagesVal: "Türkçe (ana dil) · İngilizce (B2)"
             },
             cta: {
-                projectsTitle: "Neler kuruyorum",
-                projectsDesc: "Agent iş akışları, otomasyonlar ve uygulanabilir ürün deneyleri.",
-                briefTitle: "Proje brief'ini paylaş",
-                briefDesc: "Neyi otomatikleştirmek, netleştirmek veya kullanılabilir bir çıktıya dönüştürmek istediğini anlat."
+                projectsTitle: "Projelerime bak",
+                briefTitle: "Bana yaz",
+                briefDesc: "Bir fikrin, iş teklifin veya sormak istediğin bir şey varsa yaz."
             },
-            interestsPanel: "İlgi alanlarım",
+            interestsPanel: "ilgi alanları",
             stackPanel: "Kullandığım teknolojiler",
             skillCategories: {
-                agentSystems: "Yapay zeka agent sistemleri",
-                growthAutomation: "Büyüme otomasyonu",
-                productDelivery: "Ürün teslimi",
-                foundations: "Teknik altyapı"
+                web: "Web",
+                backend: "Sunucu ve veri",
+                ai: "Yapay zekâ",
+                products: "Masaüstü, oyun ve yayın"
             },
             kvLocation: "konum",
             kvEdu: "okul",
             kvLang: "dil",
-            scrollToDetails: "hakkımda – aşağı kaydır"
+            scrollToDetails: "projeler – aşağı kaydır"
         },
         projects: {
             title: "Projeler",
-            subtitle: "Fikirleri aksiyona dönüştürmek için geliştirdiğim yapay zeka agent sistemleri, otomasyonlar ve pratik deneyler.",
+            subtitle: "Geliştirdiğim web uygulamaları, masaüstü araçları, yapay zekâ destekli yazılımlar ve oyunlar.",
             filters: {
                 all: "Tümü",
                 live: "Yayında",
@@ -381,19 +361,19 @@ export const translations = {
         },
         contact: {
             title: "İletişim",
-            subtitle: "Konumlandırmak istediğin bir proje, otomatikleştirmek istediğin iş akışı veya üretmek istediğin içerik varsa konuşalım.",
+            subtitle: "Bir fikrin, iş teklifin veya sormak istediğin bir şey varsa yaz.",
             elsewhere: "Diğer hesaplarım",
             formName: "Adın",
             formEmail: "E-posta adresin",
-            formMessage: "Proje brief'in",
+            formMessage: "Mesajın",
             formNamePlaceholder: "Adın ve soyadın",
             formEmailPlaceholder: "ornek@eposta.com",
-            formMessagePlaceholder: "Hedefin ne, süreç nerede tıkanıyor ve nasıl bir sonuç bekliyorsun?",
-            formSubmit: "Brief'i gönder",
+            formMessagePlaceholder: "Ne hakkında konuşmak istersin?",
+            formSubmit: "Mesajı gönder",
             formSubmitting: "Gönderiliyor...",
             formSuccess: "Teşekkürler, mesajın bana ulaştı.",
             formError: "Mesaj gönderilemedi. Biraz sonra tekrar deneyebilir veya doğrudan e-posta gönderebilirsin.",
-            formTitle: "Proje brief'ini paylaş",
+            formTitle: "Bana mesaj gönder",
             availabilityStatus: "iş fırsatlarına açık",
             availabilityTypes: "tam zamanlı · serbest işler · yan projeler",
             responseLabel: "geri dönüş",
@@ -408,8 +388,8 @@ export const translations = {
                 email: "E-posta"
             },
             heading: "Bana ulaş.",
-            formInfoLive: "Bu formdan gönderdiğin brief doğrudan gelen kutuma ulaşır.",
-            formBriefHint: "Hedefini, mevcut sürecini ve beklediğin sonucu birkaç cümleyle yazman yeterli.",
+            formInfoLive: "Mesajın doğrudan gelen kutuma ulaşır.",
+            formBriefHint: "Konu bir projeyse ne yapmak istediğini birkaç cümleyle anlatman yeterli.",
             formInfoDemo: "Demo modu: Formspree kimliği ayarlanmamış. Gönderimler yalnızca tarayıcı konsoluna kaydedilir.",
             formPrivacy: "Adın, e-posta adresin ve mesajın yalnızca mesajını iletmek için Formspree'e gönderilir.",
             formEmailLink: "Doğrudan e-posta gönder."

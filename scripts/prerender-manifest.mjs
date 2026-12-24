@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { projectPath, projectSlug } from '../src/utils/projectSlug.js';
 import { localizedPath, unlocalizedPath } from '../src/utils/localePath.js';
+import { pickHomeProjects } from '../src/utils/homeProjects.js';
 
 const STATIC_PATHS = ['/', '/projects', '/contact'];
 
@@ -31,6 +32,7 @@ export function buildProjectRouteManifest(projects, distDirectory, siteUrl, lang
 export function buildPageData(page, commonData, projects) {
     return {
         ...commonData,
+        ...(page.type === 'home' ? { homeProjects: pickHomeProjects(projects) } : {}),
         ...(page.type === 'projects' ? { projects } : {}),
         ...(page.type === 'project' ? { project: page.project } : {}),
     };

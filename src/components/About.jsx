@@ -2,7 +2,8 @@ import { useRef, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { SKILLS } from '../data/profile';
-import AgentWorkflow from './AgentWorkflow';
+import useHomeProjects from '../hooks/useHomeProjects';
+import { MoreProjects, ShowcaseProject } from './HomeProjects';
 import useSEO from '../hooks/useSEO';
 
 const base = import.meta.env.BASE_URL;
@@ -37,8 +38,10 @@ function formatSafeHTML(text) {
     });
 }
 
-export default function About({ initialAge }) {
+export default function About({ initialAge, initialProjects }) {
     const { t } = useLanguage();
+    const { projects, recoverImage } = useHomeProjects(initialProjects);
+    const [showcase, ...moreProjects] = projects;
     const age = useSyncExternalStore(
         subscribeToAge,
         computeAge,
@@ -52,12 +55,7 @@ export default function About({ initialAge }) {
         detailsSectionRef.current?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
     };
 
-    const interests = [
-        { icon: '🎮', label: t('hero.interests.gaming') },
-        { icon: '🚶', label: t('hero.interests.walking') },
-        { icon: '📚', label: t('hero.interests.reading') },
-        { icon: '💪', label: t('hero.interests.fitness') },
-    ];
+    const interests = ['gaming', 'walking', 'reading', 'fitness'].map((key) => t(`hero.interests.${key}`));
 
     return (
         <div className="about-page">
@@ -107,9 +105,9 @@ export default function About({ initialAge }) {
                             </div>
                         </div>
 
-                        {/* Hero Right: agent-workflow proof */}
+                        {/* Hero Right: the first project of the catalogue */}
                         <div className="hero-right">
-                            <AgentWorkflow />
+                            {showcase && <ShowcaseProject project={showcase} onImageError={recoverImage} />}
                         </div>
 
                     </div>
@@ -122,7 +120,7 @@ export default function About({ initialAge }) {
                     onClick={handleScrollDown}
                     aria-label={t('about.scrollToDetails')}
                 >
-                    <span>{t('about.title').toLowerCase()}</span>
+                    <span>{t('nav.projects').toLowerCase()}</span>
                     <div className="scroll-indicator-mouse">
                         <div className="scroll-indicator-wheel" />
                     </div>
@@ -134,7 +132,9 @@ export default function About({ initialAge }) {
                 <div className="container">
                     <div className="about-grid-flow">
                         
-                        {/* 3 Facts Cards Grid */}
+                        {moreProjects.length > 0 && <MoreProjects projects={moreProjects} onImageError={recoverImage} />}
+
+                        {/* Facts Cards Grid */}
                         <div className="about-metadata-grid">
                             <div className="metadata-card">
                                 <span className="metadata-card-label">{t('about.kvLocation')}</span>
@@ -148,6 +148,10 @@ export default function About({ initialAge }) {
                                 <span className="metadata-card-label">{t('about.kvLang')}</span>
                                 <span className="metadata-card-value">{t('about.facts.languagesVal')}</span>
                             </div>
+                            <div className="metadata-card">
+                                <span className="metadata-card-label">{t('about.interestsPanel')}</span>
+                                <span className="metadata-card-value">{interests.join(' · ')}</span>
+                            </div>
                         </div>
 
                         {/* Biography / Story (quote placed directly below description) */}
@@ -158,7 +162,6 @@ export default function About({ initialAge }) {
                             <div className="about-bio-text">
                                 <p>{formatSafeHTML(t('about.bio1').replace('{age}', age))}</p>
                                 <p>{formatSafeHTML(t('about.bio2'))}</p>
-                                <p>{formatSafeHTML(t('about.bio3'))}</p>
                             </div>
                         </div>
 
@@ -181,32 +184,8 @@ export default function About({ initialAge }) {
                             </div>
                         </div>
 
-                        {/* Hobbies / Interests */}
-                        <div className="interests-section">
-                            <div>
-                                <h3 className="about-bio-heading">{t('about.interestsPanel')}</h3>
-                            </div>
-                            <div className="interests-grid">
-                                {interests.map(i => (
-                                    <div key={i.label} className="interest-card">
-                                        <span className="interest-icon">{i.icon}</span>
-                                        <span className="interest-name">{i.label}</span>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* CTA buttons */}
+                        {/* Contact link */}
                         <div className="home-cta-links">
-                            <Link to="/projects" className="cta-banner-link">
-                                <div className="cta-banner-content">
-                                    <span className="cta-banner-title">{t('about.cta.projectsTitle')}</span>
-                                    <span className="cta-banner-desc">
-                                        {t('about.cta.projectsDesc')}
-                                    </span>
-                                </div>
-                                <span className="cta-banner-arrow">→</span>
-                            </Link>
                             <Link to="/contact#project-brief" className="cta-banner-link">
                                 <div className="cta-banner-content">
                                     <span className="cta-banner-title">{t('about.cta.briefTitle')}</span>

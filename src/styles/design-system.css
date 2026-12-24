@@ -494,24 +494,26 @@ main:has(> .typing-test-page) {
   align-items: center;
 }
 
-.agent-workflow { width: 100%; max-width: 460px; min-height: 360px; padding: 24px; display: flex; flex-direction: column; gap: 16px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow); }
-.agent-workflow-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-.agent-workflow-eyebrow, .agent-workflow-output-label { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--accent); }
-.agent-workflow h3 { margin-top: 7px; max-width: 300px; font-family: var(--display); font-size: 25px; line-height: 1.18; }
-.agent-workflow-state { padding: 5px 8px; border: 1px solid var(--accent-line); border-radius: 999px; color: var(--accent); background: var(--accent-soft); font: 10px var(--mono); white-space: nowrap; }
-.agent-workflow-steps { display: grid; grid-template-columns: 1fr; gap: 3px; }
-.agent-workflow-step { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; padding: 7px 10px; text-align: left; color: var(--text-2); border: 1px solid transparent; background: transparent; border-radius: var(--r-sm); font: 12px var(--mono); cursor: pointer; transition: color .18s ease, background .18s ease, border-color .18s ease; }
-.agent-workflow-step > span { color: var(--dim); font-size: 10px; }
-.agent-workflow-step:hover, .agent-workflow-step.active { color: var(--text); border-color: var(--accent-line); background: var(--accent-soft); }
-.agent-workflow-step.active > span { color: var(--accent); }
-.agent-workflow-output { margin-top: auto; min-height: 102px; padding: 15px 16px; border: 1px solid var(--border-soft); background: var(--bg-2); border-radius: var(--r); animation: workflowOutputIn .2s ease-out both; }
-.agent-workflow-output strong { display: block; margin-top: 8px; font-family: var(--display); font-size: 18px; }
-.agent-workflow-output p { margin-top: 7px; color: var(--text-2); font-size: 13px; line-height: 1.55; }
-
-@keyframes workflowOutputIn {
-  from { opacity: .55; transform: translateY(3px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+/* Home page projects */
+.showcase-card { width: 100%; max-width: 520px; overflow: hidden; text-align: left; background: var(--panel); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-lg); }
+.showcase-cover { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--border-soft); }
+.showcase-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+.showcase-card:hover .showcase-img { transform: scale(1.02); }
+.showcase-body { padding: 20px 24px 24px; }
+.showcase-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.showcase-eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.showcase-title { margin-top: 10px; font-family: var(--display); font-size: 28px; line-height: 1.2; color: var(--text); }
+.showcase-subtitle { margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--text-2); }
+.showcase-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.home-cover-fallback { display: grid; place-items: center; width: 100%; height: 100%; background: var(--bg-2); color: var(--muted); font-family: var(--mono); font-size: 13px; }
+.home-projects { display: flex; flex-direction: column; gap: 24px; }
+.home-projects-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; }
+.home-projects-heading .about-bio-heading { text-align: left; }
+.home-projects-all { color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: none; }
+.home-projects-all:hover { text-decoration: underline; text-underline-offset: 3px; }
+.home-projects .proj-grid-card { text-decoration: none; }
+.home-projects .proj-grid-img-wrap { display: block; }
+.home-projects .proj-grid-subtitle { margin-top: 0; font-size: 13px; line-height: 1.5; }
 
 .interactive-canvas-wrap {
   width: 100%;
@@ -593,7 +595,7 @@ main:has(> .typing-test-page) {
 /* Metadata Cards Grid */
 .about-metadata-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
 }
 
@@ -686,39 +688,6 @@ main:has(> .typing-test-page) {
   color: var(--text);
 }
 
-/* Interests */
-.interests-section {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.interests-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 12px;
-}
-
-.interest-card {
-  padding: 16px 20px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--r);
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  box-shadow: var(--shadow);
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.interest-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent-line);
-}
-
-.interest-icon { font-size: 22px; }
-.interest-name { font-size: 14px; font-weight: 500; color: var(--text); }
-
 /* Skills stack */
 .skills-section {
   display: flex;
@@ -762,8 +731,6 @@ main:has(> .typing-test-page) {
 /* Direct CTA links to other pages */
 .home-cta-links {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
 }
 
 .cta-banner-link {
@@ -1905,25 +1872,22 @@ footer {
   .hero-left { align-items: center; }
   .hero-desc-text { max-width: 100%; }
   .hero-right { max-width: 560px; margin: 0 auto; }
-  .agent-workflow { max-width: 560px; }
   .about-biography { grid-template-columns: 1fr; gap: 24px; }
   .about-metadata-grid { grid-template-columns: repeat(2, 1fr); }
   .skills-categories { grid-template-columns: 1fr; }
-  .home-cta-links { grid-template-columns: 1fr; }
   
   .projects-grid { grid-template-columns: repeat(2, 1fr); }
   .projects-skeleton-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 768px) {
-  .hero-section { padding-top: 80px; }
-  .hero-section { padding-bottom: 100px; }
+  .hero-section { padding: 104px 0 100px; }
+  .hero-section .container { padding: 0 24px; }
   .hero-title-main { font-size: 40px; }
   .about-bio-heading { font-size: 28px; text-align: center; }
   .section-padding { padding: 60px 0; }
   .dock-mobile-toggle { display: flex !important; }
   .dock-nav { display: none !important; }
-  .hero-right { display: none; }
   
   .modal-container { max-width: 100%; }
   .modal-hero { flex-direction: column; text-align: center; }
@@ -1993,7 +1957,6 @@ footer {
 /* ============================================================
    Editorial Aesthetics & Emoji Softening
    ============================================================ */
-.interest-icon,
 .proj-grid-icon,
 .projects-empty-icon,
 .cta-banner-arrow {
@@ -2002,7 +1965,6 @@ footer {
   transition: opacity 0.25s ease, filter 0.25s ease;
 }
 
-.interest-card:hover .interest-icon,
 .proj-grid-card:hover .proj-grid-icon,
 .cta-banner-link:hover .cta-banner-arrow {
   opacity: 1;

@@ -32,8 +32,8 @@ export const SOCIALS = [
 ];
 
 export const SKILLS = [
-    { titleKey: 'about.skillCategories.agentSystems', items: ['LLM Workflows', 'Agent Orchestration', 'Prompt Design', 'Tool Calling'] },
-    { titleKey: 'about.skillCategories.growthAutomation', items: ['Lead Research', 'Content Workflows', 'Campaign Planning', 'Reporting'] },
-    { titleKey: 'about.skillCategories.productDelivery', items: ['React', 'Vite', 'Cloudflare', 'Vercel', 'Git'] },
-    { titleKey: 'about.skillCategories.foundations', items: ['Python', 'JavaScript', 'REST APIs', 'Firebase', 'SQL'] },
+    { titleKey: 'about.skillCategories.web', items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Vite'] },
+    { titleKey: 'about.skillCategories.backend', items: ['Python', '.NET', 'C#', 'FastAPI', 'Supabase', 'PostgreSQL', 'SQL Server', 'Firebase'] },
+    { titleKey: 'about.skillCategories.ai', items: ['Claude Code', 'LLM APIs', 'Gemini', 'NLP', 'Prompt Design', 'Agent Workflows'] },
+    { titleKey: 'about.skillCategories.products', items: ['Electron', 'Tauri', 'Streamlit', 'Unity', 'Git', 'Vercel'] },
 ];
