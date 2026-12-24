@@ -30,3 +30,28 @@ test('utility routes in both languages retain noindex response headers', () => {
         assert.match(rule.headers.find(({ key }) => key === 'X-Robots-Tag').value, /noindex/);
     }
 });
+
+test('only content-hashed assets are cached as immutable', () => {
+    const immutable = vercel.headers
+        .filter(({ headers }) => headers.some(({ key, value }) => key === 'Cache-Control' && /immutable/.test(value)))
+        .map(({ source }) => new RegExp(`^${source.replace(':file(', '(')}$`));
+    const isImmutable = (path) => immutable.some((pattern) => pattern.test(path));
+
+    for (const path of [
+        '/assets/index-BHUwVW6V.js',
+        '/assets/index-o75OQJEQ.css',
+        '/assets/About-BKElr-60.js',
+        '/assets/NotFound-BE_SvI7a.js',
+        '/assets/projects/2-a8a06af5ff.webp',
+        '/assets/projects/tzqxffwgmq7zly31rzwc-0123456789.jpg',
+    ]) assert.equal(isImmutable(path), true, path);
+
+    for (const path of [
+        '/assets/images/pp.webp',
+        '/assets/images/og-default.jpg',
+        '/assets/projects/2.webp',
+        '/brand-mark.png',
+        '/theme.js',
+        '/projects',
+    ]) assert.equal(isImmutable(path), false, path);
+});
