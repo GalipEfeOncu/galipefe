@@ -67,7 +67,7 @@ test('only home pages preload the profile photo', () => {
     assert.doesNotMatch(render({ type: 'contact', path: '/contact' }), preload);
     const shell = prepareUtilityShell(template, { lang: 'en', title: 'Admin', description: 'Admin', robots: 'noindex' }, baseGraph);
     assert.doesNotMatch(shell, preload);
-    assert.match(shell, /<link rel="preload" [^>]*as="style"/);
+    assert.match(shell, /<link rel="preload" [^>]*as="font"/);
 });
 
 test('markup that needs an inline script to become visible fails the build', () => {

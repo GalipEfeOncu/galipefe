@@ -2,7 +2,14 @@
    Modern & Spacious Design System
    ============================================================ */
 
-/* Fonts loaded via index.html <link> — no duplicate @import */
+/* Self-hosted variable fonts: Latin and Turkish glyphs only, license in assets/fonts/OFL.txt */
+@font-face { font-family: 'Inter'; src: url('../assets/fonts/inter.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Lora'; src: url('../assets/fonts/lora.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Lora'; src: url('../assets/fonts/lora-italic.woff2') format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../assets/fonts/jetbrains-mono.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+/* System fonts scaled to the metrics above, so text does not move when the real font arrives. */
+@font-face { font-family: 'Inter Fallback'; src: local('Arial'); size-adjust: 105.7%; ascent-override: 91.7%; descent-override: 22.8%; line-gap-override: 0%; }
+@font-face { font-family: 'Lora Fallback'; src: local('Georgia'); size-adjust: 92.2%; ascent-override: 109.5%; descent-override: 29.3%; line-gap-override: 0%; }
 
 :root {
   /* Dark Mode Colors (Default) - Warm Cozy Minimalist Charcoal */
@@ -38,8 +45,8 @@
   --r-md: 14px;
   --r-lg: 20px;
 
-  --display: 'Lora', 'Georgia', serif;
-  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --display: 'Lora', 'Lora Fallback', 'Georgia', serif;
+  --sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
   --mono: 'JetBrains Mono', monospace;
 }
 

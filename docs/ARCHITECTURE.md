@@ -109,6 +109,7 @@ Bu veri statiktir; Firestore tarafından değiştirilmez.
 
 - Bütün aktif stiller `src/styles/design-system.css` içindedir.
 - `src/index.css` yalnızca boş/legacy import olarak durur; yeni stil eklemeyin.
+- Yazı tipleri (Inter, Lora, JetBrains Mono) `src/assets/fonts/` altındadır ve siteden sunulur; dosyalar yalnızca Latin ve Türkçe harfleri içerir. Yedek yazı tipleri aynı ölçülere ayarlıdır, bu yüzden yükleme sırasında metin kaymaz.
 - Tema tokenları `html[data-theme='light']` ve varsayılan koyu tema üzerinden çalışır.
 - Kayıtlı veya sistem teması, React yüklenmeden önce `index.html` tarafından yüklenen `public/theme.js` ile uygulanır; bu açık/koyu tema parlamasını önler.
 - Responsive kurallar aynı CSS dosyasındaki media query'lerdedir; ana kırılım 768px'tir.
