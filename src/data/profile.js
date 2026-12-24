@@ -34,6 +34,6 @@ export const SOCIALS = [
 export const SKILLS = [
     { titleKey: 'about.skillCategories.web', items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Vite'] },
     { titleKey: 'about.skillCategories.backend', items: ['Python', '.NET', 'C#', 'FastAPI', 'Supabase', 'PostgreSQL', 'SQL Server', 'Firebase'] },
-    { titleKey: 'about.skillCategories.ai', items: ['Claude Code', 'LLM APIs', 'Gemini', 'NLP', 'Prompt Design', 'Agent Workflows'] },
+    { titleKey: 'about.skillCategories.ai', items: ['Claude Code', 'Codex', 'LangGraph', 'Gemini API', 'OpenAI API'] },
     { titleKey: 'about.skillCategories.products', items: ['Electron', 'Tauri', 'Streamlit', 'Unity', 'Git', 'Vercel'] },
 ];
