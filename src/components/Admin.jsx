@@ -6,6 +6,7 @@ import { projectService } from '../services/projectService';
 import { prepareCover, validateImageValue } from './admin/imageUpload';
 import { useProjectDraft } from './admin/useProjectDraft';
 import { describeWriteError } from './admin/writeError';
+import { requestRedeploy } from './admin/redeploy';
 import { useLanguage } from '../context/LanguageContext';
 import { nextAvailableId } from '../utils/projectIdentity';
 import Modal from './Modal';
@@ -74,7 +75,7 @@ function Editor({ project, projects, close, saved, notice, remove, t }) {
 }
 
 export default function Admin() {
-    const navigate = useNavigate(); const { t } = useLanguage(); const [user, setUser] = useState(null); const [authLoading, setAuthLoading] = useState(true); const [loading, setLoading] = useState(false); const [projects, setProjects] = useState([]); const [selected, setSelected] = useState(null); const [loadError, setLoadError] = useState(''); const [status, setStatus] = useState(null); const [showArchived, setShowArchived] = useState(false); const [ordering, setOrdering] = useState(false); const [orderDirty, setOrderDirty] = useState(false);
+    const navigate = useNavigate(); const { t } = useLanguage(); const [user, setUser] = useState(null); const [authLoading, setAuthLoading] = useState(true); const [loading, setLoading] = useState(false); const [projects, setProjects] = useState([]); const [selected, setSelected] = useState(null); const [loadError, setLoadError] = useState(''); const [status, setStatus] = useState(null); const [showArchived, setShowArchived] = useState(false); const [ordering, setOrdering] = useState(false); const [orderDirty, setOrderDirty] = useState(false); const [redeploying, setRedeploying] = useState(false);
     const dragSessionRef = useRef(null); const dragPreviewRef = useRef(null); const dragFrameRef = useRef(null); const [draggingId, setDraggingId] = useState(null); const [dragTargetIndex, setDragTargetIndex] = useState(null); const [dragLayout, setDragLayout] = useState(null); const [dragPosition, setDragPosition] = useState(null);
     const notice = (message, error = false) => setStatus({ message, error }); const load = async () => { setLoading(true); setLoadError(''); const result = await projectService.getProjects({ admin: true, includeArchived: true }); if (result.ok) setProjects(result.projects); else setLoadError(result.error); setLoading(false); };
     useEffect(() => { if (!isFirebaseConfigured) return undefined; return onAuthStateChanged(auth, (current) => { setUser(current); setAuthLoading(false); if (current) load(); }); }, []);
@@ -185,6 +186,13 @@ export default function Admin() {
     };
     useEffect(() => () => dragSessionRef.current?.cleanup(), []);
     const saveOrder = async () => { try { await projectService.updateProjectsOrder(projects); setOrderDirty(false); notice('Sıralama kaydedildi.'); } catch (error) { notice(describeWriteError('Sıralama kaydı', error), true); load(); } };
+    const redeploy = async () => {
+        if (!window.confirm('Site yeniden oluşturulup yayınlansın mı? Kayıtlı ve yayında olan projeler statik sayfalara ve site haritasına yansır; işlem birkaç dakika sürer.')) return;
+        setRedeploying(true);
+        const result = await requestRedeploy(user);
+        setRedeploying(false);
+        notice(result.message, !result.ok);
+    };
     if (!isFirebaseConfigured) return <main className="container admin-auth"><section className="metadata-card admin-auth-card"><h1 className="page-title">Firebase yapılandırılmamış</h1><p>Yönetim paneli için gerekli VITE_FIREBASE değişkenleri eksik.</p><button className="btn" onClick={() => navigate('/projects')}>Projelere dön</button></section></main>;
     if (authLoading && !user) return <main className="container admin-loading" role="status">Yükleniyor…</main>;
     if (!user) return <Login login={login} error={status?.error ? status.message : ''} loading={authLoading} />;
@@ -193,9 +201,9 @@ export default function Admin() {
     const draftCount = projects.filter((p) => !p.published && !p.archived).length;
     const archivedCount = projects.filter((p) => p.archived).length;
     const incompleteCount = projects.filter((p) => !p.subtitleTr || !p.subtitleEn || !p.descriptionTr || !p.descriptionEn).length;
-    const header = <header className="admin-header"><div><span className="admin-eyebrow">Portfolyo yönetimi</span><h1 className="page-title">Proje Paneli</h1><p className="page-subtitle">İçerikleri düzenle, önizle ve yayın durumunu yönet.</p></div><div className="admin-header-actions"><button className="btn primary" onClick={() => setSelected({ isNew: true })} disabled={Boolean(loadError)}>+ Yeni proje</button><button className="btn admin-secondary" onClick={load} disabled={loading || orderDirty}>{loading ? 'Yenileniyor…' : 'Listeyi yenile'}</button><button className="btn admin-secondary" onClick={() => signOut(auth)}>Çıkış yap</button></div></header>;
+    const header = <header className="admin-header"><div><span className="admin-eyebrow">Portfolyo yönetimi</span><h1 className="page-title">Proje Paneli</h1><p className="page-subtitle">İçerikleri düzenle, önizle ve yayın durumunu yönet.</p></div><div className="admin-header-actions"><button className="btn primary" onClick={() => setSelected({ isNew: true })} disabled={Boolean(loadError)}>+ Yeni proje</button><button className="btn admin-secondary" onClick={load} disabled={loading || orderDirty}>{loading ? 'Yenileniyor…' : 'Listeyi yenile'}</button><button className="btn admin-secondary" onClick={redeploy} disabled={redeploying} aria-busy={redeploying}>{redeploying ? 'Başlatılıyor…' : 'Siteyi yenile'}</button><button className="btn admin-secondary" onClick={() => signOut(auth)}>Çıkış yap</button></div></header>;
     const draggedProject = projects.find((project) => projectRecordId(project) === draggingId);
-    const toast = <>{status && <div className={`admin-toast ${status.error ? 'error' : ''}`} role={status.error ? 'alert' : 'status'}>{status.message}</div>}{draggedProject && dragPosition && <DragPreview project={draggedProject} position={dragPosition} previewRef={dragPreviewRef} />}</>;
+    const toast = <>{status && <div className={`admin-toast ${status.error ? 'error' : ''}`} role={status.error ? 'alert' : 'status'}><span>{status.message}</span><button type="button" aria-label="Bildirimi kapat" onClick={() => setStatus(null)}>×</button></div>}{draggedProject && dragPosition && <DragPreview project={draggedProject} position={dragPosition} previewRef={dragPreviewRef} />}</>;
 
     const deploymentNotice = <p className="admin-order-hint" role="note">{t('admin.staticDeploymentNotice')}</p>;
     if (selected) return <main className="container admin-page" aria-busy={loading}>{toast}{header}{deploymentNotice}<section className="admin-workspace editing"><aside className="admin-list-pane" aria-label="Proje listesi"><div className="admin-pane-heading"><h2>Projeler</h2><span>{visible.length}</span></div>{visible.map((project) => <button type="button" className={`admin-project-picker ${projectRecordId(project) === projectRecordId(selected) ? 'active' : ''}`} onClick={() => setSelected(project)} key={projectRecordId(project)}><ProjectThumbnail project={project} compact /><span className="admin-picker-copy"><strong>{project.title}</strong><small>{project.archived ? 'Arşivde' : project.published ? 'Yayında' : 'Taslak'}</small></span></button>)}</aside><Editor project={selected.isNew ? null : selected} projects={projects} close={() => setSelected(null)} saved={upsert} notice={notice} remove={erase} t={t} /></section></main>;
