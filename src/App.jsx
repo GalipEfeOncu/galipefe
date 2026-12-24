@@ -4,6 +4,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import Icon from './components/Icon';
 import { useLanguage } from './context/LanguageContext';
+import { runViewTransition } from './utils/viewTransition';
 
 const About = lazy(() => import('./components/About'));
 const Projects = lazy(() => import('./components/Projects'));
@@ -152,7 +153,7 @@ function App({ prerenderData }) {
         if (getPreferredTheme() === theme) document.documentElement.setAttribute('data-theme', theme);
     }, [theme]);
 
-    const toggleTheme = () => saveTheme(theme === 'dark' ? 'light' : 'dark');
+    const toggleTheme = () => runViewTransition('theme', () => saveTheme(theme === 'dark' ? 'light' : 'dark'));
 
     const [showScrollTop, setShowScrollTop] = useState(false);
     const tickingRef = useRef(false);
