@@ -8,6 +8,7 @@ import { projectPath } from '../utils/projectSlug';
 import { publicProjectService } from '../services/publicProjectService';
 import useSEO from '../hooks/useSEO';
 import { PROJECT_STATUSES, projectStatusView } from '../utils/projectStatus';
+import Icon from './Icon';
 import StatusBadge from './StatusBadge';
 
 // Prefetch Modal chunk on first card hover to eliminate lazy-load delay
@@ -216,7 +217,7 @@ export default function Projects({ initialProjects, onOpenModal }) {
                 </div>
             ) : list.length === 0 ? (
                 <div className="projects-empty">
-                    <div className="projects-empty-icon">🔍</div>
+                    <div className="projects-empty-icon"><Icon name="search" size={36} /></div>
                     <div className="projects-empty-title">{t('projects.emptyStateTitle')}</div>
                     <div className="projects-empty-desc">{t('projects.emptyStateDesc')}</div>
                 </div>
@@ -229,7 +230,7 @@ export default function Projects({ initialProjects, onOpenModal }) {
                                 
                                 {/* Left Column: Title, Subtitle, Image Box, Buttons */}
                                 <div className="proj-featured-left-col">
-                                    {sortOrder === 'featured' && <span className="proj-featured-label">{t('projects.featuredLabel')}</span>}
+                                    {sortOrder === 'featured' && <span className="proj-featured-label"><Icon name="star" size={12} /> {t('projects.featuredLabel')}</span>}
                                     <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
                                             <h2 className="proj-featured-title" style={{ fontSize: 28, margin: 0 }}>{featured.title}</h2>
@@ -258,7 +259,7 @@ export default function Projects({ initialProjects, onOpenModal }) {
                                             aria-label={`${t('projects.viewDetails')}: ${featured.title}`}
                                             style={{ flex: 1 }}
                                         >
-                                            {t('projects.viewDetails')} →
+                                            {t('projects.viewDetails')} <Icon name="arrow-right" />
                                         </Link>
                                         {featured.link && (
                                             <a 
@@ -268,7 +269,7 @@ export default function Projects({ initialProjects, onOpenModal }) {
                                                 className="btn"
                                                 style={{ flex: 1 }}
                                             >
-                                                {t('modal.repo')} ↗
+                                                <Icon name="repo" /> {t('modal.repo')}
                                             </a>
                                         )}
                                         {featured.demoLink && (
@@ -279,7 +280,7 @@ export default function Projects({ initialProjects, onOpenModal }) {
                                                 className="btn primary"
                                                 style={{ flex: 1 }}
                                             >
-                                                {t('modal.liveDemo')} ↗
+                                                {t('modal.liveDemo')} <Icon name="external" />
                                             </a>
                                         )}
                                     </div>
@@ -367,7 +368,7 @@ export default function Projects({ initialProjects, onOpenModal }) {
                                             className="proj-grid-details"
                                             aria-label={`${t('projects.viewDetails')}: ${p.title}`}
                                         >
-                                            {t('projects.viewDetails')} →
+                                            {t('projects.viewDetails')} <Icon name="arrow-right" />
                                         </Link>
                                         <button
                                             type="button"

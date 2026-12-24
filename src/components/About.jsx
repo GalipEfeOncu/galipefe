@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { SKILLS } from '../data/profile';
 import useHomeProjects from '../hooks/useHomeProjects';
+import Icon from './Icon';
 import { SelectedProjects, ShowcaseProject } from './HomeProjects';
 import useSEO from '../hooks/useSEO';
 
@@ -97,10 +98,10 @@ export default function About({ initialAge, initialProjects }) {
 
                             <div className="hero-actions">
                                 <Link to="/projects" className="btn primary">
-                                    {t('about.cta.projectsTitle')} →
+                                    {t('about.cta.projectsTitle')} <Icon name="arrow-right" />
                                 </Link>
                                 <Link to="/contact#project-brief" className="btn ghost">
-                                    {t('about.cta.briefTitle')} →
+                                    {t('about.cta.briefTitle')} <Icon name="arrow-right" />
                                 </Link>
                             </div>
                         </div>
@@ -193,7 +194,7 @@ export default function About({ initialAge, initialProjects }) {
                                         {t('about.cta.briefDesc')}
                                     </span>
                                 </div>
-                                <span className="cta-banner-arrow">→</span>
+                                <span className="cta-banner-arrow"><Icon name="arrow-right" size={20} /></span>
                             </Link>
                         </div>
 

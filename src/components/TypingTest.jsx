@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import useSEO from '../hooks/useSEO';
+import Icon from './Icon';
 import TypingGame from './TypingGame';
 
 export default function TypingTest() {
@@ -12,7 +13,7 @@ export default function TypingTest() {
         <div className="page typing-test-page container">
             <div className="typing-test-utility">
                 <span>{t('typingGame.easterEgg')}</span>
-                <Link className="typing-test-profile-link" to="/">← {t('typingGame.backToProfile')}</Link>
+                <Link className="typing-test-profile-link" to="/"><Icon name="arrow-left" size={14} /> {t('typingGame.backToProfile')}</Link>
             </div>
             <div className="typing-test-panel">
                 <div className="typing-test-signal-burst" aria-hidden="true">

@@ -8,6 +8,7 @@ import { projectPath, projectSlug } from '../utils/projectSlug';
 import { publicProjectService } from '../services/publicProjectService';
 import useSEO from '../hooks/useSEO';
 import { projectStatusView } from '../utils/projectStatus';
+import Icon from './Icon';
 import StatusBadge from './StatusBadge';
 
 // Result of the catalogue request: loading | ready | missing | error
@@ -124,7 +125,7 @@ export default function ProjectDetail({ initialProject }) {
     if (!project) {
         return (
             <div className="page project-detail-page container">
-                <Link to="/projects" className="project-detail-back">← {t('projectDetail.backToProjects')}</Link>
+                <Link to="/projects" className="project-detail-back"><Icon name="arrow-left" size={14} /> {t('projectDetail.backToProjects')}</Link>
                 <div role={status === 'error' ? 'alert' : undefined}>
                     <h1 className="page-title">{fallback.title}</h1>
                     {fallback.description && <p className="page-subtitle">{fallback.description}</p>}
@@ -140,7 +141,7 @@ export default function ProjectDetail({ initialProject }) {
 
     return (
         <article className="page project-detail-page container" aria-labelledby="project-detail-title">
-            <Link to="/projects" className="project-detail-back">← {t('projectDetail.backToProjects')}</Link>
+            <Link to="/projects" className="project-detail-back"><Icon name="arrow-left" size={14} /> {t('projectDetail.backToProjects')}</Link>
 
             <header className="project-detail-header">
                 <div className="project-detail-heading-row">
@@ -156,12 +157,12 @@ export default function ProjectDetail({ initialProject }) {
                     <div className="project-detail-actions">
                         {project.link && (
                             <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn">
-                                {t('modal.repo')} ↗
+                                <Icon name="repo" /> {t('modal.repo')}
                             </a>
                         )}
                         {project.demoLink && (
                             <a href={project.demoLink} target="_blank" rel="noopener noreferrer" className="btn primary">
-                                {t('modal.liveDemo')} ↗
+                                {t('modal.liveDemo')} <Icon name="external" />
                             </a>
                         )}
                     </div>

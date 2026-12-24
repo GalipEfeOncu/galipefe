@@ -2,6 +2,7 @@ import { useState, useEffect, lazy, Suspense, useRef, useCallback, useSyncExtern
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import Icon from './components/Icon';
 import { useLanguage } from './context/LanguageContext';
 
 const About = lazy(() => import('./components/About'));
@@ -237,7 +238,7 @@ function App({ prerenderData }) {
                     transform: showScrollTop ? 'translateY(0)' : 'translateY(8px)',
                 }}
             >
-                ↑
+                <Icon name="arrow-up" size={18} />
             </button>
         </>
     );

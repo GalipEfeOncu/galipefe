@@ -103,7 +103,7 @@ export const translations = {
             emptyStateTitle: "No projects found",
             emptyStateDesc: "There are no projects matching the selected status filter.",
             loading: "Loading projects...",
-            featuredLabel: "★ HIGHLIGHTED PROJECT",
+            featuredLabel: "HIGHLIGHTED PROJECT",
             sortLabel: "Sort projects",
             sort: {
                 featured: "Featured order",
@@ -118,9 +118,9 @@ export const translations = {
         },
         modal: {
             keyTakeaways: "KEY TAKEAWAYS",
-            repo: "⎇ Repo",
-            liveDemo: "▶ Live Demo",
-            close: "× close",
+            repo: "Repo",
+            liveDemo: "Live Demo",
+            close: "close",
             statusLabel: "status",
             role: "MY ROLE",
             outcome: "OUTCOME",
@@ -301,7 +301,7 @@ export const translations = {
             emptyStateTitle: "Proje bulunamadı",
             emptyStateDesc: "Seçilen filtreye uygun bir proje yok.",
             loading: "Projeler yükleniyor...",
-            featuredLabel: "★ ÖNE ÇIKAN PROJE",
+            featuredLabel: "ÖNE ÇIKAN PROJE",
             sortLabel: "Projeleri sırala",
             sort: {
                 featured: "Öne çıkan sıra",
@@ -316,9 +316,9 @@ export const translations = {
         },
         modal: {
             keyTakeaways: "BU PROJEDE ÖĞRENDİKLERİM",
-            repo: "⎇ GitHub",
-            liveDemo: "▶ Canlı Demo",
-            close: "× Kapat",
+            repo: "GitHub",
+            liveDemo: "Canlı Demo",
+            close: "Kapat",
             statusLabel: "durum",
             role: "PROJEDEKİ ROLÜM",
             outcome: "ORTAYA ÇIKAN SONUÇ",
