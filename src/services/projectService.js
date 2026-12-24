@@ -8,6 +8,13 @@ const READ_TIMEOUT_MS = 15_000;
 const WRITE_TIMEOUT_MS = 60_000;
 const documentIdFor = (project) => String(project.docId ?? project.id);
 
+// Old records hold `null` in empty text fields. The rules check the whole merged
+// record and accept only strings, so every update has to repair those fields.
+const OPTIONAL_TEXT_FIELDS = ['icon', 'image', 'link', 'demoLink'];
+const repairedTextFields = (project) => Object.fromEntries(
+    OPTIONAL_TEXT_FIELDS.filter((field) => project[field] === null).map((field) => [field, '']),
+);
+
 const withTimeout = (promise, ms, code, message) => {
     let timer;
     const limit = new Promise((_, reject) => {
@@ -80,7 +87,7 @@ export const projectService = {
         const docRef = doc(db, COLLECTION_NAME, docId);
         
         try {
-            const data = { ...project };
+            const data = { ...project, ...repairedTextFields(project) };
             delete data.docId;
             await withWriteTimeout(setDoc(docRef, { ...data, updatedAt: serverTimestamp() }, { merge: true }));
             return { ...data, docId };
@@ -197,7 +204,7 @@ export const projectService = {
     async setArchived(project, archived) {
         if (!isFirebaseConfigured || !db) throw new Error('Firebase is not configured');
         const docRef = doc(db, COLLECTION_NAME, documentIdFor(project));
-        await withWriteTimeout(setDoc(docRef, { archived, updatedAt: serverTimestamp() }, { merge: true }));
+        await withWriteTimeout(setDoc(docRef, { ...repairedTextFields(project), archived, updatedAt: serverTimestamp() }, { merge: true }));
     },
 
     /**
@@ -210,7 +217,7 @@ export const projectService = {
             const batch = writeBatch(db);
             projectsList.forEach((project, index) => {
                 const docRef = doc(db, COLLECTION_NAME, documentIdFor(project));
-                batch.update(docRef, { order: index });
+                batch.update(docRef, { ...repairedTextFields(project), order: index });
             });
             await withWriteTimeout(batch.commit());
         } catch (error) {

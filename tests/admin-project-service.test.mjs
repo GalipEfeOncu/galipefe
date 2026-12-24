@@ -131,6 +131,18 @@ test('unarchiving changes only the archive flag and keeps the publish setting', 
     assert.deepEqual(store.get('projects/one'), { title: 'Old', published: true, archived: false, updatedAt: 'now' });
 });
 
+test('saving and archiving replace null text fields that the rules reject', async () => {
+    const legacy = { docId: 'one', title: 'Old', icon: null, demoLink: null, link: 'https://example.com', published: true, archived: false };
+    store.set('projects/one', { ...legacy });
+    await projectService.setArchived(legacy, true);
+    assert.deepEqual([store.get('projects/one').icon, store.get('projects/one').demoLink], ['', '']);
+
+    store.set('projects/one', { ...legacy });
+    const saved = await projectService.saveProject(legacy, 'one');
+    assert.deepEqual([saved.icon, saved.demoLink, saved.link], ['', '', 'https://example.com']);
+    assert.equal(store.get('projects/one').icon, '');
+});
+
 test('rejected writes are still described as failures', () => {
     assert.match(describeWriteError('Kaydetme', { code: 'permission-denied' }), /^Kaydetme başarısız/);
     assert.match(describeWriteError('Silme', new Error('neden')), /^Silme başarısız: neden/);
