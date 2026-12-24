@@ -54,12 +54,13 @@ export function ShowcaseProject({ project, onImageError }) {
     );
 }
 
-export function MoreProjects({ projects, onImageError }) {
+/** Lists the showcase project too: CSS shows its card only where the hero card is hidden. */
+export function SelectedProjects({ projects, onImageError }) {
     const { t, lang } = useLanguage();
     return (
         <div className="home-projects">
             <div className="home-projects-heading">
-                <h3 className="about-bio-heading">{t('home.moreProjects')}</h3>
+                <h3 className="about-bio-heading">{t('home.selectedProjects')}</h3>
                 <Link to="/projects" className="home-projects-all">{t('home.allProjects')} →</Link>
             </div>
             <div className="projects-grid">

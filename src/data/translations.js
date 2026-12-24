@@ -56,7 +56,7 @@ export const translations = {
         home: {
             showcase: "Featured project",
             tryLive: "Try it live",
-            moreProjects: "More projects",
+            selectedProjects: "Selected projects",
             allProjects: "All projects"
         },
         about: {
@@ -254,7 +254,7 @@ export const translations = {
         home: {
             showcase: "Öne çıkan proje",
             tryLive: "Canlı dene",
-            moreProjects: "Diğer projeler",
+            selectedProjects: "Seçtiğim projeler",
             allProjects: "Tüm projeler"
         },
         about: {

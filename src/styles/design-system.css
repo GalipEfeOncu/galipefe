@@ -512,6 +512,7 @@ main:has(> .typing-test-page) {
 .home-projects-all { color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: none; }
 .home-projects-all:hover { text-decoration: underline; text-underline-offset: 3px; }
 .home-projects .proj-grid-card { text-decoration: none; }
+.home-projects .proj-grid-card:first-child { display: none; } /* already in the hero card */
 .home-projects .proj-grid-img-wrap { display: block; }
 .home-projects .proj-grid-subtitle { margin-top: 0; font-size: 13px; line-height: 1.5; }
 
@@ -1871,7 +1872,8 @@ footer {
   }
   .hero-left { align-items: center; }
   .hero-desc-text { max-width: 100%; }
-  .hero-right { max-width: 560px; margin: 0 auto; }
+  .hero-right { display: none; }
+  .home-projects .proj-grid-card:first-child { display: flex; }
   .about-biography { grid-template-columns: 1fr; gap: 24px; }
   .about-metadata-grid { grid-template-columns: repeat(2, 1fr); }
   .skills-categories { grid-template-columns: 1fr; }
@@ -1906,6 +1908,7 @@ footer {
 
 @media (max-width: 600px) {
   .projects-grid { grid-template-columns: 1fr; }
+  .home-projects .proj-grid-card:last-child { display: none; }
   .projects-skeleton-grid { grid-template-columns: 1fr; }
   .projects-skeleton-grid > span:not(:first-child) { display: none; }
   .project-detail-facts { grid-template-columns: 1fr; }

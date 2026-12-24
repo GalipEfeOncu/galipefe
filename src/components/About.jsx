@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { SKILLS } from '../data/profile';
 import useHomeProjects from '../hooks/useHomeProjects';
-import { MoreProjects, ShowcaseProject } from './HomeProjects';
+import { SelectedProjects, ShowcaseProject } from './HomeProjects';
 import useSEO from '../hooks/useSEO';
 
 const base = import.meta.env.BASE_URL;
@@ -41,7 +41,7 @@ function formatSafeHTML(text) {
 export default function About({ initialAge, initialProjects }) {
     const { t } = useLanguage();
     const { projects, recoverImage } = useHomeProjects(initialProjects);
-    const [showcase, ...moreProjects] = projects;
+    const [showcase] = projects;
     const age = useSyncExternalStore(
         subscribeToAge,
         computeAge,
@@ -132,7 +132,7 @@ export default function About({ initialAge, initialProjects }) {
                 <div className="container">
                     <div className="about-grid-flow">
                         
-                        {moreProjects.length > 0 && <MoreProjects projects={moreProjects} onImageError={recoverImage} />}
+                        {projects.length > 1 && <SelectedProjects projects={projects} onImageError={recoverImage} />}
 
                         {/* Facts Cards Grid */}
                         <div className="about-metadata-grid">
