@@ -120,7 +120,7 @@ export default function About({ initialAge, initialProjects }) {
                     onClick={handleScrollDown}
                     aria-label={t('about.scrollToDetails')}
                 >
-                    <span>{t('nav.projects').toLowerCase()}</span>
+                    <span>{t('about.title').toLowerCase()}</span>
                     <div className="scroll-indicator-mouse">
                         <div className="scroll-indicator-wheel" />
                     </div>
@@ -132,7 +132,16 @@ export default function About({ initialAge, initialProjects }) {
                 <div className="container">
                     <div className="about-grid-flow">
                         
-                        {projects.length > 1 && <SelectedProjects projects={projects} onImageError={recoverImage} />}
+                        {/* Biography / Story */}
+                        <div className="about-biography">
+                            <div>
+                                <h3 className="about-bio-heading">{t('about.title')}</h3>
+                            </div>
+                            <div className="about-bio-text">
+                                <p>{formatSafeHTML(t('about.bio1').replace('{age}', age))}</p>
+                                <p>{formatSafeHTML(t('about.bio2'))}</p>
+                            </div>
+                        </div>
 
                         {/* Facts Cards Grid */}
                         <div className="about-metadata-grid">
@@ -154,16 +163,7 @@ export default function About({ initialAge, initialProjects }) {
                             </div>
                         </div>
 
-                        {/* Biography / Story (quote placed directly below description) */}
-                        <div className="about-biography">
-                            <div>
-                                <h3 className="about-bio-heading">{t('about.title')}</h3>
-                            </div>
-                            <div className="about-bio-text">
-                                <p>{formatSafeHTML(t('about.bio1').replace('{age}', age))}</p>
-                                <p>{formatSafeHTML(t('about.bio2'))}</p>
-                            </div>
-                        </div>
+                        {projects.length > 1 && <SelectedProjects projects={projects} onImageError={recoverImage} />}
 
                         {/* Skills / Expertise */}
                         <div className="skills-section">

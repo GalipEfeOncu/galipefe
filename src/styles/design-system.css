@@ -1915,7 +1915,8 @@ footer {
 }
 
 @media (max-width: 480px) {
-  .about-metadata-grid { grid-template-columns: 1fr; }
+  .about-metadata-grid { gap: 12px; }
+  .metadata-card { padding: 16px; }
   .hero-title-main { font-size: 34px; }
   .hero-actions { width: 100%; }
   .hero-actions .btn { flex: 1 1 100%; justify-content: center; white-space: nowrap; }

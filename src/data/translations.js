@@ -84,7 +84,7 @@ export const translations = {
             kvLocation: "location",
             kvEdu: "edu",
             kvLang: "lang",
-            scrollToDetails: "projects – scroll down"
+            scrollToDetails: "about me – scroll down"
         },
         projects: {
             title: "Projects",
@@ -282,7 +282,7 @@ export const translations = {
             kvLocation: "konum",
             kvEdu: "okul",
             kvLang: "dil",
-            scrollToDetails: "projeler – aşağı kaydır"
+            scrollToDetails: "hakkımda – aşağı kaydır"
         },
         projects: {
             title: "Projeler",
