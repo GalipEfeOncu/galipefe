@@ -60,6 +60,8 @@ Proje vaka metinleri statik çeviri dosyasında tutulmaz. Firestore kayıtların
 
 ## Doğrulama
 
+`tests/translations.test.mjs`, iki locale'in anahtar yollarını, tiplerini ve placeholder'larını karşılaştırır; boş metinleri ve kodda düz yazılmış `t('...')` çağrılarının eksik anahtarlarını da yakalar. Kullanılmayan anahtarı yakalamaz; onu `rg` ile kontrol edin.
+
 ```bash
 rg -n "yeni\.anahtar" src/data/translations.js src/components
 npm run lint
