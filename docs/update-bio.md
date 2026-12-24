@@ -11,11 +11,13 @@ Her değişikliği hem `en` hem `tr` altında yapın:
 - `hero.desc`
 - `hero.interests.*`
 
-İlgi alanı ikonları `About.jsx` içindeki `interests` dizisinde tutulur. Yeni ilgi alanında iki locale anahtarı ile emoji kaydını birlikte ekleyin.
+İlgi alanları bilgi kartında tek satır olarak gösterilir. Yeni ilgi alanında iki locale anahtarını ekleyip anahtarın adını `About.jsx` içindeki `interests` listesine yazın.
+
+Unvan veya tanıtım cümlesi değişirse `seo.*`, `footer.builtWith`, `index.html` (meta etiketleri ve JSON-LD) ile `public/assets/images/og-default.jpg` üzerindeki yazıyı da güncelleyin.
 
 ## Biyografi
 
-`about.bio1`, `about.bio2` ve `about.bio3` her iki locale'de bulunur. Bu alanlar yalnızca `<strong>` etiketlerini destekler; başka HTML eklemeyin.
+`about.bio1` ve `about.bio2` her iki locale'de bulunur. Bu alanlar yalnızca `<strong>` etiketlerini destekler; başka HTML eklemeyin.
 
 `about.bio1` içindeki `{age}` çalışma zamanında hesaplanan yaşla değiştirilir. Placeholder'ı iki dilde de koruyun.
 
