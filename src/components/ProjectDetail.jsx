@@ -8,6 +8,7 @@ import { projectPath, projectSlug } from '../utils/projectSlug';
 import { publicProjectService } from '../services/publicProjectService';
 import useSEO from '../hooks/useSEO';
 import { projectStatusView } from '../utils/projectStatus';
+import StatusBadge from './StatusBadge';
 
 // Result of the catalogue request: loading | ready | missing | error
 const LOADING = { slug: null, status: 'loading', project: null };
@@ -18,17 +19,6 @@ function truncateDescription(value, maxLength = 160) {
     const prefix = clean.slice(0, maxLength - 1);
     const wordEnd = prefix.lastIndexOf(' ');
     return `${prefix.slice(0, wordEnd > 90 ? wordEnd : prefix.length).trimEnd()}…`;
-}
-
-function StatusBadge({ status }) {
-    const { t } = useLanguage();
-    const { className, labelKey } = projectStatusView(status);
-    return (
-        <span className={`status ${className}`}>
-            <span className="led" />
-            {t(labelKey)}
-        </span>
-    );
 }
 
 function ProjectImage({ project, onLoadError }) {
