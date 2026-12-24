@@ -25,7 +25,7 @@ src/main.jsx → hydrateRoot (prerender HTML varsa) / createRoot (geliştirme ka
    └─ *                 → NotFound (Vercel 404.html)
 ```
 
-`About`, `Projects`, `ProjectDetail`, `Contact`, `TypingTest`, `Admin`, `NotFound` ve `Modal` lazy-load edilir. Production'da public rotaların iki dildeki ilk HTML'i build sırasında üretilir; `main.jsx` URL diline göre bu içeriği hydrate eder. Route geçişlerinde çevrilmiş yükleme göstergesi, modal chunk'ı beklenirken overlay geri bildirimi gösterilir. `App` tema, seçili proje ve scroll-to-top görünürlüğünü yönetir. Dil URL tarafından belirlenir: mevcut kök yollar İngilizce, `/tr` altındaki eşleri Türkçedir.
+`About`, `Projects`, `ProjectDetail`, `Contact`, `TypingTest`, `Admin` ve `NotFound` lazy-load edilir; `Modal` yalnızca `/admin` önizlemesidir. Production'da public rotaların iki dildeki ilk HTML'i build sırasında üretilir; `main.jsx` URL diline göre bu içeriği hydrate eder. Route geçişlerinde çevrilmiş yükleme göstergesi gösterilir. `App` tema ve scroll-to-top görünürlüğünü yönetir. Dil URL tarafından belirlenir: mevcut kök yollar İngilizce, `/tr` altındaki eşleri Türkçedir.
 
 ## Global ve yerel state
 
@@ -33,9 +33,9 @@ src/main.jsx → hydrateRoot (prerender HTML varsa) / createRoot (geliştirme ka
 |---|---|---|
 | `lang` | `LanguageContext` | URL yolu; `/tr` öneki Türkçe, diğer yollar İngilizce |
 | `theme` | `App` | `localStorage.site_theme`; `dark` veya `light` |
-| `selectedProject` | `App` | Proje modalını açar/kapatır |
 | `showScrollTop` | `App` | Scroll konumuna göre yardımcı düğme |
-| `filter`, `projectList`, `loading` | `Projects` | Firestore'dan gelen filtrelenmiş proje listesi |
+| kategori, durum, sıralama | `Projects` | Adres çubuğu (`?category=…&status=…&sort=…`); geri dönünce korunur, statik HTML filtresizdir ve filtre hydration'dan sonra uygulanır |
+| `projectList`, `loading` | `Projects` | Firestore'dan gelen proje listesi |
 | auth/form/project state | `Admin` + `admin/useProjectDraft` | Firebase Authentication, yayın editörü ve localStorage kurtarma taslağı |
 
 Redux veya başka bir global state kütüphanesi yoktur.
@@ -60,7 +60,7 @@ Projects
 - `scripts/prerender.mjs`, aynı public Firestore filtresini build-time REST API ile sorgular. Vercel'de Firebase env değerleri eksik veya public sorgu başarısızsa build hata verir; eksik katalogla deployment oluşturulmaz. Yerel ortamda Firebase erişilemiyorsa profil rotaları üretilebilir, fakat proje rotaları ve proje sitemap kayıtları atlanır.
 - Build, data URL kapakları `scripts/prerender-images.mjs` ile `dist/assets/projects/<slug>-<hash>` dosyalarına bir kez yazar; HTML ve başlangıç verisi yalnızca bu adresi taşır. Hazır HTML'de satır içi script'le açılan gizli içerik varsa build hata verir.
 - Proje detay yolu `src/utils/projectSlug.js` tarafından Firestore'un değişmez `docId` alanı üzerinden üretilir (`/projects/<docId>`); bu alan yoksa benzersiz proje `id` yedek kullanılır. Başlık veya çeviri anahtarı değişse de URL değişmez. Build, slug çakışmalarında yanlış içeriği yayımlamak yerine hata verir. Yeni proje ya da Firestore içerik değişikliği statik HTML'e/sitemap'e ancak sonraki deployment'ta yansır.
-- Featured proje, yalnızca featured sıralama seçiliyken ilk kayıttır; Firestore tarafında sıralamayı `order` alanı belirler.
+- Featured proje, hiçbir filtre veya sıralama seçili değilken ilk kayıttır; Firestore tarafında sıralamayı `order` alanı belirler.
 
 Şema ve ekleme adımları için [`add-project.md`](./add-project.md) dosyasına bakın.
 
@@ -87,7 +87,9 @@ Bu veri statiktir; Firestore tarafından değiştirilmez.
 
 - `About`: hero, dinamik yaş, yetenekler ve ilgi alanları. Katalogdaki ilk proje hero'daki vitrin kartında, sonraki üçü Hakkımda bölümünün altındaki şeritte görünür; 900 px ve altında vitrin kartı gizlenir, ilk proje şeridin başına geçer (`HomeProjects.jsx`, `useHomeProjects.js`). Hangi projelerin çıkacağını yalnızca `/admin` sıralaması belirler. Build, kartların gösterdiği alanları `homeProjects` olarak sayfaya yazar (`src/utils/homeProjects.js`); katalog alınamazsa kartlar gizlenir veya eldeki veriyle kalır.
 - `TypingTest`: Contact sayfasındaki Monkeytype easter egg bağlantısından açılan, süre seçilebilir yerel yazma testi; arama motorları için `noindex` olarak işaretlenir.
-- `Projects`: Firestore verisi, önbellek, hata/yeniden deneme durumu, status filtresi, çalışan sıralama kontrolü, featured kart ve modal tetikleme. Featured kart ile modal, proje rolü ve doğrulanabilir sonuç alanlarını case-study özeti olarak gösterebilir.
+- `Projects`: Firestore verisi, önbellek, hata/yeniden deneme durumu, kategori/durum filtreleri, sıralama ve featured kart. Kartların tamamı detay sayfasına gider. 1000 px ve altında durum ile sıralama "Filtrele" düğmesinin arkasına alınır, featured kart tek sütuna iner ve yalnızca özü gösterir. Featured kart, proje rolü ve doğrulanabilir sonuç alanlarını case-study özeti olarak gösterebilir.
+- `ProjectDetail`: proje ayrıntıları ve katalog sırasındaki önceki/sonraki proje. Build, komşu projelerin adres ve başlığını `neighbors` olarak sayfaya yazar (`src/utils/projectNeighbors.js`).
+- `ProjectLink`: proje kartlarındaki bağlantı. Tıklanan kapağı tarayıcının View Transitions özelliğiyle detay sayfasındaki yerine büyütür; destek yoksa, hareket azaltma açıksa veya sayfa kodu 400 ms içinde gelmezse normal gezinir. Tema değişimi de aynı yardımcıyı kullanır (`src/utils/viewTransition.js`).
 - `Contact`: iletişim kartları, sosyal bağlantılar ve Formspree destekli form. Form kimliği şu anda bileşendeki `FORMSPREE_FORM_ID` sabitidir; sabit boş bırakılırsa form demo modunda gönderimi simüle eder.
 - `Admin`: Firebase email/password girişi; taslak/yayın akışı, arşivleme, 700 KB sınırlandırılmış data URL kapak işleme, local recovery draft ve tek batch sıralama kaydı.
 
@@ -112,7 +114,8 @@ Bu veri statiktir; Firestore tarafından değiştirilmez.
 - Yazı tipleri (Inter, Lora, JetBrains Mono) `src/assets/fonts/` altındadır ve siteden sunulur; dosyalar yalnızca Latin ve Türkçe harfleri içerir. Yedek yazı tipleri aynı ölçülere ayarlıdır, bu yüzden yükleme sırasında metin kaymaz.
 - Tema tokenları `html[data-theme='light']` ve varsayılan koyu tema üzerinden çalışır.
 - Kayıtlı veya sistem teması, React yüklenmeden önce `index.html` tarafından yüklenen `public/theme.js` ile uygulanır; bu açık/koyu tema parlamasını önler.
-- Responsive kurallar aynı CSS dosyasındaki media query'lerdedir; ana kırılım 768px'tir.
+- Responsive kurallar aynı CSS dosyasındaki media query'lerdedir; ana kırılımlar 1000, 900 ve 768 px'tir. Bütün sayfalar `--page-width` (1200 px) genişliğini ve `--gutter` kenar boşluğunu paylaşır.
+- Açık temada proje kapakları `--mat` zeminli bir çerçeveye oturur; kapakların çoğu koyu ekran görüntüsüdür.
 - `prefers-reduced-motion: reduce` etkin olduğunda animasyon, transition ve smooth scroll süreleri etkisizleştirilir.
 - About sayfası normal belge kaydırmasını kullanır; bölüm düğmeleri kullanıcı tercihine göre smooth/instant kaydırır.
 - Statik görseller `public/assets/images/` altında WebP tutulur ve `import.meta.env.BASE_URL` ile referanslanır.
@@ -135,7 +138,7 @@ Kurulum ayrıntıları: [`firebase-admin.md`](./firebase-admin.md).
 - `npm run build` önce `npm test` çalıştırır, ardından Vite varlıklarını oluşturur ve `scripts/prerender.mjs` route HTML'i ile Firestore tabanlı `sitemap.xml` yazar. Production katalog üretimi için Vercel'de `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID` ve `VITE_FIREBASE_APP_ID` gerekir.
 - `npm test` prerender manifesti, slug çakışması, sitemap filtreleri, 404/bootstrap çıktısı ve atomik kimlik yardımcılarını fixture verisiyle doğrular.
 - `vercel.json` `cleanUrls: true` ve `trailingSlash: false` kullanır; `/tr` yolu `tr.html`, diğer Türkçe yollar `tr/` altındaki HTML dosyalarıyla sunulur. SPA catch-all rewrite kullanılmaz. Yeni public rota prerender üretim listesine her iki dilde de eklenmelidir; yönetim ve utility sayfaları shell + noindex olarak kalır.
-- Adında içerik özeti bulunan JS/CSS ve `/assets/projects/` kapakları bir yıl önbelleklenir; özetsiz dosyalar (ör. `pp.webp`) her seferinde yeniden doğrulanır.
+- Adında içerik özeti bulunan JS/CSS/yazı tipi dosyaları ve `/assets/projects/` kapakları bir yıl önbelleklenir; özetsiz dosyalar (ör. `pp.webp`) her seferinde yeniden doğrulanır.
 - Vercel Analytics ve Speed Insights `main.jsx` içinde provider ağacına eklenmiştir.
 - Production build çıktısı `dist/` klasörüdür ve Git tarafından ignore edilir.
 

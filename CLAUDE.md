@@ -34,7 +34,7 @@ npm run preview
 
 | Alan | Kaynak |
 |---|---|
-| Uygulama rotaları, tema, modal | `src/App.jsx` |
+| Uygulama rotaları, tema | `src/App.jsx` |
 | Dil seçimi ve `t()` | `src/context/LanguageContext.jsx` |
 | Bütün statik çeviriler | `src/data/translations.js` |
 | Public katalog (SDK'sız REST), kalıcı proje URL'leri ve statik üretim | `src/services/publicProjectService.js`, `src/utils/firestoreRest.js`, `src/utils/projectSlug.js`, `scripts/prerender*.mjs` |
@@ -42,7 +42,9 @@ npm run preview
 | Yalnızca `/admin` için Firebase SDK ve yazma işlemleri | `src/config/firebase.js`, `src/services/projectService.js` |
 | Sunucu uçları (CSP raporu, site yenileme) | `api/` |
 | Yönetim ekranı | `src/components/Admin.jsx` |
-| Tasarım sistemi | `src/styles/design-system.css` |
+| Tasarım sistemi, yazı tipleri | `src/styles/design-system.css`, `src/assets/fonts/` |
+| İkon seti | `src/components/Icon.jsx` |
+| Proje filtreleri (adres çubuğu), karttan detaya geçiş | `src/utils/projectFilters.js`, `src/components/ProjectLink.jsx`, `src/utils/viewTransition.js` |
 | Sayfa SEO meta verileri | `src/hooks/useSEO.js`, `index.html` |
 | Testler | `tests/` |
 | Statik varlıklar | `public/` |
@@ -54,7 +56,7 @@ npm run preview
 - Proje durumları yalnızca `Live`, `Completed`, `Work in Progress` veya `Discontinued` olabilir. Liste `src/utils/projectStatus.js` ve `firestore.rules` içinde aynı kalmalı; kural değişikliği Firebase'de ayrıca yayınlanmalıdır.
 - Firestore `docId` public detay URL'lerinin kalıcı kimliğidir; yoksa benzersiz proje `id` yedek olarak kullanılır. `translationKey` de benzersiz kalmalıdır; çeviri dosyasında karşılığı yoktur.
 - Public varlık yollarını `import.meta.env.BASE_URL` üzerinden kurun. Yeni görseller için WebP ve yaklaşık 16:9 oranını tercih edin.
-- Yeni renk/boşluk değerleri üretmeden önce mevcut CSS token ve sınıflarını kullanın. CSS-in-JS, Tailwind veya UI kütüphanesi eklemeyin.
+- Yeni renk/boşluk değerleri üretmeden önce mevcut CSS token ve sınıflarını kullanın. CSS-in-JS, Tailwind veya UI kütüphanesi eklemeyin. İkon için metin karakteri (`→`, `☰`) yerine `Icon` bileşenini kullanın.
 - `BrowserRouter` ve Vite `base: '/'` birlikteliğini koruyun; public route HTML'i, admin/typing-test shell'leri, clean URL'ler ve gerçek 404 davranışı `vercel.json` ile `scripts/prerender.mjs` arasında tutarlı olmalıdır. Bilinmeyen rotalara SPA catch-all rewrite eklemeyin.
 - CSP zorunludur: satır içi script eklemeyin; yeni bir dış kaynak gerekiyorsa `vercel.json` politikasını ve `tests/security-config.test.mjs` testini birlikte güncelleyin.
 - Yeni bağımlılık ancak mevcut araçlarla makul biçimde çözülemeyen bir ihtiyaç varsa eklenebilir; eklenirse lockfile da güncellenmelidir.

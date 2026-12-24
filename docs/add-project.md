@@ -24,7 +24,7 @@ Firestore belge kimliği `docId`, proje detay sayfasının kalıcı İngilizce a
 
 Dikkat edilmesi gerekenler:
 
-- Liste ve modal, doğrudan Firestore'daki `subtitleEn/Tr`, `descriptionEn/Tr`, `roleEn/Tr`, `outcomeEn/Tr` ve `learningsEn/Tr` alanlarını kullanır. Yeni projeyi iki dilde kontrol edin.
+- Liste ve detay sayfası, doğrudan Firestore'daki `subtitleEn/Tr`, `descriptionEn/Tr`, `roleEn/Tr`, `outcomeEn/Tr` ve `learningsEn/Tr` alanlarını kullanır. Yeni projeyi iki dilde kontrol edin.
 - Production Firestore değişikliği dış sistem mutasyonudur; yetki ve hedef ortam net değilse gerçekleştirmeyin.
 - Firestore değişikliği çalışma anındaki istemci listesini yeniler; statik detay HTML'i ve `sitemap.xml` ise build'de üretilir. Yeni proje veya indekslenebilir içerik değişikliğini yayınlamak için Vercel'e yeni deployment gerekir; panelin **Siteyi yenile** düğmesi bunu başlatır (kurulum: [`firebase-admin.md`](./firebase-admin.md#siteyi-yenile-düğmesi)).
 
@@ -44,6 +44,6 @@ npm run dev
 
 1. İlgili filtre sayısı ve status stili doğru.
 2. Görsel yükleniyor; bozuksa placeholder kontrollü görünüyor.
-3. Kart ve modal metinleri TR/EN değişiminde doğru.
+3. Kart ve detay sayfası metinleri TR/EN değişiminde doğru.
 4. Repository/demo linkleri doğru hedefte yeni sekme açıyor.
 5. Firestore'dan gelen kayıtların render edildiği bilinçli biçimde doğrulanmış.
