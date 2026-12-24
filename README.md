@@ -31,7 +31,7 @@ npm run build
 npm run preview
 ```
 
-`npm test`, fixture tabanlı proje kimliği, prerender rotası, sitemap, 404 ve bootstrap veri testlerini çalıştırır.
+`npm test`; proje verisi, prerender, sitemap, çeviri eşliği, yönetim servisi ve güvenlik ayarı testlerini çalıştırır. Firestore kuralları `npm run test:rules` ile test edilir (Java 21 gerekir). GitHub Actions aynı kontrolleri her PR'da ve `main` push'unda çalıştırır.
 
 `npm run build`, `/`, `/projects`, `/contact` ve yayınlanmış her proje için sunucu tarafında HTML üretir, istemci tarafında React ile hydrate eder. Proje detayları `/projects/<Firestore document ID>` biçiminde kalıcı URL alır. Firestore'daki yeni/yayımlanmış proje değişiklikleri arama motorlarına statik HTML ve sitemap olarak aktarılmak için yeni bir deployment gerektirir.
 
@@ -39,7 +39,7 @@ npm run preview
 
 Public proje kataloğunun tek kaynağı Firestore'dur. Tam proje sayfası ve dinamik sitemap üretimi için yerel build'de `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID` ve `VITE_FIREBASE_APP_ID` değerleri gerekir. Vercel build'i yayınlanmış Firestore kataloğunu okuyamazsa eksik proje sayfaları yayımlanmaması için hata verir. Değişken adları ve admin akışı için [`docs/firebase-admin.md`](./docs/firebase-admin.md) dosyasına bakın. Formspree form kimliği şu anda `src/components/Contact.jsx` içinde istemciye açık bir sabit olarak tanımlıdır.
 
-Gerçek `.env` değerlerini commit etmeyin.
+Değişken adları için [`.env.example`](./.env.example) dosyasını `.env` olarak kopyalayın. Gerçek `.env` değerlerini commit etmeyin.
 
 ## Proje yapısı
 

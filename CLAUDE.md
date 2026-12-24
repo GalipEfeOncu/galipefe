@@ -21,8 +21,11 @@ npm run build
 npm run preview
 ```
 
-- `npm test`, `tests/` altındaki Node testlerini çalıştırır; `npm run build` testleri de içerir, lint'i içermez. Kod değişikliklerinde en az `npm run lint` ve `npm run build` çalıştırın.
+- Node 24 gerekir (`package.json` > `engines`). Ortam değişkeni adları `.env.example` içindedir.
+- `npm test`, `tests/` altındaki Node testlerini çalıştırır (`tests/rules/` hariç); `npm run build` testleri de içerir, lint'i içermez. Kod değişikliklerinde en az `npm run lint` ve `npm run build` çalıştırın.
 - `npm run build`, `.env` doluysa canlı Firestore'dan yalnızca okuma yapar. Bileşen ve sayfa davranışını kapsayan otomatik test yoktur; bunları tarayıcıda kontrol edin.
+- `firestore.rules` değişirse `npm run test:rules` gerekir; Java 21 ve emulator ister, yerelde yoksa CI'daki "Firestore rules" işine bakın.
+- `.github/workflows/ci.yml` her PR'da ve `main` push'unda lint, test, build ve kural testlerini; `audit.yml` haftalık paket denetimini çalıştırır.
 - Tarayıcı önizlemesi için `.claude/launch.json` içindeki `dev` (5173) ve `preview` (4173, önce build gerekir) tanımlarını kullanın.
 - UI değişikliklerinde ilgili rotayı hem TR hem EN, mümkünse dar ve geniş ekranlarda kontrol edin.
 - `dist/`, `node_modules/` ve `.env*` dosyalarını commit etmeyin; `.env` değerlerini çıktıya yazdırmayın.
@@ -53,6 +56,7 @@ npm run preview
 - Public varlık yollarını `import.meta.env.BASE_URL` üzerinden kurun. Yeni görseller için WebP ve yaklaşık 16:9 oranını tercih edin.
 - Yeni renk/boşluk değerleri üretmeden önce mevcut CSS token ve sınıflarını kullanın. CSS-in-JS, Tailwind veya UI kütüphanesi eklemeyin.
 - `BrowserRouter` ve Vite `base: '/'` birlikteliğini koruyun; public route HTML'i, admin/typing-test shell'leri, clean URL'ler ve gerçek 404 davranışı `vercel.json` ile `scripts/prerender.mjs` arasında tutarlı olmalıdır. Bilinmeyen rotalara SPA catch-all rewrite eklemeyin.
+- CSP zorunludur: satır içi script eklemeyin; yeni bir dış kaynak gerekiyorsa `vercel.json` politikasını ve `tests/security-config.test.mjs` testini birlikte güncelleyin.
 - Yeni bağımlılık ancak mevcut araçlarla makul biçimde çözülemeyen bir ihtiyaç varsa eklenebilir; eklenirse lockfile da güncellenmelidir.
 - Firebase kimlik bilgilerini veya başka sırları kaynak koda, loglara ya da dokümanlara yazmayın. Yalnızca `VITE_` önekli istemci değişkenlerinin adlarını belgeleyin.
 - Kullanıcının alakasız, commit edilmemiş değişikliklerini geri almayın.
