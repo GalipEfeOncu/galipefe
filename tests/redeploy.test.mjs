@@ -4,8 +4,9 @@ import handler, { COOLDOWN_MS, hasAdminClaim, parseDeployHookUrl, readBearerToke
 import { requestRedeploy } from '../src/components/admin/redeploy.js';
 
 const HOOK = 'https://api.vercel.com/v1/integrations/deploy/prj_secret/hookSecret';
-const TOKEN = 'header.payload.signature';
-const ADMIN = { customAttributes: '{"admin":true}' };
+const tokenFor = (claims) => `header.${Buffer.from(JSON.stringify(claims)).toString('base64url')}.signature`;
+const TOKEN = tokenFor({ sub: 'admin-uid', admin: true });
+const ADMIN = { localId: 'admin-uid' };
 
 const jsonResponse = (status, body) => new Response(JSON.stringify(body), { status });
 
@@ -83,8 +84,7 @@ test('only an enabled user with the admin claim reaches the deploy hook', async 
         [jsonResponse(400, { error: { message: 'USER_DISABLED' } }), 403],
         [jsonResponse(200, {}), 401],
         [jsonResponse(200, { users: [{}] }), 403],
-        [jsonResponse(200, { users: [{ customAttributes: '{"admin":"true"}' }] }), 403],
-        [jsonResponse(200, { users: [{ customAttributes: 'broken' }] }), 403],
+        [jsonResponse(200, { users: [{ localId: 'someone-else' }] }), 403],
         [jsonResponse(200, { users: [{ ...ADMIN, disabled: true }] }), 403],
         [jsonResponse(403, { error: { message: 'Requests from referer are blocked.' } }), 502],
         [new Error('network'), 502],
@@ -92,6 +92,10 @@ test('only an enabled user with the admin claim reaches the deploy hook', async 
     for (const [lookup, status] of cases) {
         assert.equal((await call({ lookup })).statusCode, status);
         assert.equal(calls.length, 1);
+    }
+    for (const claims of [{ sub: 'admin-uid' }, { sub: 'admin-uid', admin: 'true' }, { sub: 'admin-uid', admin: false }, null]) {
+        const response = await call({ headers: { authorization: `Bearer ${tokenFor(claims)}` } });
+        assert.deepEqual([response.statusCode, calls.length], [403, 1]);
     }
 });
 
@@ -119,7 +123,9 @@ test('helpers accept only the intended formats', () => {
     for (const url of [undefined, 'http://api.vercel.com/v1/integrations/deploy/a', 'https://api.vercel.com.evil.example/v1/integrations/deploy/a', 'https://api.vercel.com/v9/projects', 'https://user@api.vercel.com/v1/integrations/deploy/a']) {
         assert.equal(parseDeployHookUrl(url), null);
     }
-    assert.equal(hasAdminClaim({ customAttributes: 'null' }), false);
+    assert.equal(hasAdminClaim(TOKEN, ADMIN), true);
+    assert.equal(hasAdminClaim('header.payload.signature', ADMIN), false);
+    assert.equal(hasAdminClaim(TOKEN, {}), false);
 });
 
 test('the panel explains an unconfigured hook, a missing endpoint and lost connections', async () => {

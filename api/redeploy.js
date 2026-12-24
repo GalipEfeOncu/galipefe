@@ -1,3 +1,4 @@
+import { Buffer } from 'node:buffer';
 import process from 'node:process';
 
 const LOOKUP_URL = 'https://identitytoolkit.googleapis.com/v1/accounts:lookup';
@@ -28,9 +29,14 @@ export function parseDeployHookUrl(value) {
     }
 }
 
-export function hasAdminClaim(user) {
+/**
+ * Reads the same `admin` claim that firestore.rules checks. This only decodes
+ * the token: call it after Google has verified that token for `user`.
+ */
+export function hasAdminClaim(verifiedToken, user) {
     try {
-        return JSON.parse(user?.customAttributes ?? '{}')?.admin === true;
+        const claims = JSON.parse(Buffer.from(verifiedToken.split('.')[1], 'base64url').toString('utf8'));
+        return claims?.admin === true && Boolean(user?.localId) && claims.sub === user.localId;
     } catch {
         return false;
     }
@@ -64,7 +70,7 @@ async function rejectNonAdmin(token, apiKey) {
 
     const user = body?.users?.[0];
     if (!user) return fail(401, 'unauthenticated');
-    return user.disabled === true || !hasAdminClaim(user) ? fail(403, 'forbidden') : null;
+    return user.disabled === true || !hasAdminClaim(token, user) ? fail(403, 'forbidden') : null;
 }
 
 async function triggerDeployment(hookUrl) {
