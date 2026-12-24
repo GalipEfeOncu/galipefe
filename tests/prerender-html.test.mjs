@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { prepareDocument, prepareUtilityShell } from '../scripts/prerender-html.mjs';
+import { assertStaticMarkup, prepareDocument, prepareUtilityShell } from '../scripts/prerender-html.mjs';
 import { DEFAULT_SHARE_IMAGE } from '../src/hooks/shareImage.js';
 
 const template = await readFile(new URL('../index.html', import.meta.url), 'utf8');
@@ -68,4 +68,10 @@ test('only home pages preload the profile photo', () => {
     const shell = prepareUtilityShell(template, { lang: 'en', title: 'Admin', description: 'Admin', robots: 'noindex' }, baseGraph);
     assert.doesNotMatch(shell, preload);
     assert.match(shell, /<link rel="preload" [^>]*as="style"/);
+});
+
+test('markup that needs an inline script to become visible fails the build', () => {
+    assert.equal(assertStaticMarkup('<main><h1>Projects</h1></main>', '/projects'), '<main><h1>Projects</h1></main>');
+    assert.throws(() => assertStaticMarkup('<main></main><div hidden id="S:0"><h1>Projects</h1></div>', '/projects'), /\/projects/);
+    assert.throws(() => assertStaticMarkup('<main></main><script>$RC("B:0","S:0")</script>', '/projects'), /inline scripts/);
 });

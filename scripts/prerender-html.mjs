@@ -184,3 +184,11 @@ export function prepareUtilityShell(template, page, baseGraph) {
     html = removeProfilePreload(html);
     return updateStructuredData(html, { type: 'not-found' }, baseGraph);
 }
+
+/** Fails the build when content would only become visible after an inline script runs. */
+export function assertStaticMarkup(markup, location) {
+    if (/<script\b|<div hidden(?:="")? id="S:/i.test(markup)) {
+        throw new Error(`Static markup for ${location} depends on inline scripts.`);
+    }
+    return markup;
+}

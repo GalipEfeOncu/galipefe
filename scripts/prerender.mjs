@@ -13,47 +13,14 @@ import {
     filterPublicProjects,
     makeNotFoundPage,
 } from './prerender-manifest.mjs';
-import { prepareDocument, prepareUtilityShell } from './prerender-html.mjs';
+import { assertStaticMarkup, prepareDocument, prepareUtilityShell } from './prerender-html.mjs';
 import { extractProjectImages, projectShareImage } from './prerender-images.mjs';
-import { normalizeProjectArrays } from '../src/utils/projectData.js';
+import { firestoreDocumentsUrl, projectFromDocument, publicProjectsQuery } from '../src/utils/firestoreRest.js';
 import { localizedPath } from '../src/utils/localePath.js';
 import { SITE_URL } from '../src/hooks/shareImage.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
-const PROJECT_FIELDS = [
-    'id', 'translationKey', 'published', 'archived', 'category', 'title', 'status', 'subtitle', 'subtitleEn', 'subtitleTr',
-    'description', 'descriptionEn', 'descriptionTr', 'role', 'roleEn', 'roleTr', 'outcome',
-    'outcomeEn', 'outcomeTr', 'learnings', 'learningsEn', 'learningsTr', 'tags', 'image', 'icon',
-    'link', 'demoLink', 'order', 'updatedAt',
-];
-
-function decodeFirestoreValue(value) {
-    if ('nullValue' in value) return null;
-    if ('booleanValue' in value) return value.booleanValue;
-    if ('integerValue' in value) return Number(value.integerValue);
-    if ('doubleValue' in value) return value.doubleValue;
-    if ('stringValue' in value) return value.stringValue;
-    if ('timestampValue' in value) return new Date(value.timestampValue);
-    if ('referenceValue' in value) return value.referenceValue;
-    if ('bytesValue' in value) return value.bytesValue;
-    if ('geoPointValue' in value) return value.geoPointValue;
-    if ('arrayValue' in value) return (value.arrayValue.values ?? []).map(decodeFirestoreValue);
-    if ('mapValue' in value) {
-        return Object.fromEntries(Object.entries(value.mapValue.fields ?? {}).map(([key, entry]) => [key, decodeFirestoreValue(entry)]));
-    }
-    return undefined;
-}
-
-function projectFromDocument(document) {
-    const fields = Object.fromEntries(
-        Object.entries(document.fields ?? {}).map(([key, value]) => [key, decodeFirestoreValue(value)]),
-    );
-    const project = Object.fromEntries(
-        PROJECT_FIELDS.filter((key) => fields[key] !== undefined).map((key) => [key, fields[key]]),
-    );
-    return normalizeProjectArrays({ ...project, docId: document.name.split('/').at(-1) });
-}
 
 async function fetchPublicProjects() {
     const env = loadEnv('production', ROOT, 'VITE_');
@@ -72,22 +39,9 @@ async function fetchPublicProjects() {
         return null;
     }
 
-    const endpoint = new URL(`https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents:runQuery`);
+    const endpoint = new URL(`${firestoreDocumentsUrl(projectId)}:runQuery`);
     endpoint.searchParams.set('key', apiKey);
-    const structuredQuery = {
-        from: [{ collectionId: 'projects' }],
-        where: {
-            compositeFilter: {
-                op: 'AND',
-                filters: [
-                    { fieldFilter: { field: { fieldPath: 'published' }, op: 'EQUAL', value: { booleanValue: true } } },
-                    { fieldFilter: { field: { fieldPath: 'archived' }, op: 'EQUAL', value: { booleanValue: false } } },
-                ],
-            },
-        },
-        orderBy: [{ field: { fieldPath: 'order' }, direction: 'ASCENDING' }],
-        limit: 1000,
-    };
+    const structuredQuery = publicProjectsQuery();
 
     try {
         let rows;
@@ -176,10 +130,13 @@ async function renderMarkup(App, LanguageProvider, location, prerenderData) {
         output.on('end', () => {
             clearTimeout(timeout);
             if (renderError) reject(renderError);
-            else resolve(Buffer.concat(chunks).toString('utf8'));
+            else resolve(assertStaticMarkup(Buffer.concat(chunks).toString('utf8'), location));
         });
 
         const renderer = renderToPipeableStream(app, {
+            // Keeps large Suspense content in place: React would otherwise ship it hidden
+            // and reveal it with an inline script, which needs JavaScript and breaks the CSP.
+            progressiveChunkSize: Number.MAX_SAFE_INTEGER,
             onAllReady() {
                 renderer.pipe(output);
             },
