@@ -4,6 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { getProjectContent } from '../utils/projectContent';
 import { readCachedProjects } from '../utils/projectCache';
 import { applyProjectImages, isImagePending } from '../utils/projectImages';
+import { findNeighbors } from '../utils/projectNeighbors';
 import { projectPath, projectSlug } from '../utils/projectSlug';
 import { publicProjectService } from '../services/publicProjectService';
 import useSEO from '../hooks/useSEO';
@@ -45,7 +46,7 @@ function ProjectImage({ project, onLoadError }) {
     );
 }
 
-export default function ProjectDetail({ initialProject }) {
+export default function ProjectDetail({ initialProject, initialNeighbors }) {
     const { slug } = useParams();
     const location = useLocation();
     const { lang, t } = useLanguage();
@@ -53,6 +54,7 @@ export default function ProjectDetail({ initialProject }) {
     const routeProject = [initialProject, locationProject].find((item) => item && projectSlug(item) === slug) ?? null;
     const [result, setResult] = useState(LOADING);
     const [images, setImages] = useState(() => new Map());
+    const [catalogue, setCatalogue] = useState([]);
     const [attempt, setAttempt] = useState(0);
     const recoveredImageRef = useRef(null);
     const { status, project: storedProject } = routeProject
@@ -61,6 +63,9 @@ export default function ProjectDetail({ initialProject }) {
     // The list keeps its filters in the address; going back restores them.
     const listPath = `/projects${location.state?.listSearch ?? ''}`;
     const project = storedProject && applyProjectImages([storedProject], images)[0];
+
+    const neighbors = findNeighbors(catalogue, slug)
+        ?? (routeProject && routeProject === initialProject ? initialNeighbors : null);
 
     const loadImage = useCallback(({ docId }) => {
         publicProjectService.getProjectImages([docId]).then((loadedImages) => {
@@ -94,6 +99,7 @@ export default function ProjectDetail({ initialProject }) {
                     setResult({ slug, status: 'error', project: null });
                     return;
                 }
+                setCatalogue(response.projects);
                 const match = response.projects.find((item) => projectSlug(item) === slug) ?? null;
                 setResult({ slug, status: match ? 'ready' : 'missing', project: match });
                 if (match && isImagePending(match)) loadImage(match);
@@ -104,6 +110,21 @@ export default function ProjectDetail({ initialProject }) {
 
         return () => { active = false; };
     }, [routeProject, slug, attempt, loadImage]);
+
+    // The project itself is already known here, so only the neighbours need the catalogue.
+    const needsCatalogue = Boolean(routeProject) && !findNeighbors(catalogue, slug);
+    useEffect(() => {
+        if (!needsCatalogue) return undefined;
+        let active = true;
+        const load = async () => {
+            const cached = readCachedProjects();
+            if (findNeighbors(cached, slug)) return cached;
+            const response = await publicProjectService.getProjects({ getKnownProjects: () => cached });
+            return response.ok ? response.projects : [];
+        };
+        load().then((projects) => { if (active && projects.length > 0) setCatalogue(projects); });
+        return () => { active = false; };
+    }, [needsCatalogue, slug]);
 
     const content = project ? getProjectContent(project, lang) : null;
     const canonicalPath = project ? projectPath(project) : `/projects/${slug}`;
@@ -221,6 +242,26 @@ export default function ProjectDetail({ initialProject }) {
                     )}
                 </div>
             </div>
+
+            {(neighbors?.previous || neighbors?.next) && (
+                <nav className="project-neighbors" aria-label={t('projectDetail.otherProjects')}>
+                    {['previous', 'next'].map((direction) => neighbors[direction] && (
+                        <Link
+                            key={direction}
+                            to={projectPath(neighbors[direction])}
+                            state={{ project: neighbors[direction].tags ? neighbors[direction] : undefined, listSearch: location.state?.listSearch }}
+                            className={`project-neighbor ${direction}`}
+                        >
+                            <span className="project-neighbor-label">
+                                {direction === 'previous' && <Icon name="arrow-left" size={14} />}
+                                {t(`projectDetail.${direction}`)}
+                                {direction === 'next' && <Icon name="arrow-right" size={14} />}
+                            </span>
+                            <span className="project-neighbor-title">{neighbors[direction].title}</span>
+                        </Link>
+                    ))}
+                </nav>
+            )}
         </article>
     );
 }

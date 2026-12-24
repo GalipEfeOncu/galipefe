@@ -1170,6 +1170,12 @@ main:has(> .typing-test-page) {
 .project-detail-tags { margin: 0; }
 .project-detail-learnings { margin: 0; }
 .project-detail-learnings h2 { margin: 0 0 10px; }
+.project-neighbors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); }
+.project-neighbor { display: flex; flex-direction: column; gap: 4px; padding: 12px 0; }
+.project-neighbor.next { grid-column: 2; align-items: flex-end; text-align: right; }
+.project-neighbor-label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+.project-neighbor-title { font-family: var(--display); font-size: 20px; font-weight: 600; line-height: 1.3; transition: color 0.2s ease; }
+.project-neighbor:hover .project-neighbor-title { color: var(--accent); }
 
 /* Empty projects state */
 .projects-empty {

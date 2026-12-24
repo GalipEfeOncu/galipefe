@@ -182,7 +182,7 @@ function App({ prerenderData }) {
                     <Routes>
                         <Route path="/" element={<About initialAge={prerenderData?.age} initialProjects={prerenderData?.homeProjects} />} />
                         <Route path="/projects" element={<Projects initialProjects={prerenderData?.projects} />} />
-                        <Route path="/projects/:slug" element={<ProjectDetail initialProject={prerenderData?.project} />} />
+                        <Route path="/projects/:slug" element={<ProjectDetail initialProject={prerenderData?.project} initialNeighbors={prerenderData?.neighbors} />} />
                         <Route path="/contact" element={<Contact />} />
                         <Route path="/typing-test" element={<TypingTest />} />
                         <Route path="/admin" element={<Admin />} />

@@ -129,6 +129,9 @@ export const translations = {
         },
         projectDetail: {
             backToProjects: "Back to projects",
+            otherProjects: "Other projects",
+            previous: "Previous project",
+            next: "Next project",
             loading: "Loading project…",
             notFoundTitle: "Project not found",
             notFoundDescription: "This project is not currently available in the public portfolio."
@@ -327,6 +330,9 @@ export const translations = {
         },
         projectDetail: {
             backToProjects: "Projelere dön",
+            otherProjects: "Diğer projeler",
+            previous: "Önceki proje",
+            next: "Sonraki proje",
             loading: "Proje yükleniyor…",
             notFoundTitle: "Proje bulunamadı",
             notFoundDescription: "Bu proje şu anda herkese açık portfolyoda bulunmuyor."
