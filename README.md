@@ -37,7 +37,7 @@ npm run build
 npm run preview
 ```
 
-The tests cover project data, prerendering, the sitemap, translations, the admin service and the security headers. `npm run test:rules` tests the Firestore rules and needs Java 21. GitHub Actions runs all of them on pull requests and pushes to `main`.
+The tests cover project data, prerendering, the sitemap, translations, the admin service and the security headers. `npm run test:rules` tests the Firestore rules and needs Java 25. GitHub Actions runs all of them on pull requests and pushes to `main`.
 
 ## Documentation
 

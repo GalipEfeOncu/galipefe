@@ -1,4 +1,4 @@
-// Runs only against the Firestore emulator: `npm run test:rules` (needs Java 21).
+// Runs only against the Firestore emulator: `npm run test:rules` (needs Java 25).
 import { after, before, beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';

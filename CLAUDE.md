@@ -24,7 +24,7 @@ npm run preview
 - Node 24 gerekir (`package.json` > `engines`). Ortam değişkeni adları `.env.example` içindedir.
 - `npm test`, `tests/` altındaki Node testlerini çalıştırır (`tests/rules/` hariç); `npm run build` testleri de içerir, lint'i içermez. Kod değişikliklerinde en az `npm run lint` ve `npm run build` çalıştırın.
 - `npm run build`, `.env` doluysa canlı Firestore'dan yalnızca okuma yapar. Bileşen ve sayfa davranışını kapsayan otomatik test yoktur; bunları tarayıcıda kontrol edin.
-- `firestore.rules` değişirse `npm run test:rules` gerekir; Java 21 ve emulator ister, yerelde yoksa CI'daki "Firestore rules" işine bakın.
+- `firestore.rules` değişirse `npm run test:rules` gerekir; Java 25 ve emulator ister, yerelde yoksa CI'daki "Firestore rules" işine bakın.
 - `.github/workflows/ci.yml` her PR'da ve `main` push'unda lint, test, build ve kural testlerini; `audit.yml` haftalık paket denetimini çalıştırır.
 - Tarayıcı önizlemesi için `.claude/launch.json` içindeki `dev` (5173) ve `preview` (4173, önce build gerekir) tanımlarını kullanın.
 - UI değişikliklerinde ilgili rotayı hem TR hem EN, mümkünse dar ve geniş ekranlarda kontrol edin.
