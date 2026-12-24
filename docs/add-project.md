@@ -7,7 +7,7 @@ Public katalog yalnızca Firestore `projects` koleksiyonundan gelir. Değişikli
 - Benzersiz sayısal `id`
 - Benzersiz `translationKey`
 - Ziyaretçi niyetine göre kategori: `AI/Automation`, `Web`, `Games`, `Tools` veya `Other`
-- Başlık ve üç izinli durumdan biri: `Completed`, `Work in Progress`, `Discontinued`
+- Başlık ve dört izinli durumdan biri: `Live` (kullanımda ve güncelleniyor), `Completed` (bitti), `Work in Progress` (henüz kullanıma hazır değil), `Discontinued` (bırakıldı)
 - İngilizce ve Türkçe subtitle, açıklama ve öğrenimler
 - Projedeki kişisel rolü ve doğrulanabilir sonucu anlatan kısa TR/EN case-study alanları
 - Repository linki, isteğe bağlı demo linki

@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { getProjectContent } from '../utils/projectContent';
+import { projectStatusView } from '../utils/projectStatus';
 
 function ModalImage({ project }) {
     const { t } = useLanguage();
@@ -83,15 +84,8 @@ export default function Modal({ project, onClose, previewLang }) {
 
     const { subtitle, description: desc, learnings, role, outcome } = getProjectContent(project, lang);
     
-    const statusLabel = t(
-        project.status === 'Completed'
-            ? 'projects.filters.completed'
-            : project.status === 'Discontinued'
-            ? 'projects.filters.discontinued'
-            : 'projects.filters.wip'
-    );
-
-    const statusCls = project.status === 'Completed' ? 'completed' : project.status === 'Discontinued' ? 'disc' : 'wip';
+    const { className: statusCls, labelKey: statusLabelKey } = projectStatusView(project.status);
+    const statusLabel = t(statusLabelKey);
 
     return (
         <div className="modal-overlay" onClick={onClose}>

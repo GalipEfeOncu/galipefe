@@ -7,6 +7,7 @@ import { applyProjectImages, isImagePending } from '../utils/projectImages';
 import { projectPath, projectSlug } from '../utils/projectSlug';
 import { publicProjectService } from '../services/publicProjectService';
 import useSEO from '../hooks/useSEO';
+import { projectStatusView } from '../utils/projectStatus';
 
 // Result of the catalogue request: loading | ready | missing | error
 const LOADING = { slug: null, status: 'loading', project: null };
@@ -21,18 +22,11 @@ function truncateDescription(value, maxLength = 160) {
 
 function StatusBadge({ status }) {
     const { t } = useLanguage();
-    const isCompleted = status === 'Completed';
-    const isDiscontinued = status === 'Discontinued';
-    const label = t(isCompleted
-        ? 'projects.filters.completed'
-        : isDiscontinued
-            ? 'projects.filters.discontinued'
-            : 'projects.filters.wip');
-
+    const { className, labelKey } = projectStatusView(status);
     return (
-        <span className={`status ${isCompleted ? 'completed' : isDiscontinued ? 'disc' : 'wip'}`}>
+        <span className={`status ${className}`}>
             <span className="led" />
-            {label}
+            {t(labelKey)}
         </span>
     );
 }
@@ -152,11 +146,7 @@ export default function ProjectDetail({ initialProject }) {
         );
     }
 
-    const statusLabel = project.status === 'Completed'
-        ? t('projects.filters.completed')
-        : project.status === 'Discontinued'
-            ? t('projects.filters.discontinued')
-            : t('projects.filters.wip');
+    const statusLabel = t(projectStatusView(project.status).labelKey);
 
     return (
         <article className="page project-detail-page container" aria-labelledby="project-detail-title">

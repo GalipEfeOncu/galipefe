@@ -7,6 +7,7 @@ import { applyProjectImages } from '../utils/projectImages';
 import { projectPath } from '../utils/projectSlug';
 import { publicProjectService } from '../services/publicProjectService';
 import useSEO from '../hooks/useSEO';
+import { PROJECT_STATUSES, projectStatusView } from '../utils/projectStatus';
 
 // Prefetch Modal chunk on first card hover to eliminate lazy-load delay
 const prefetchModal = () => import('./Modal');
@@ -19,18 +20,11 @@ function getCategory(project) {
 
 function StatusBadge({ status }) {
     const { t } = useLanguage();
-    const cls = status === 'Completed' ? 'completed' : status === 'Discontinued' ? 'disc' : 'wip';
-    const label = t(
-        status === 'Completed'
-            ? 'projects.filters.completed'
-            : status === 'Discontinued'
-                ? 'projects.filters.discontinued'
-                : 'projects.filters.wip'
-    );
+    const { className, labelKey } = projectStatusView(status);
     return (
-        <span className={`status ${cls}`}>
+        <span className={`status ${className}`}>
             <span className="led" />
-            {label}
+            {t(labelKey)}
         </span>
     );
 }
@@ -143,9 +137,11 @@ export default function Projects({ initialProjects, onOpenModal }) {
         : projectList.filter((project) => getCategory(project) === categoryFilter);
     const filters = [
         { key: 'All', label: t('projects.filters.all'), count: categorizedList.length },
-        { key: 'Completed', label: t('projects.filters.completed'), count: categorizedList.filter(p => p.status === 'Completed').length },
-        { key: 'Work in Progress', label: t('projects.filters.wip'), count: categorizedList.filter(p => p.status === 'Work in Progress').length },
-        { key: 'Discontinued', label: t('projects.filters.discontinued'), count: categorizedList.filter(p => p.status === 'Discontinued').length },
+        ...PROJECT_STATUSES.map((status) => ({
+            key: status,
+            label: t(projectStatusView(status).labelKey),
+            count: categorizedList.filter((project) => project.status === status).length,
+        })),
     ];
 
     const filteredList = filter === 'All' ? categorizedList : categorizedList.filter(p => p.status === filter);

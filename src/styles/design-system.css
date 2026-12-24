@@ -353,6 +353,15 @@ main:has(> .typing-test-page) {
   border-radius: 50%;
 }
 
+.status.live {
+  background: var(--good);
+  color: var(--bg);
+  border: 1px solid var(--good);
+}
+.status.live .led {
+  background: var(--bg);
+}
+
 .status.completed {
   background: rgba(120, 140, 93, 0.08);
   color: var(--good);

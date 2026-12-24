@@ -101,6 +101,7 @@ export const translations = {
             subtitle: "AI agent systems, automation workflows, and practical experiments built to turn ideas into action.",
             filters: {
                 all: "All",
+                live: "Live",
                 completed: "Completed",
                 wip: "Work in Progress",
                 discontinued: "Discontinued"
@@ -308,6 +309,7 @@ export const translations = {
             subtitle: "Fikirleri aksiyona dönüştürmek için geliştirdiğim yapay zeka agent sistemleri, otomasyonlar ve pratik deneyler.",
             filters: {
                 all: "Tümü",
+                live: "Yayında",
                 completed: "Tamamlandı",
                 wip: "Geliştiriliyor",
                 discontinued: "Sonlandırıldı"

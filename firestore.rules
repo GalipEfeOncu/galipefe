@@ -29,7 +29,7 @@ service cloud.firestore {
         && data.category is string
         && data.category in ['AI/Automation', 'Web', 'Games', 'Tools', 'Other']
         && data.status is string
-        && data.status in ['Completed', 'Work in Progress', 'Discontinued']
+        && data.status in ['Live', 'Completed', 'Work in Progress', 'Discontinued']
         && data.order is int && data.order >= 0
         && data.published is bool
         && data.archived is bool

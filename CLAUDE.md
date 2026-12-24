@@ -51,7 +51,7 @@ npm run preview
 ## Değişiklik kuralları
 
 - Kullanıcıya görünen yeni metinleri `t('...')` ile verin ve aynı anahtarı `translations.en` ile `translations.tr` altında ekleyin.
-- Proje durumları yalnızca `Completed`, `Work in Progress` veya `Discontinued` olabilir.
+- Proje durumları yalnızca `Live`, `Completed`, `Work in Progress` veya `Discontinued` olabilir. Liste `src/utils/projectStatus.js` ve `firestore.rules` içinde aynı kalmalı; kural değişikliği Firebase'de ayrıca yayınlanmalıdır.
 - Firestore `docId` public detay URL'lerinin kalıcı kimliğidir; yoksa benzersiz proje `id` yedek olarak kullanılır. `translationKey` de benzersiz kalmalıdır; çeviri dosyasında karşılığı yoktur.
 - Public varlık yollarını `import.meta.env.BASE_URL` üzerinden kurun. Yeni görseller için WebP ve yaklaşık 16:9 oranını tercih edin.
 - Yeni renk/boşluk değerleri üretmeden önce mevcut CSS token ve sınıflarını kullanın. CSS-in-JS, Tailwind veya UI kütüphanesi eklemeyin.

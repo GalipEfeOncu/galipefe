@@ -161,6 +161,7 @@ test('an admin edits content but not the identity of a project', async () => {
     await assertSucceeds(updateDoc(ref, { title: 'Changed', updatedAt: serverTimestamp() }));
     await assertFails(updateDoc(ref, { id: 9 }));
     await assertFails(updateDoc(ref, { translationKey: 'proj_9' }));
+    await assertSucceeds(updateDoc(ref, { status: 'Live' }));
     await assertFails(updateDoc(ref, { status: 'Paused' }));
 });
 
