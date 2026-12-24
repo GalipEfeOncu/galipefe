@@ -26,7 +26,7 @@ Dikkat edilmesi gerekenler:
 
 - Liste ve modal, doğrudan Firestore'daki `subtitleEn/Tr`, `descriptionEn/Tr`, `roleEn/Tr`, `outcomeEn/Tr` ve `learningsEn/Tr` alanlarını kullanır. Yeni projeyi iki dilde kontrol edin.
 - Production Firestore değişikliği dış sistem mutasyonudur; yetki ve hedef ortam net değilse gerçekleştirmeyin.
-- Firestore değişikliği çalışma anındaki istemci listesini yeniler; statik detay HTML'i ve `sitemap.xml` ise build'de üretilir. Yeni proje veya indekslenebilir içerik değişikliğini yayınlamak için Vercel'e yeni deployment gerekir.
+- Firestore değişikliği çalışma anındaki istemci listesini yeniler; statik detay HTML'i ve `sitemap.xml` ise build'de üretilir. Yeni proje veya indekslenebilir içerik değişikliğini yayınlamak için Vercel'e yeni deployment gerekir; panelin **Siteyi yenile** düğmesi bunu başlatır (kurulum: [`firebase-admin.md`](./firebase-admin.md#siteyi-yenile-düğmesi)).
 
 `npm run build` production modunda public Firestore sorgusunu yapar. Vercel build'inde bu sorgunun hata vermesi, eksik proje kataloglu deployment yayımlamamak için build'i durdurur. Yerel build'in aynı public proje çıktılarını üretmesi için `docs/firebase-admin.md` içindeki `VITE_FIREBASE_*` değişkenleri `.env` içinde bulunmalıdır.
 
