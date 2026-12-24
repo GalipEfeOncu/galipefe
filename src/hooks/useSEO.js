@@ -1,9 +1,7 @@
 import { useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { localizedPath } from '../utils/localePath';
-
-const SITE_URL = 'https://www.galipefeoncu.com';
-const DEFAULT_IMAGE = `${SITE_URL}/assets/images/pp.webp`;
+import { DEFAULT_SHARE_IMAGE, SITE_URL, resolveShareImage } from './shareImage';
 
 /**
  * Reusable SEO hook to dynamically manage page-level metadata.
@@ -13,10 +11,11 @@ const DEFAULT_IMAGE = `${SITE_URL}/assets/images/pp.webp`;
  * @param {string} [params.titleKey] - Translation key for document title
  * @param {string} [params.fullTitleKey] - Translation key for a complete title without the site-name suffix
  * @param {string} params.descriptionKey - Translation key for meta description
- * @param {string} [params.ogImage] - Optional absolute URL for sharing image
+ * @param {string} [params.ogImage] - Optional site-relative or absolute https sharing image; data: URLs are ignored
+ * @param {string} [params.ogImageAlt] - Alt text for ogImage
  * @param {boolean} [params.noIndex] - Prevent indexing for utility/error routes
  */
-export default function useSEO({ titleKey, fullTitleKey, descriptionKey, title, description, canonicalPath, ogImage, noIndex = false }) {
+export default function useSEO({ titleKey, fullTitleKey, descriptionKey, title, description, canonicalPath, ogImage, ogImageAlt, noIndex = false }) {
     const { t, lang } = useLanguage();
 
     useEffect(() => {
@@ -85,16 +84,28 @@ export default function useSEO({ titleKey, fullTitleKey, descriptionKey, title, 
         updateMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'Galip Efe Öncü');
         updateMeta('meta[property="og:locale"]', 'property', 'og:locale', lang === 'tr' ? 'tr_TR' : 'en_US');
 
-        const absoluteImage = ogImage || DEFAULT_IMAGE;
-        updateMeta('meta[property="og:image"]', 'property', 'og:image', absoluteImage);
-        updateMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', 'Galip Efe Öncü');
+        const customImage = resolveShareImage(ogImage);
+        const image = customImage
+            ? { url: customImage, alt: ogImageAlt || pageTitle }
+            : DEFAULT_SHARE_IMAGE;
+        // The prerendered size stays valid only while the image itself is unchanged.
+        const imageChanged = document.querySelector('meta[property="og:image"]')?.getAttribute('content') !== image.url;
+        updateMeta('meta[property="og:image"]', 'property', 'og:image', image.url);
+        updateMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', image.alt);
+        if (imageChanged) {
+            for (const dimension of ['width', 'height']) {
+                const property = `og:image:${dimension}`;
+                if (image[dimension]) updateMeta(`meta[property="${property}"]`, 'property', property, image[dimension]);
+                else document.querySelector(`meta[property="${property}"]`)?.remove();
+            }
+        }
 
         // 5. Update Twitter Card tags
         updateMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
         updateMeta('meta[name="twitter:title"]', 'name', 'twitter:title', pageTitle);
         updateMeta('meta[name="twitter:description"]', 'name', 'twitter:description', pageDesc);
         updateMeta('meta[name="twitter:url"]', 'name', 'twitter:url', noIndex ? SITE_URL : canonicalUrl);
-        updateMeta('meta[name="twitter:image"]', 'name', 'twitter:image', absoluteImage);
-        updateMeta('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', 'Galip Efe Öncü');
-    }, [t, lang, titleKey, fullTitleKey, descriptionKey, title, description, canonicalPath, ogImage, noIndex]);
+        updateMeta('meta[name="twitter:image"]', 'name', 'twitter:image', image.url);
+        updateMeta('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', image.alt);
+    }, [t, lang, titleKey, fullTitleKey, descriptionKey, title, description, canonicalPath, ogImage, ogImageAlt, noIndex]);
 }
