@@ -1160,7 +1160,7 @@ main:has(> .typing-test-page) {
 .project-detail-back:hover { color: var(--accent); }
 .project-detail-header { display: flex; flex-direction: column; gap: 10px; }
 .project-detail-heading-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.project-detail-heading-row .page-title { margin: 0; }
+.project-detail-heading-row .page-title { margin: 0; line-height: 1.15; }
 .project-detail-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; gap: clamp(24px, 4vw, 56px); margin-top: 32px; }
 .project-detail-media-column, .project-detail-copy { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .project-detail-image { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--bg-2); }
@@ -1980,6 +1980,14 @@ footer {
   .contact-status-meta { flex-direction: column; gap: 5px; }
   .site-footer-inner { justify-content: center; text-align: center; }
   .site-footer-links { justify-content: center; }
+}
+
+/* The logo, language, theme and menu buttons do not fit next to each other at full spacing. */
+@media (max-width: 359px) {
+  .dock-container { padding: 6px; }
+  .dock-group-right { gap: 0; }
+  .dock-separator { display: none; }
+  .dock-btn { padding: 6px 8px; }
 }
 
 @media (pointer: coarse) {
