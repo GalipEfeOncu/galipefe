@@ -34,6 +34,7 @@ src/main.jsx → hydrateRoot (prerender HTML varsa) / createRoot (geliştirme ka
 | `lang` | `LanguageContext` | URL yolu; `/tr` öneki Türkçe, diğer yollar İngilizce |
 | `theme` | `App` | `localStorage.site_theme`; `dark` veya `light` |
 | `showScrollTop` | `App` | Scroll konumuna göre yardımcı düğme |
+| sayfa başına scroll konumu | `ScrollManager` (`App.jsx`) + `src/utils/scrollMemory.js` | Bellekte, yol + sorgu başına; geri/ileri ve menü bağlantısıyla dönüşte geri yüklenir. Karttan açılan proje detayı baştan başlar, `#hash` bağlantısı hedefine gider, filtre değişimi (`replace`) konumu oynatmaz. Yeniden yüklemede konumu tarayıcı geri getirir |
 | kategori, durum, sıralama | `Projects` | Adres çubuğu (`?category=…&status=…&sort=…`); geri dönünce korunur, statik HTML filtresizdir ve filtre hydration'dan sonra uygulanır |
 | `projectList`, `loading` | `Projects` | Firestore'dan gelen proje listesi |
 | auth/form/project state | `Admin` + `admin/useProjectDraft` | Firebase Authentication, yayın editörü ve localStorage kurtarma taslağı |
