@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { localizedPath } from '../utils/localePath';
+import Icon from './Icon';
 
 export default function Header({ theme, toggleTheme }) {
     const location = useLocation();
@@ -39,7 +40,7 @@ export default function Header({ theme, toggleTheme }) {
     }, [isMobileMenuOpen]);
 
     return (
-        <header ref={headerRef} style={{ position: 'fixed', top: 12, left: 0, right: 0, zIndex: 100, padding: '0 16px' }}>
+        <header ref={headerRef} className="site-header">
             <div className="dock-wrapper">
                 <div className="dock-container">
                     
@@ -95,7 +96,7 @@ export default function Header({ theme, toggleTheme }) {
                             title={theme === 'dark' ? t('header.switchToLight') : t('header.switchToDark')}
                             aria-label={theme === 'dark' ? t('header.switchToLight') : t('header.switchToDark')}
                         >
-                            {theme === 'dark' ? '☀' : '☾'}
+                            <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
                         </button>
 
                         {/* Mobile Menu Toggle Button (Controlled via CSS display queries) */}
@@ -106,7 +107,7 @@ export default function Header({ theme, toggleTheme }) {
                             aria-expanded={isMobileMenuOpen}
                             aria-controls="mobile-navigation"
                         >
-                            {isMobileMenuOpen ? '✕' : '☰'}
+                            <Icon name={isMobileMenuOpen ? 'close' : 'menu'} size={18} />
                         </button>
                     </div>
 

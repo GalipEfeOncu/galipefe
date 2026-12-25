@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { getProjectContent } from '../utils/projectContent';
 import { projectPath } from '../utils/projectSlug';
+import Icon from './Icon';
+import ProjectLink from './ProjectLink';
 import StatusBadge from './StatusBadge';
 
 // Build-time cards carry only a summary, which must not reach the detail page as a full project.
@@ -29,9 +31,9 @@ export function ShowcaseProject({ project, onImageError }) {
     const { t, lang } = useLanguage();
     return (
         <article className="showcase-card" aria-labelledby="showcase-title">
-            <Link to={projectPath(project)} state={linkState(project)} className="showcase-cover" tabIndex={-1} aria-hidden="true">
+            <ProjectLink to={projectPath(project)} state={linkState(project)} className="showcase-cover" tabIndex={-1} aria-hidden="true">
                 <Cover project={project} className="showcase-img" onLoadError={onImageError} />
-            </Link>
+            </ProjectLink>
             <div className="showcase-body">
                 <div className="showcase-top">
                     <span className="showcase-eyebrow">{t('home.showcase')}</span>
@@ -42,12 +44,12 @@ export function ShowcaseProject({ project, onImageError }) {
                 <div className="showcase-actions">
                     {project.demoLink && (
                         <a href={project.demoLink} target="_blank" rel="noopener noreferrer" className="btn primary">
-                            {t('home.tryLive')} ↗
+                            {t('home.tryLive')} <Icon name="external" />
                         </a>
                     )}
-                    <Link to={projectPath(project)} state={linkState(project)} className="btn">
-                        {t('projects.viewDetails')} →
-                    </Link>
+                    <ProjectLink to={projectPath(project)} state={linkState(project)} className="btn">
+                        {t('projects.viewDetails')} <Icon name="arrow-right" />
+                    </ProjectLink>
                 </div>
             </div>
         </article>
@@ -61,11 +63,11 @@ export function SelectedProjects({ projects, onImageError }) {
         <div className="home-projects">
             <div className="home-projects-heading">
                 <h3 className="about-bio-heading">{t('home.selectedProjects')}</h3>
-                <Link to="/projects" className="home-projects-all">{t('home.allProjects')} →</Link>
+                <Link to="/projects" className="home-projects-all">{t('home.allProjects')} <Icon name="arrow-right" /></Link>
             </div>
             <div className="projects-grid">
                 {projects.map((project) => (
-                    <Link
+                    <ProjectLink
                         key={project.docId ?? project.id}
                         to={projectPath(project)}
                         state={linkState(project)}
@@ -79,7 +81,7 @@ export function SelectedProjects({ projects, onImageError }) {
                             <span className="proj-grid-subtitle">{getProjectContent(project, lang).subtitle}</span>
                             <span className="proj-grid-footer"><StatusBadge status={project.status} /></span>
                         </span>
-                    </Link>
+                    </ProjectLink>
                 ))}
             </div>
         </div>

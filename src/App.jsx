@@ -1,14 +1,15 @@
-import { useState, useEffect, lazy, Suspense, useRef, useCallback, useSyncExternalStore } from 'react';
+import { useState, useEffect, lazy, Suspense, useRef, useSyncExternalStore } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import Icon from './components/Icon';
 import { useLanguage } from './context/LanguageContext';
+import { announceRoute, runViewTransition } from './utils/viewTransition';
 
 const About = lazy(() => import('./components/About'));
 const Projects = lazy(() => import('./components/Projects'));
 const Contact = lazy(() => import('./components/Contact'));
 const TypingTest = lazy(() => import('./components/TypingTest'));
-const Modal = lazy(() => import('./components/Modal'));
 const Admin = lazy(() => import('./components/Admin'));
 const NotFound = lazy(() => import('./components/NotFound'));
 const ProjectDetail = lazy(() => import('./components/ProjectDetail'));
@@ -61,18 +62,6 @@ function PageLoader() {
     );
 }
 
-function ModalLoader() {
-    const { t } = useLanguage();
-    return (
-        <div className="modal-overlay" role="status" aria-live="polite">
-            <div className="modal-loading-card">
-                <span className="page-loader-spinner" aria-hidden="true" />
-                <span>{t('app.loadingProject')}</span>
-            </div>
-        </div>
-    );
-}
-
 const HASH_TARGET_TIMEOUT_MS = 10000;
 
 function findHashTarget(hash) {
@@ -103,6 +92,7 @@ function ScrollManager() {
 
     useEffect(() => {
         window.scrollTo(0, 0);
+        announceRoute();
         const frame = window.requestAnimationFrame(() => {
             document.getElementById('main-content')?.focus({ preventScroll: true });
         });
@@ -144,14 +134,13 @@ function ScrollManager() {
 
 function App({ prerenderData }) {
     const { t } = useLanguage();
-    const [selectedProject, setSelectedProject] = useState(null);
     const theme = useSyncExternalStore(subscribeToTheme, getPreferredTheme, () => 'dark');
 
     useEffect(() => {
         if (getPreferredTheme() === theme) document.documentElement.setAttribute('data-theme', theme);
     }, [theme]);
 
-    const toggleTheme = () => saveTheme(theme === 'dark' ? 'light' : 'dark');
+    const toggleTheme = () => runViewTransition('theme', () => saveTheme(theme === 'dark' ? 'light' : 'dark'));
 
     const [showScrollTop, setShowScrollTop] = useState(false);
     const tickingRef = useRef(false);
@@ -170,8 +159,6 @@ function App({ prerenderData }) {
         window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
-
-    const closeProject = useCallback(() => setSelectedProject(null), []);
 
     const scrollToTop = () => {
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -195,8 +182,8 @@ function App({ prerenderData }) {
                 <Suspense fallback={<PageLoader />}>
                     <Routes>
                         <Route path="/" element={<About initialAge={prerenderData?.age} initialProjects={prerenderData?.homeProjects} />} />
-                        <Route path="/projects" element={<Projects initialProjects={prerenderData?.projects} onOpenModal={setSelectedProject} />} />
-                        <Route path="/projects/:slug" element={<ProjectDetail initialProject={prerenderData?.project} />} />
+                        <Route path="/projects" element={<Projects initialProjects={prerenderData?.projects} />} />
+                        <Route path="/projects/:slug" element={<ProjectDetail initialProject={prerenderData?.project} initialNeighbors={prerenderData?.neighbors} />} />
                         <Route path="/contact" element={<Contact />} />
                         <Route path="/typing-test" element={<TypingTest />} />
                         <Route path="/admin" element={<Admin />} />
@@ -205,11 +192,6 @@ function App({ prerenderData }) {
                 </Suspense>
             </main>
             <Footer year={prerenderData?.year} />
-            {selectedProject && (
-                <Suspense fallback={<ModalLoader />}>
-                    <Modal project={selectedProject} onClose={closeProject} />
-                </Suspense>
-            )}
             <button
                 onClick={scrollToTop}
                 className="scroll-to-top"
@@ -237,7 +219,7 @@ function App({ prerenderData }) {
                     transform: showScrollTop ? 'translateY(0)' : 'translateY(8px)',
                 }}
             >
-                ↑
+                <Icon name="arrow-up" size={18} />
             </button>
         </>
     );

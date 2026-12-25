@@ -53,7 +53,7 @@ Mevcut kategoriye eklerken tekrar oluşturmayın. Yeni kategori eklerken iki loc
 - `SKILLS`: `src/components/About.jsx`
 - Görsel kurallar: `src/styles/design-system.css`
 
-Yeni bir öğe için inline SVG veya yeni CSS sınıfı gerekmiyor; mevcut metin tabanlı ikon ve kart kalıbını izleyin. Yeni bağlantılarda bileşendeki `target="_blank"` ve `rel="noopener noreferrer"` davranışını koruyun.
+Yeni bir öğe için ikon veya yeni CSS sınıfı gerekmiyor; mevcut kart kalıbını izleyin. Yeni bağlantılarda bileşendeki `target="_blank"` ve `rel="noopener noreferrer"` davranışını koruyun.
 
 ## Doğrulama
 

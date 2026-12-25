@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { getProjectContent } from '../utils/projectContent';
 import { projectStatusView } from '../utils/projectStatus';
+import Icon from './Icon';
 
 function ModalImage({ project }) {
     const { t } = useLanguage();
@@ -101,7 +102,7 @@ export default function Modal({ project, onClose, previewLang }) {
                 <div className="modal-titlebar">
                     <span className="modal-titlebar-key">{project.title}</span>
                     <button onClick={onClose} className="modal-close-btn">
-                        {t('modal.close')}
+                        <Icon name="close" size={14} /> {t('modal.close')}
                     </button>
                 </div>
 
@@ -125,12 +126,12 @@ export default function Modal({ project, onClose, previewLang }) {
                             <div className="modal-actions" style={{ border: 'none', padding: 0, margin: 0, marginTop: 4 }}>
                                 {project.link && (
                                     <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn">
-                                        {t('modal.repo')} ↗
+                                        <Icon name="repo" /> {t('modal.repo')}
                                     </a>
                                 )}
                                 {project.demoLink && (
                                     <a href={project.demoLink} target="_blank" rel="noopener noreferrer" className="btn primary">
-                                        {t('modal.liveDemo')} ↗
+                                        {t('modal.liveDemo')} <Icon name="external" />
                                     </a>
                                 )}
                             </div>

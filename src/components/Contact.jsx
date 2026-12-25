@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTACTS, SOCIALS } from '../data/profile';
 import useSEO from '../hooks/useSEO';
+import Icon from './Icon';
 
 const FORMSPREE_FORM_ID = 'xlgknokn';
 
@@ -93,7 +94,7 @@ export default function Contact() {
                     >
                         <span className="contact-directory-name">{t(c.nameKey)}</span>
                         <span className="contact-directory-value">{c.value}</span>
-                        <span className="contact-directory-arrow">→</span>
+                        <span className="contact-directory-arrow"><Icon name="arrow-right" size={20} /></span>
                     </a>
                 ))}
             </div>
@@ -108,7 +109,7 @@ export default function Contact() {
 
                 {status.submitted ? (
                     <div ref={successRef} className="contact-form-success" role="status" aria-live="polite" tabIndex="-1">
-                        <span className="contact-success-icon">✓</span>
+                        <span className="contact-success-icon"><Icon name="check" size={36} /></span>
                         <p className="contact-success-text">{t('contact.formSuccess')}</p>
                     </div>
                 ) : (

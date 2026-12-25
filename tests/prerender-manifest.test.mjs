@@ -96,6 +96,18 @@ test('the home page carries a summary of only the first four projects', () => {
     assert.deepEqual(buildPageData({ type: 'home' }, { lang: 'tr' }, null).homeProjects, []);
 });
 
+test('detail pages link to the previous and next project of the catalogue', () => {
+    const catalog = [1, 2, 3].map((id) => ({ docId: `project-${id}`, id, title: `Project ${id}`, description: 'Long text' }));
+    const neighborsOf = (project) => buildPageData({ type: 'project', project }, { lang: 'en' }, catalog).neighbors;
+
+    assert.deepEqual(neighborsOf(catalog[1]), {
+        previous: { docId: 'project-1', id: 1, title: 'Project 1' },
+        next: { docId: 'project-3', id: 3, title: 'Project 3' },
+    });
+    assert.equal(neighborsOf(catalog[0]).previous, null);
+    assert.equal(neighborsOf(catalog[2]).next, null);
+});
+
 test('404 output keeps its route metadata, noindex flag, and static 404 marker', () => {
     const page = makeNotFoundPage('/repo/dist', 'Not found', 'Missing page');
     const htmlPayload = serializePrerenderData({ lang: 'en' }, page.type === 'not-found');

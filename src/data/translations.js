@@ -21,8 +21,7 @@ export const translations = {
         app: {
             scrollToTop: "Scroll to top",
             skipToContent: "Skip to main content",
-            loadingPage: "Loading page...",
-            loadingProject: "Loading project details..."
+            loadingPage: "Loading page..."
         },
         header: {
             switchToTurkish: "Switch language to Turkish",
@@ -97,13 +96,15 @@ export const translations = {
                 discontinued: "Discontinued"
             },
             categoryLabel: "Filter by category",
+            statusLabel: "Filter by status",
+            filterToggle: "Filter",
             categoryField: "Category",
             tagsLabel: "Project technologies and topics",
             category: { all: "All work", "AI/Automation": "AI / Automation", Web: "Web", Games: "Games", Tools: "Tools", Other: "Other" },
             emptyStateTitle: "No projects found",
-            emptyStateDesc: "There are no projects matching the selected status filter.",
+            emptyStateDesc: "No project matches the selected filters.",
             loading: "Loading projects...",
-            featuredLabel: "★ HIGHLIGHTED PROJECT",
+            featuredLabel: "HIGHLIGHTED PROJECT",
             sortLabel: "Sort projects",
             sort: {
                 featured: "Featured order",
@@ -118,9 +119,9 @@ export const translations = {
         },
         modal: {
             keyTakeaways: "KEY TAKEAWAYS",
-            repo: "⎇ Repo",
-            liveDemo: "▶ Live Demo",
-            close: "× close",
+            repo: "Repo",
+            liveDemo: "Live Demo",
+            close: "close",
             statusLabel: "status",
             role: "MY ROLE",
             outcome: "OUTCOME",
@@ -128,10 +129,12 @@ export const translations = {
         },
         projectDetail: {
             backToProjects: "Back to projects",
+            otherProjects: "Other projects",
+            previous: "Previous project",
+            next: "Next project",
             loading: "Loading project…",
             notFoundTitle: "Project not found",
-            notFoundDescription: "This project is not currently available in the public portfolio.",
-            quickView: "Quick view"
+            notFoundDescription: "This project is not currently available in the public portfolio."
         },
         notFound: {
             title: "That page isn't here.",
@@ -219,8 +222,7 @@ export const translations = {
         app: {
             scrollToTop: "Sayfanın başına dön",
             skipToContent: "Ana içeriğe geç",
-            loadingPage: "Sayfa yükleniyor...",
-            loadingProject: "Proje ayrıntıları yükleniyor..."
+            loadingPage: "Sayfa yükleniyor..."
         },
         header: {
             switchToTurkish: "Dili Türkçe yap",
@@ -295,13 +297,15 @@ export const translations = {
                 discontinued: "Sonlandırıldı"
             },
             categoryLabel: "Kategoriye göre filtrele",
+            statusLabel: "Duruma göre filtrele",
+            filterToggle: "Filtrele",
             categoryField: "Kategori",
             tagsLabel: "Proje teknolojileri ve konuları",
             category: { all: "Tüm çalışmalar", "AI/Automation": "AI / Otomasyon", Web: "Web", Games: "Oyunlar", Tools: "Araçlar", Other: "Diğer" },
             emptyStateTitle: "Proje bulunamadı",
             emptyStateDesc: "Seçilen filtreye uygun bir proje yok.",
             loading: "Projeler yükleniyor...",
-            featuredLabel: "★ ÖNE ÇIKAN PROJE",
+            featuredLabel: "ÖNE ÇIKAN PROJE",
             sortLabel: "Projeleri sırala",
             sort: {
                 featured: "Öne çıkan sıra",
@@ -316,9 +320,9 @@ export const translations = {
         },
         modal: {
             keyTakeaways: "BU PROJEDE ÖĞRENDİKLERİM",
-            repo: "⎇ GitHub",
-            liveDemo: "▶ Canlı Demo",
-            close: "× Kapat",
+            repo: "GitHub",
+            liveDemo: "Canlı Demo",
+            close: "Kapat",
             statusLabel: "durum",
             role: "PROJEDEKİ ROLÜM",
             outcome: "ORTAYA ÇIKAN SONUÇ",
@@ -326,10 +330,12 @@ export const translations = {
         },
         projectDetail: {
             backToProjects: "Projelere dön",
+            otherProjects: "Diğer projeler",
+            previous: "Önceki proje",
+            next: "Sonraki proje",
             loading: "Proje yükleniyor…",
             notFoundTitle: "Proje bulunamadı",
-            notFoundDescription: "Bu proje şu anda herkese açık portfolyoda bulunmuyor.",
-            quickView: "Hızlı görüntüle"
+            notFoundDescription: "Bu proje şu anda herkese açık portfolyoda bulunmuyor."
         },
         notFound: {
             title: "Bu sayfa burada değil.",

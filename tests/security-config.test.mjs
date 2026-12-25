@@ -17,8 +17,8 @@ test('Vercel enforces a CSP with the application network sources and report endp
     assert.deepEqual(directives.get('default-src'), ["'self'"]);
     assert.deepEqual(directives.get('script-src'), ["'self'"]);
     assert.deepEqual(directives.get('report-uri'), ['/api/csp-report']);
-    assert.ok(directives.get('style-src').includes('https://fonts.googleapis.com'));
-    assert.ok(directives.get('font-src').includes('https://fonts.gstatic.com'));
+    assert.deepEqual(directives.get('style-src'), ["'self'", "'unsafe-inline'"]);
+    assert.deepEqual(directives.get('font-src'), ["'self'"]);
     for (const host of [
         'https://firestore.googleapis.com',
         'https://identitytoolkit.googleapis.com',
@@ -51,6 +51,7 @@ test('only content-hashed assets are cached as immutable', () => {
         '/assets/index-BHUwVW6V.js',
         '/assets/index-o75OQJEQ.css',
         '/assets/About-BKElr-60.js',
+        '/assets/lora-italic-Ck3xQ_9a.woff2',
         '/assets/NotFound-BE_SvI7a.js',
         '/assets/projects/2-a8a06af5ff.webp',
         '/assets/projects/tzqxffwgmq7zly31rzwc-0123456789.jpg',
