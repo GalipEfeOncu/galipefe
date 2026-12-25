@@ -23,7 +23,7 @@ Bu klasör, kaynak kodu tekrar taramadan sık yapılan değişiklikleri güvenli
 
 - Çalışan kaynak kodu gerçeğin ana kaynağıdır.
 - Bu dokümanlar komut, yol, veri şeması veya davranış açısından koddan ayrışırsa aynı değişiklikte güncellenmelidir.
-- `test-plan.md`, `test-results.md` ve benzeri tarihsel audit çıktıları kalıcı mimari kaynağı olarak kullanılmamalıdır.
+- Test planı, denetim raporu gibi zamanla eskiyen çıktıları bu klasöre eklemeyin.
 
 ## Doküman bakım tablosu
 
