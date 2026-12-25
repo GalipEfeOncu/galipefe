@@ -697,34 +697,33 @@ main:has(> .typing-test-page) {
   gap: 20px;
 }
 
-.skills-categories {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-}
-
-.skills-category-box {
-  padding: 24px;
+.skills-panel {
+  padding: 4px 28px;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
 }
 
-.skills-category-title {
+.skills-row {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 24px;
+  align-items: baseline;
+  padding: 20px 0;
+}
+
+.skills-row + .skills-row { border-top: 1px solid var(--border); }
+
+.skills-row-title {
   font-family: var(--mono);
   font-size: 12px;
   color: var(--accent);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  border-bottom: 1px solid var(--border-soft);
-  padding-bottom: 8px;
 }
 
-.skills-tags-wrap {
+.skills-row-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -1923,7 +1922,6 @@ footer {
   .hero-right { display: none; }
   .home-projects .proj-grid-card:first-child { display: flex; }
   .about-intro { grid-template-columns: 1fr; gap: 40px; }
-  .skills-categories { grid-template-columns: 1fr; }
   
   .projects-grid { grid-template-columns: repeat(2, 1fr); }
   .projects-skeleton-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1935,6 +1933,8 @@ footer {
   .about-bio-heading { font-size: 28px; }
   .section-padding { padding: 60px 0; }
   .about-details { padding-top: 96px; } /* the hero's scroll button must not leave the heading under the header */
+  .skills-panel { padding: 4px 20px; }
+  .skills-row { grid-template-columns: 1fr; gap: 12px; }
   .dock-mobile-toggle { display: flex !important; }
   .dock-nav { display: none !important; }
   
