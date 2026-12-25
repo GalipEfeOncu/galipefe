@@ -5,7 +5,7 @@ import Footer from './components/Footer';
 import Icon from './components/Icon';
 import { useLanguage } from './context/LanguageContext';
 import { restoreScroll, savedScroll, saveScroll, takeOverScrollRestoration } from './utils/scrollMemory';
-import { announceRoute, runViewTransition } from './utils/viewTransition';
+import { announceRoute, circleFrom, runViewTransition } from './utils/viewTransition';
 
 const About = lazy(() => import('./components/About'));
 const Projects = lazy(() => import('./components/Projects'));
@@ -169,7 +169,12 @@ function App({ prerenderData }) {
         if (getPreferredTheme() === theme) document.documentElement.setAttribute('data-theme', theme);
     }, [theme]);
 
-    const toggleTheme = () => runViewTransition('theme', () => saveTheme(theme === 'dark' ? 'light' : 'dark'));
+    // The update runs after the press, so it reads the theme then; `theme` may be stale by that time.
+    const toggleTheme = (event) => runViewTransition(
+        'theme',
+        () => saveTheme(getPreferredTheme() === 'dark' ? 'light' : 'dark'),
+        circleFrom(event.currentTarget),
+    );
 
     const [showScrollTop, setShowScrollTop] = useState(false);
     const tickingRef = useRef(false);

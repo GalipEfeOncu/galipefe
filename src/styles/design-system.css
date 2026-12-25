@@ -159,7 +159,11 @@ button {
 
 /* View transitions, started by utils/viewTransition.js */
 [data-transition="theme"]::view-transition-old(root),
-[data-transition="theme"]::view-transition-new(root) { animation-duration: 0.35s; }
+[data-transition="theme"]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* The new snapshot is live: without this, colours would still be fading inside the circle. */
+html[data-transition="theme"] *,
+html[data-transition="theme"] *::before,
+html[data-transition="theme"] *::after { transition: none !important; }
 [data-transition="project"] .site-header { view-transition-name: site-header; }
 [data-transition="project"] .project-detail-image { view-transition-name: project-cover; }
 ::view-transition-group(project-cover) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
