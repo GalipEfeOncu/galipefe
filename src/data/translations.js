@@ -136,6 +136,12 @@ export const translations = {
             notFoundTitle: "Project not found",
             notFoundDescription: "This project is not currently available in the public portfolio."
         },
+        gallery: {
+            label: "Screenshots",
+            previous: "Previous image",
+            next: "Next image",
+            enlarge: "Enlarge image: {title}"
+        },
         notFound: {
             title: "That page isn't here.",
             description: "The address may be incorrect or the page may have moved.",
@@ -336,6 +342,12 @@ export const translations = {
             loading: "Proje yükleniyor…",
             notFoundTitle: "Proje bulunamadı",
             notFoundDescription: "Bu proje şu anda herkese açık portfolyoda bulunmuyor."
+        },
+        gallery: {
+            label: "Ekran görüntüleri",
+            previous: "Önceki görsel",
+            next: "Sonraki görsel",
+            enlarge: "Görseli büyüt: {title}"
         },
         notFound: {
             title: "Bu sayfa burada değil.",

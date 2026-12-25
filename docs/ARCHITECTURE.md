@@ -90,6 +90,7 @@ Bu veri statiktir; Firestore tarafından değiştirilmez.
 - `TypingTest`: Contact sayfasındaki Monkeytype easter egg bağlantısından açılan, süre seçilebilir yerel yazma testi; arama motorları için `noindex` olarak işaretlenir.
 - `Projects`: Firestore verisi, önbellek, hata/yeniden deneme durumu, kategori/durum filtreleri, sıralama ve featured kart. Kartların tamamı detay sayfasına gider. 1000 px ve altında durum ile sıralama "Filtrele" düğmesinin arkasına alınır, featured kart tek sütuna iner ve yalnızca özü gösterir. Featured kart, proje rolü ve doğrulanabilir sonuç alanlarını case-study özeti olarak gösterebilir.
 - `ProjectDetail`: proje ayrıntıları ve katalog sırasındaki önceki/sonraki proje. Build, komşu projelerin adres ve başlığını `neighbors` olarak sayfaya yazar (`src/utils/projectNeighbors.js`).
+- `ProjectGallery`: ekran görüntüsü olan projelerde kapağın yerini alır; oklar, kaydırma ve klavyeyle gezilir, tıklanınca büyür. Kapakla açılır, her görseli 5 saniyede bir tek tur gösterip kapağa döner; imleç veya odak üzerindeyken bekler, ziyaretçi kendisi gezince ve hareket azaltma açıkken dönmez. Zamanlayıcı, aktif noktanın dolma animasyonudur; süre CSS'tedir (`galleryDwell`). Görsellerin listesi `src/data/screenshots.js` dosyasıdır.
 - `ProjectLink`: proje kartlarındaki bağlantı. Tıklanan kapağı tarayıcının View Transitions özelliğiyle detay sayfasındaki yerine büyütür; destek yoksa, hareket azaltma açıksa veya sayfa kodu 400 ms içinde gelmezse normal gezinir. Tema değişimi de aynı yardımcıyı kullanır (`src/utils/viewTransition.js`): yeni tema, tema düğmesinden 550 ms'de büyüyen bir daireyle açılır (ilk açılıştaki takılma harekete denk gelmesin diye önce birkaç kare görünmez çizilir); bu sürede CSS geçişleri kapalıdır, destek yoksa veya hareket azaltma açıksa tema anında değişir.
 - `Contact`: iletişim kartları, sosyal bağlantılar ve Formspree destekli form. Form kimliği şu anda bileşendeki `FORMSPREE_FORM_ID` sabitidir; sabit boş bırakılırsa form demo modunda gönderimi simüle eder.
 - `Admin`: Firebase email/password girişi; taslak/yayın akışı, arşivleme, 700 KB sınırlandırılmış data URL kapak işleme, local recovery draft ve tek batch sıralama kaydı.
@@ -119,7 +120,7 @@ Bu veri statiktir; Firestore tarafından değiştirilmez.
 - Açık temada proje kapakları `--mat` zeminli bir çerçeveye oturur; kapakların çoğu koyu ekran görüntüsüdür. Çerçeve, kapağın `scale` ile küçülmesinden oluşur ve tema değişirken animasyonla açılıp kapanır.
 - `prefers-reduced-motion: reduce` etkin olduğunda animasyon, transition ve smooth scroll süreleri etkisizleştirilir.
 - About sayfası normal belge kaydırmasını kullanır; bölüm düğmeleri kullanıcı tercihine göre smooth/instant kaydırır.
-- Statik görseller `public/assets/images/` altında WebP tutulur ve `import.meta.env.BASE_URL` ile referanslanır.
+- Statik görseller `public/assets/images/`, proje ekran görüntüleri `public/assets/screenshots/<slug>/` altında WebP tutulur ve `import.meta.env.BASE_URL` ile referanslanır.
 
 ## Firebase ve güvenlik sınırı
 

@@ -32,6 +32,15 @@ Dikkat edilmesi gerekenler:
 
 Firebase ayrıntıları için [`firebase-admin.md`](./firebase-admin.md) dosyasına bakın.
 
+## Ekran görüntüsü ekleme
+
+Ekran görüntüleri Firestore'da veya `/admin` panelinde değil, repodadır; eklenmeleri için yeni deployment gerekir.
+
+1. Görselleri 16:9, 1600x900 WebP olarak `public/assets/screenshots/<slug>/1.webp`, `2.webp`, … adıyla koyun. `<slug>`, proje adresinin son parçasıdır. Dikey telefon görüntüsü de olur; kırpılmaz, ortalanır.
+2. `src/data/screenshots.js` içine aynı sırayla TR/EN açıklamalarını ekleyin.
+
+Gerçek kişilere ait veri görünen ekranı kullanmayın; örnek veriyle çekin. `npm test`, liste ile dosyaların eşleştiğini kontrol eder. Listede olmayan projede yalnızca kapak görünür.
+
 ## Doğrulama
 
 ```bash
