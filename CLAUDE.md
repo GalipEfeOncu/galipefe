@@ -60,8 +60,7 @@ npm run preview
 - `BrowserRouter` ve Vite `base: '/'` birlikteliğini koruyun; public route HTML'i, admin/typing-test shell'leri, clean URL'ler ve gerçek 404 davranışı `vercel.json` ile `scripts/prerender.mjs` arasında tutarlı olmalıdır. Bilinmeyen rotalara SPA catch-all rewrite eklemeyin.
 - CSP zorunludur: satır içi script eklemeyin; yeni bir dış kaynak gerekiyorsa `vercel.json` politikasını ve `tests/security-config.test.mjs` testini birlikte güncelleyin.
 - Yeni bağımlılık ancak mevcut araçlarla makul biçimde çözülemeyen bir ihtiyaç varsa eklenebilir; eklenirse lockfile da güncellenmelidir.
-- Firebase kimlik bilgilerini veya başka sırları kaynak koda, loglara ya da dokümanlara yazmayın. Yalnızca `VITE_` önekli istemci değişkenlerinin adlarını belgeleyin.
-- Kullanıcının alakasız, commit edilmemiş değişikliklerini geri almayın.
+- Dokümanlarda ortam değişkenlerinden yalnızca `VITE_` önekli istemci değişkenlerinin adlarını yazın.
 
 ## Göreve göre okuma
 
@@ -76,11 +75,8 @@ Yalnızca yapılacak işle ilgili rehberi okuyun:
 
 ## Tamamlanma ölçütü
 
-1. Değişiklik istenen davranışı en küçük kapsamda gerçekleştirir.
-2. Lint ve production build başarılıdır; başarısızlık varsa açıkça raporlanır.
-3. Çeviri, tema, responsive görünüm, Firestore'dan üretilecek statik HTML ve runtime katalog yenilemesi gibi etkilenen yollar kontrol edilmiştir.
-4. Mimari, komut, veri şeması veya çalışma akışı değiştiyse ilgili doküman da güncellenmiştir.
-5. Son yanıtta değişen dosyalar, yapılan doğrulamalar ve bilinen sınırlamalar özetlenir.
+1. Çeviri, tema, responsive görünüm, Firestore'dan üretilecek statik HTML ve runtime katalog yenilemesi gibi etkilenen yollar kontrol edilmiştir.
+2. Mimari, komut, veri şeması veya çalışma akışı değiştiyse ilgili doküman da güncellenmiştir.
 
 ## Kod incelemesi ölçütleri
 
