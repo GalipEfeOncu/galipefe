@@ -173,18 +173,18 @@ export default function About({ initialAge, initialProjects }) {
                             <div>
                                 <h3 className="about-bio-heading">{t('about.stackPanel')}</h3>
                             </div>
-                            <div className="skills-categories">
+                            <dl className="skills-panel">
                                 {SKILLS.map(cat => (
-                                    <div key={cat.titleKey} className="skills-category-box">
-                                        <span className="skills-category-title">{t(cat.titleKey)}</span>
-                                        <div className="skills-tags-wrap">
+                                    <div key={cat.titleKey} className="skills-row">
+                                        <dt className="skills-row-title">{t(cat.titleKey)}</dt>
+                                        <dd className="skills-row-tags">
                                             {cat.items.map(s => (
                                                 <span key={s} className="tag">{s}</span>
                                             ))}
-                                        </div>
+                                        </dd>
                                     </div>
                                 ))}
-                            </div>
+                            </dl>
                         </div>
 
                         {/* Contact link */}

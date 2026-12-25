@@ -159,7 +159,11 @@ button {
 
 /* View transitions, started by utils/viewTransition.js */
 [data-transition="theme"]::view-transition-old(root),
-[data-transition="theme"]::view-transition-new(root) { animation-duration: 0.35s; }
+[data-transition="theme"]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* The new snapshot is live: without this, colours would still be fading inside the circle. */
+html[data-transition="theme"] *,
+html[data-transition="theme"] *::before,
+html[data-transition="theme"] *::after { transition: none !important; }
 [data-transition="project"] .site-header { view-transition-name: site-header; }
 [data-transition="project"] .project-detail-image { view-transition-name: project-cover; }
 ::view-transition-group(project-cover) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -697,34 +701,33 @@ main:has(> .typing-test-page) {
   gap: 20px;
 }
 
-.skills-categories {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-}
-
-.skills-category-box {
-  padding: 24px;
+.skills-panel {
+  padding: 4px 28px;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
 }
 
-.skills-category-title {
+.skills-row {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 24px;
+  align-items: baseline;
+  padding: 20px 0;
+}
+
+.skills-row + .skills-row { border-top: 1px solid var(--border); }
+
+.skills-row-title {
   font-family: var(--mono);
   font-size: 12px;
   color: var(--accent);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  border-bottom: 1px solid var(--border-soft);
-  padding-bottom: 8px;
 }
 
-.skills-tags-wrap {
+.skills-row-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -1150,9 +1153,14 @@ main:has(> .typing-test-page) {
 .proj-grid-details .icon { transition: transform 0.2s ease; }
 .proj-grid-card:hover .proj-grid-details .icon { transform: translateX(3px); }
 
-/* Most covers are dark screenshots. On light cards a warm mat keeps them from reading as black blocks. */
-[data-theme="light"] :is(.showcase-cover, .proj-grid-img-wrap, .proj-featured-img-wrap) { padding: 6% 6% 0; background: var(--mat); }
-[data-theme="light"] :is(.showcase-cover, .proj-grid-img-wrap, .proj-featured-img-wrap) > img { object-fit: cover; object-position: top; border-radius: 8px 8px 0 0; box-shadow: 0 10px 28px -8px rgba(60, 40, 25, 0.45); }
+/* Most covers are dark screenshots. On light cards a warm mat keeps them from reading as black blocks.
+   The cover shrinks to show the mat, so a theme change can animate it without any layout work. Its
+   shadow is out of sight on dark cards, but drawing it there keeps the first switch from stalling. */
+:is(.showcase-cover, .proj-grid-img-wrap, .proj-featured-img-wrap) > * { --mat-motion: scale 0.95s cubic-bezier(0.6, 0, 0.1, 1); transform-origin: bottom; border-radius: 9px 9px 0 0; transition: transform 0.4s, var(--mat-motion); box-shadow: 0 10px 28px -8px rgba(60, 40, 25, 0.45); will-change: transform; }
+html[data-transition="theme"] :is(.showcase-cover, .proj-grid-img-wrap, .proj-featured-img-wrap) > * { transition: var(--mat-motion) !important; }
+[data-theme="light"] :is(.showcase-cover, .proj-grid-img-wrap, .proj-featured-img-wrap) { background: var(--mat); }
+[data-theme="light"] :is(.showcase-cover, .proj-grid-img-wrap, .proj-featured-img-wrap) > * { scale: 0.88; }
+[data-theme="light"] :is(.showcase-cover, .proj-grid-img-wrap, .proj-featured-img-wrap) > img { object-fit: cover; object-position: top; }
 [data-theme="light"] .project-detail-image { box-shadow: 0 18px 40px -18px rgba(60, 40, 25, 0.45); }
 
 .project-detail-page { padding-top: 104px; padding-bottom: 76px; }
@@ -1306,7 +1314,12 @@ main:has(> .typing-test-page) {
   border-top: 1px solid var(--border);
 }
 
+/* --row-on runs the line and the arrow (0 at rest, 1 when active); reversing it plays both backwards. */
 .contact-directory-row {
+  --row-on: 0;
+  --row-value: var(--text-2);
+  --row-arrow: var(--muted);
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 2fr 40px;
   align-items: center;
@@ -1314,13 +1327,30 @@ main:has(> .typing-test-page) {
   border-bottom: 1px solid var(--border);
   color: var(--text);
   text-decoration: none;
-  transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.contact-directory-row:hover {
-  background: var(--accent-soft);
-  transform: translateX(12px);
-  border-bottom-color: var(--accent-line);
+.contact-directory-row:focus-visible {
+  --row-on: 1;
+  --row-value: var(--text);
+  --row-arrow: var(--accent);
+}
+
+@media (hover: hover) {
+  .contact-directory-row:hover {
+    --row-on: 1;
+    --row-value: var(--text);
+    --row-arrow: var(--accent);
+  }
+}
+
+.contact-directory-row::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(var(--row-on));
+  transform-origin: left;
 }
 
 .contact-directory-name {
@@ -1329,33 +1359,34 @@ main:has(> .typing-test-page) {
   font-weight: 600;
 }
 
-
-.contact-directory-row:hover .contact-directory-name {
-  color: var(--accent);
-}
-
 .contact-directory-value {
   font-family: var(--mono);
   font-size: 14px;
-  color: var(--text-2);
-}
-
-
-.contact-directory-row:hover .contact-directory-value {
-  color: var(--text);
+  color: var(--row-value);
 }
 
 .contact-directory-arrow {
-  font-size: 20px;
-  color: var(--muted);
-  transition: color 0.25s, transform 0.25s;
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  color: var(--row-arrow);
   justify-self: end;
 }
 
-.contact-directory-row:hover .contact-directory-arrow {
-  color: var(--accent);
-  transform: translateX(4px);
+.contact-directory-arrow .icon { transform: translateX(calc(var(--row-on) * 100%)); }
+
+.contact-directory-arrow .icon + .icon {
+  position: absolute;
+  transform: translateX(calc((var(--row-on) - 1) * 100%));
 }
+
+.contact-directory-row::after,
+.contact-directory-arrow .icon {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-directory-value,
+.contact-directory-arrow { transition: color 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
 
 /* Wide Modern Form */
 .contact-form-section {
@@ -1923,7 +1954,6 @@ footer {
   .hero-right { display: none; }
   .home-projects .proj-grid-card:first-child { display: flex; }
   .about-intro { grid-template-columns: 1fr; gap: 40px; }
-  .skills-categories { grid-template-columns: 1fr; }
   
   .projects-grid { grid-template-columns: repeat(2, 1fr); }
   .projects-skeleton-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1935,6 +1965,8 @@ footer {
   .about-bio-heading { font-size: 28px; }
   .section-padding { padding: 60px 0; }
   .about-details { padding-top: 96px; } /* the hero's scroll button must not leave the heading under the header */
+  .skills-panel { padding: 4px 20px; }
+  .skills-row { grid-template-columns: 1fr; gap: 12px; }
   .dock-mobile-toggle { display: flex !important; }
   .dock-nav { display: none !important; }
   

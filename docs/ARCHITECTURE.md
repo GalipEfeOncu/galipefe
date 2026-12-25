@@ -34,6 +34,7 @@ src/main.jsx → hydrateRoot (prerender HTML varsa) / createRoot (geliştirme ka
 | `lang` | `LanguageContext` | URL yolu; `/tr` öneki Türkçe, diğer yollar İngilizce |
 | `theme` | `App` | `localStorage.site_theme`; `dark` veya `light` |
 | `showScrollTop` | `App` | Scroll konumuna göre yardımcı düğme |
+| sayfa başına scroll konumu | `ScrollManager` (`App.jsx`) + `src/utils/scrollMemory.js` | Bellekte, yol + sorgu başına; geri/ileri ve menü bağlantısıyla dönüşte geri yüklenir. Karttan açılan proje detayı baştan başlar, `#hash` bağlantısı hedefine gider, filtre değişimi (`replace`) konumu oynatmaz. Yeniden yüklemede konumu tarayıcı geri getirir |
 | kategori, durum, sıralama | `Projects` | Adres çubuğu (`?category=…&status=…&sort=…`); geri dönünce korunur, statik HTML filtresizdir ve filtre hydration'dan sonra uygulanır |
 | `projectList`, `loading` | `Projects` | Firestore'dan gelen proje listesi |
 | auth/form/project state | `Admin` + `admin/useProjectDraft` | Firebase Authentication, yayın editörü ve localStorage kurtarma taslağı |
@@ -89,7 +90,7 @@ Bu veri statiktir; Firestore tarafından değiştirilmez.
 - `TypingTest`: Contact sayfasındaki Monkeytype easter egg bağlantısından açılan, süre seçilebilir yerel yazma testi; arama motorları için `noindex` olarak işaretlenir.
 - `Projects`: Firestore verisi, önbellek, hata/yeniden deneme durumu, kategori/durum filtreleri, sıralama ve featured kart. Kartların tamamı detay sayfasına gider. 1000 px ve altında durum ile sıralama "Filtrele" düğmesinin arkasına alınır, featured kart tek sütuna iner ve yalnızca özü gösterir. Featured kart, proje rolü ve doğrulanabilir sonuç alanlarını case-study özeti olarak gösterebilir.
 - `ProjectDetail`: proje ayrıntıları ve katalog sırasındaki önceki/sonraki proje. Build, komşu projelerin adres ve başlığını `neighbors` olarak sayfaya yazar (`src/utils/projectNeighbors.js`).
-- `ProjectLink`: proje kartlarındaki bağlantı. Tıklanan kapağı tarayıcının View Transitions özelliğiyle detay sayfasındaki yerine büyütür; destek yoksa, hareket azaltma açıksa veya sayfa kodu 400 ms içinde gelmezse normal gezinir. Tema değişimi de aynı yardımcıyı kullanır (`src/utils/viewTransition.js`).
+- `ProjectLink`: proje kartlarındaki bağlantı. Tıklanan kapağı tarayıcının View Transitions özelliğiyle detay sayfasındaki yerine büyütür; destek yoksa, hareket azaltma açıksa veya sayfa kodu 400 ms içinde gelmezse normal gezinir. Tema değişimi de aynı yardımcıyı kullanır (`src/utils/viewTransition.js`): yeni tema, tema düğmesinden 550 ms'de büyüyen bir daireyle açılır (ilk açılıştaki takılma harekete denk gelmesin diye önce birkaç kare görünmez çizilir); bu sürede CSS geçişleri kapalıdır, destek yoksa veya hareket azaltma açıksa tema anında değişir.
 - `Contact`: iletişim kartları, sosyal bağlantılar ve Formspree destekli form. Form kimliği şu anda bileşendeki `FORMSPREE_FORM_ID` sabitidir; sabit boş bırakılırsa form demo modunda gönderimi simüle eder.
 - `Admin`: Firebase email/password girişi; taslak/yayın akışı, arşivleme, 700 KB sınırlandırılmış data URL kapak işleme, local recovery draft ve tek batch sıralama kaydı.
 
@@ -115,7 +116,7 @@ Bu veri statiktir; Firestore tarafından değiştirilmez.
 - Tema tokenları `html[data-theme='light']` ve varsayılan koyu tema üzerinden çalışır.
 - Kayıtlı veya sistem teması, React yüklenmeden önce `index.html` tarafından yüklenen `public/theme.js` ile uygulanır; bu açık/koyu tema parlamasını önler.
 - Responsive kurallar aynı CSS dosyasındaki media query'lerdedir; ana kırılımlar 1000, 900 ve 768 px'tir. Bütün sayfalar `--page-width` (1200 px) genişliğini ve `--gutter` kenar boşluğunu paylaşır.
-- Açık temada proje kapakları `--mat` zeminli bir çerçeveye oturur; kapakların çoğu koyu ekran görüntüsüdür.
+- Açık temada proje kapakları `--mat` zeminli bir çerçeveye oturur; kapakların çoğu koyu ekran görüntüsüdür. Çerçeve, kapağın `scale` ile küçülmesinden oluşur ve tema değişirken animasyonla açılıp kapanır.
 - `prefers-reduced-motion: reduce` etkin olduğunda animasyon, transition ve smooth scroll süreleri etkisizleştirilir.
 - About sayfası normal belge kaydırmasını kullanır; bölüm düğmeleri kullanıcı tercihine göre smooth/instant kaydırır.
 - Statik görseller `public/assets/images/` altında WebP tutulur ve `import.meta.env.BASE_URL` ile referanslanır.

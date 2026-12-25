@@ -1,10 +1,11 @@
-import { useState, useEffect, lazy, Suspense, useRef, useSyncExternalStore } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { useState, useEffect, useLayoutEffect, lazy, Suspense, useRef, useSyncExternalStore } from 'react';
+import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Icon from './components/Icon';
 import { useLanguage } from './context/LanguageContext';
-import { announceRoute, runViewTransition } from './utils/viewTransition';
+import { restoreScroll, savedScroll, saveScroll, takeOverScrollRestoration } from './utils/scrollMemory';
+import { announceRoute, circleFrom, runViewTransition } from './utils/viewTransition';
 
 const About = lazy(() => import('./components/About'));
 const Projects = lazy(() => import('./components/Projects'));
@@ -87,11 +88,38 @@ function scrollToTarget(target) {
     }
 }
 
+/** Must stay before <main>: its cleanup reads the scroll position while the old page is still in place. */
 function ScrollManager() {
-    const { pathname, hash, key } = useLocation();
+    const { pathname, search, hash, key } = useLocation();
+    const navigationType = useNavigationType();
+    const page = pathname + search;
+    const saved = savedScroll(page);
+    const shownPageRef = useRef(null);
+    const restoredKeyRef = useRef(null);
+
+    useEffect(takeOverScrollRestoration, []);
+
+    useLayoutEffect(() => {
+        const isFirstPage = shownPageRef.current === null || shownPageRef.current === page; // StrictMode runs it twice
+        shownPageRef.current = page;
+        let letGo;
+        // The browser places the first page itself. Only the project filters navigate with replace.
+        if (!isFirstPage && navigationType !== 'REPLACE') {
+            const isBackOrForward = navigationType === 'POP';
+            const isOpenedProject = !isBackOrForward && pathname.startsWith('/projects/');
+            const isRestored = saved !== undefined && !isOpenedProject && (isBackOrForward || hash.length < 2);
+            restoredKeyRef.current = isRestored ? key : null;
+            letGo = restoreScroll(isRestored ? saved : 0);
+        }
+        return () => {
+            saveScroll(page);
+            letGo?.();
+        };
+        // Runs once per page; the other values describe the navigation that opened it.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [page]);
 
     useEffect(() => {
-        window.scrollTo(0, 0);
         announceRoute();
         const frame = window.requestAnimationFrame(() => {
             document.getElementById('main-content')?.focus({ preventScroll: true });
@@ -101,7 +129,8 @@ function ScrollManager() {
 
     // `key` changes on every navigation, so following the same hash link again scrolls again.
     useEffect(() => {
-        if (hash.length < 2) return undefined;
+        // Going back to a hash address continues where the page was left, as browsers do.
+        if (hash.length < 2 || restoredKeyRef.current === key) return undefined;
 
         // The target belongs to a lazy page, so wait for it, but not forever.
         let observer;
@@ -140,7 +169,12 @@ function App({ prerenderData }) {
         if (getPreferredTheme() === theme) document.documentElement.setAttribute('data-theme', theme);
     }, [theme]);
 
-    const toggleTheme = () => runViewTransition('theme', () => saveTheme(theme === 'dark' ? 'light' : 'dark'));
+    // The update runs after the press, so it reads the theme then; `theme` may be stale by that time.
+    const toggleTheme = (event) => runViewTransition(
+        'theme',
+        () => saveTheme(getPreferredTheme() === 'dark' ? 'light' : 'dark'),
+        circleFrom(event.currentTarget),
+    );
 
     const [showScrollTop, setShowScrollTop] = useState(false);
     const tickingRef = useRef(false);

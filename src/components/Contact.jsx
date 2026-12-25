@@ -94,7 +94,11 @@ export default function Contact() {
                     >
                         <span className="contact-directory-name">{t(c.nameKey)}</span>
                         <span className="contact-directory-value">{c.value}</span>
-                        <span className="contact-directory-arrow"><Icon name="arrow-right" size={20} /></span>
+                        <span className="contact-directory-arrow">
+                            {/* The second arrow waits left of the box and slides in as the first leaves */}
+                            <Icon name="arrow-right" size={20} />
+                            <Icon name="arrow-right" size={20} />
+                        </span>
                     </a>
                 ))}
             </div>
