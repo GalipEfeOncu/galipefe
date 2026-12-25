@@ -42,6 +42,7 @@ npm run preview
 | Yalnızca `/admin` için Firebase SDK ve yazma işlemleri | `src/config/firebase.js`, `src/services/projectService.js` |
 | Sunucu uçları (CSP raporu, site yenileme) | `api/` |
 | Yönetim ekranı | `src/components/Admin.jsx` |
+| Proje ekran görüntüleri | `src/data/screenshots.js`, `public/assets/screenshots/`, `src/components/ProjectGallery.jsx` |
 | Tasarım sistemi, yazı tipleri | `src/styles/design-system.css`, `src/assets/fonts/` |
 | İkon seti | `src/components/Icon.jsx` |
 | Proje filtreleri (adres çubuğu), karttan detaya geçiş | `src/utils/projectFilters.js`, `src/components/ProjectLink.jsx`, `src/utils/viewTransition.js` |
@@ -66,7 +67,7 @@ npm run preview
 
 Yalnızca yapılacak işle ilgili rehberi okuyun:
 
-- Proje ekleme/düzenleme: `docs/add-project.md`
+- Proje veya ekran görüntüsü ekleme/düzenleme: `docs/add-project.md`
 - Çeviri anahtarı ekleme/düzenleme: `docs/add-translation.md`
 - İletişim, sosyal bağlantı veya yetenek: `docs/add-skill.md`
 - Biyografi, yaş, ilgi alanı veya profil resmi: `docs/update-bio.md`

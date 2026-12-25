@@ -9,7 +9,9 @@ import { projectPath, projectSlug } from '../utils/projectSlug';
 import { publicProjectService } from '../services/publicProjectService';
 import useSEO from '../hooks/useSEO';
 import { projectStatusView } from '../utils/projectStatus';
+import { SCREENSHOTS } from '../data/screenshots';
 import Icon from './Icon';
+import ProjectGallery from './ProjectGallery';
 import ProjectLink from './ProjectLink';
 import StatusBadge from './StatusBadge';
 
@@ -29,13 +31,18 @@ function ProjectImage({ project, onLoadError }) {
     const [failedImage, setFailedImage] = useState(null);
 
     if (project.image && project.image !== failedImage) {
+        const slug = projectSlug(project);
+        const handleError = () => { setFailedImage(project.image); onLoadError(project); };
+        if (Object.hasOwn(SCREENSHOTS, slug)) {
+            return <ProjectGallery key={slug} project={project} slug={slug} screenshots={SCREENSHOTS[slug]} onCoverError={handleError} />;
+        }
         return (
             <img
                 src={project.image}
                 alt={project.title}
                 className="project-detail-image"
                 decoding="async"
-                onError={() => { setFailedImage(project.image); onLoadError(project); }}
+                onError={handleError}
             />
         );
     }

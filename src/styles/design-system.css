@@ -1173,6 +1173,42 @@ html[data-transition="theme"] :is(.showcase-cover, .proj-grid-img-wrap, .proj-fe
 .project-detail-media-column, .project-detail-copy { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .project-detail-image { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--bg-2); }
 .project-detail-image-fallback { display: grid; place-items: center; padding: 24px; color: var(--muted); text-align: center; }
+
+/* Cover and screenshots share one frame: the new image is uncovered while the old one drifts away under it. */
+.project-gallery { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.gallery-stage, .gallery-large-stage { position: relative; overflow: hidden; touch-action: pan-y; }
+.gallery-stage { padding: 0; font: inherit; cursor: zoom-in; }
+.gallery-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--bg-2); user-select: none; }
+.gallery-slide.waiting { visibility: hidden; }
+.gallery-slide.current { z-index: 1; }
+[data-direction] > .gallery-slide { --side: 1; --clip-from: inset(0 0 0 100%); animation: 0.75s cubic-bezier(0.45, 0, 0.1, 1) both; }
+[data-direction="previous"] > .gallery-slide { --side: -1; --clip-from: inset(0 100% 0 0); }
+[data-direction] > .gallery-slide.current { animation-name: galleryIn; }
+[data-direction] > .gallery-slide.leaving { animation-name: galleryOut; }
+@keyframes galleryIn { from { clip-path: var(--clip-from); translate: calc(var(--side) * 14%); scale: 1.06; } to { clip-path: inset(0); } }
+@keyframes galleryOut { to { translate: calc(var(--side) * -14%); scale: 0.96; filter: brightness(0.5); } }
+
+.gallery-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.gallery-arrow { display: grid; flex: none; place-items: center; width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 50%; background: var(--panel); color: var(--text-2); cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease; }
+.gallery-arrow:hover { border-color: var(--accent-line); background: var(--panel-hover); color: var(--accent); }
+.gallery-info { display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 0; }
+.gallery-dots { display: flex; gap: 6px; }
+.gallery-dots > span { position: relative; overflow: hidden; width: 6px; height: 6px; border-radius: 3px; background: var(--dim); opacity: 0.55; transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.gallery-dots > .active { width: 24px; opacity: 1; background: var(--accent); }
+.gallery-dots.rotating > .active { background: var(--accent-line); }
+.gallery-dots.rotating > .active::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--accent); transform-origin: left; animation: galleryDwell 5s linear both; }
+.gallery-dots.paused > .active::after { animation-play-state: paused; }
+@keyframes galleryDwell { from { transform: scaleX(0); } }
+.gallery-caption { color: var(--muted); font-size: 12.5px; line-height: 1.4; text-align: center; }
+
+.gallery-dialog { width: 100%; max-width: none; height: 100%; max-height: none; padding: 20px; border: 0; background: transparent; color: var(--text); }
+.gallery-dialog[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; animation: modalOverlayFade 0.25s ease; }
+.gallery-dialog::backdrop { background: color-mix(in srgb, var(--bg) 94%, transparent); }
+.gallery-large-stage { width: min(100%, 1600px, calc((100dvh - 150px) * 16 / 9)); aspect-ratio: 16 / 9; border: 1px solid var(--border); border-radius: var(--r-md); }
+.gallery-dialog .gallery-bar { width: min(100%, 460px); }
+.gallery-close { position: absolute; top: 16px; right: 16px; z-index: 2; }
+html:has(.gallery-dialog[open]) { overflow: hidden; }
+
 .project-detail-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .project-detail-actions .btn { flex: 1 1 150px; }
 .project-detail-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
@@ -2028,6 +2064,7 @@ footer {
   .home-projects-all,
   .site-footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
   .dock-btn { min-width: 44px; justify-content: center; }
+  .gallery-arrow { width: 44px; height: 44px; }
   .dock-btn,
   .dock-nav-link,
   .projects-filter-btn,
@@ -2046,6 +2083,8 @@ footer {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  /* Without the filling dot the gallery does not rotate by itself. */
+  .gallery-dots > .active::after { animation: none !important; }
 }
 
 /* ============================================================
