@@ -1305,7 +1305,12 @@ main:has(> .typing-test-page) {
   border-top: 1px solid var(--border);
 }
 
+/* --row-on runs the line and the arrow (0 at rest, 1 when active); reversing it plays both backwards. */
 .contact-directory-row {
+  --row-on: 0;
+  --row-value: var(--text-2);
+  --row-arrow: var(--muted);
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 2fr 40px;
   align-items: center;
@@ -1313,13 +1318,30 @@ main:has(> .typing-test-page) {
   border-bottom: 1px solid var(--border);
   color: var(--text);
   text-decoration: none;
-  transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.contact-directory-row:hover {
-  background: var(--accent-soft);
-  transform: translateX(12px);
-  border-bottom-color: var(--accent-line);
+.contact-directory-row:focus-visible {
+  --row-on: 1;
+  --row-value: var(--text);
+  --row-arrow: var(--accent);
+}
+
+@media (hover: hover) {
+  .contact-directory-row:hover {
+    --row-on: 1;
+    --row-value: var(--text);
+    --row-arrow: var(--accent);
+  }
+}
+
+.contact-directory-row::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(var(--row-on));
+  transform-origin: left;
 }
 
 .contact-directory-name {
@@ -1328,33 +1350,34 @@ main:has(> .typing-test-page) {
   font-weight: 600;
 }
 
-
-.contact-directory-row:hover .contact-directory-name {
-  color: var(--accent);
-}
-
 .contact-directory-value {
   font-family: var(--mono);
   font-size: 14px;
-  color: var(--text-2);
-}
-
-
-.contact-directory-row:hover .contact-directory-value {
-  color: var(--text);
+  color: var(--row-value);
 }
 
 .contact-directory-arrow {
-  font-size: 20px;
-  color: var(--muted);
-  transition: color 0.25s, transform 0.25s;
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  color: var(--row-arrow);
   justify-self: end;
 }
 
-.contact-directory-row:hover .contact-directory-arrow {
-  color: var(--accent);
-  transform: translateX(4px);
+.contact-directory-arrow .icon { transform: translateX(calc(var(--row-on) * 100%)); }
+
+.contact-directory-arrow .icon + .icon {
+  position: absolute;
+  transform: translateX(calc((var(--row-on) - 1) * 100%));
 }
+
+.contact-directory-row::after,
+.contact-directory-arrow .icon {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-directory-value,
+.contact-directory-arrow { transition: color 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
 
 /* Wide Modern Form */
 .contact-form-section {
