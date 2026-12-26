@@ -86,8 +86,11 @@ function escapeXml(value) {
 export function buildSitemap(projects, siteUrl) {
     const projectPaths = buildProjectRouteManifest(projects ?? [], '', siteUrl)
         .map(({ path: projectRoute, project }) => ({ path: projectRoute, lastmod: updatedDate(project) }));
+    // The catalogue page changes with its projects. No reliable date exists for the
+    // texts of the other static pages, so they carry none.
+    const catalogueDate = projectPaths.map(({ lastmod }) => lastmod).filter(Boolean).sort().at(-1) ?? null;
     const urls = [
-        ...STATIC_PATHS.map((route) => ({ path: route, lastmod: null })),
+        ...STATIC_PATHS.map((route) => ({ path: route, lastmod: route === '/projects' ? catalogueDate : null })),
         ...projectPaths,
     ];
     const entries = urls.flatMap(({ path: route, lastmod }) => ['en', 'tr'].map((lang) => {

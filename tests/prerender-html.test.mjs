@@ -60,6 +60,20 @@ test('pages without a cover use the default share card declared in index.html', 
     }
 });
 
+test('structured data describes the person in the language of the page', () => {
+    const personOf = (html) => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']
+        .find((entry) => entry['@type'] === 'Person');
+    const person = { description: 'Yazılım geliştirici.', jobTitle: 'Yazılım Geliştirici', university: 'Fırat Üniversitesi' };
+    const turkish = personOf(render({ type: 'home', path: '/tr', lang: 'tr', person }));
+    const base = personOf(template);
+
+    assert.equal(turkish.description, person.description);
+    assert.equal(turkish.jobTitle, person.jobTitle);
+    assert.deepEqual(turkish.affiliation, { '@type': 'CollegeOrUniversity', name: person.university });
+    assert.equal(turkish['@id'], base['@id']);
+    assert.deepEqual(turkish.sameAs, base.sameAs);
+});
+
 test('only home pages preload the profile photo', () => {
     const preload = /<link rel="preload" as="image"/;
     assert.match(render({ type: 'home', path: '/' }), preload);

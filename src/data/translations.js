@@ -5,6 +5,7 @@ export const translations = {
             aboutDesc: "Galip Efe Öncü is a software developer and software engineering student who builds web apps, desktop tools, and AI-powered software.",
             projectsDesc: "Web apps, desktop tools, AI-powered software, and games built by Galip Efe Öncü.",
             contactDesc: "Get in touch with Galip Efe Öncü about a project idea, a job offer, or a question.",
+            university: "Fırat University",
             typingTestDesc: "A private typing-test easter egg in Galip Efe Öncü's portfolio.",
             notFoundTitle: "Page Not Found | Galip Efe Öncü",
             notFoundDesc: "There's no page at this address. Head back to Galip Efe Öncü's homepage."
@@ -212,6 +213,7 @@ export const translations = {
             aboutDesc: "Galip Efe Öncü, yazılım geliştirici ve yazılım mühendisliği öğrencisi. Web uygulamaları, masaüstü programları ve yapay zekâ destekli yazılımlar yapıyor.",
             projectsDesc: "Galip Efe Öncü'nün geliştirdiği web uygulamaları, masaüstü araçları, yapay zekâ destekli yazılımlar ve oyunlar.",
             contactDesc: "Proje fikri, iş teklifi veya soruların için Galip Efe Öncü ile iletişime geç.",
+            university: "Fırat Üniversitesi",
             typingTestDesc: "Galip Efe Öncü portfolyosundaki gizli yazma testi easter egg'i.",
             notFoundTitle: "Sayfa Bulunamadı | Galip Efe Öncü",
             notFoundDesc: "Böyle bir sayfa yok. Galip Efe Öncü'nün ana sayfasına dönebilirsin."

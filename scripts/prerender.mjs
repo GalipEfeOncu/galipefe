@@ -176,13 +176,14 @@ async function main() {
         const pages = [];
         for (const lang of ['en', 'tr']) {
             const copy = translations[lang];
+            const person = { description: copy.seo.aboutDesc, jobTitle: copy.hero.role, university: copy.seo.university };
             const staticRoutes = [
                 { type: 'home', path: '/', file: lang === 'tr' ? path.join(DIST, 'tr.html') : path.join(DIST, 'index.html'), title: copy.seo.aboutTitle, description: copy.seo.aboutDesc },
                 { type: 'projects', path: '/projects', file: path.join(DIST, ...(lang === 'tr' ? ['tr'] : []), 'projects.html'), title: `${copy.projects.title} | Galip Efe Öncü`, description: copy.seo.projectsDesc, projects },
                 { type: 'contact', path: '/contact', file: path.join(DIST, ...(lang === 'tr' ? ['tr'] : []), 'contact.html'), title: `${copy.contact.title} | Galip Efe Öncü`, description: copy.seo.contactDesc },
             ];
             pages.push(...staticRoutes.map((page) => ({
-                ...page, lang, path: localizedPath(page.path, lang), canonical: `${SITE_URL}${localizedPath(page.path, lang)}`,
+                ...page, lang, person, path: localizedPath(page.path, lang), canonical: `${SITE_URL}${localizedPath(page.path, lang)}`,
             })));
 
             if (projects !== null) {
@@ -191,7 +192,7 @@ async function main() {
                     const content = getProjectContent(project, lang);
                     const description = truncateDescription([content.subtitle, content.description].filter(Boolean).join(' '));
                     pages.push({
-                        ...route, lang, type: 'project', title: `${project.title} | Galip Efe Öncü`, description,
+                        ...route, lang, person, type: 'project', title: `${project.title} | Galip Efe Öncü`, description,
                         image: await projectShareImage(project, DIST),
                     });
                 }

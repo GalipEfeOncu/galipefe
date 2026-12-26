@@ -105,13 +105,24 @@ function makeWebPageEntity(page, websiteId, personId) {
     return [webpage];
 }
 
+/** Describes the person in the page's own language; the English defaults live in index.html. */
+function localizePerson(person, copy) {
+    if (!copy) return person;
+    return {
+        ...person,
+        description: copy.description,
+        jobTitle: copy.jobTitle,
+        affiliation: { ...person.affiliation, name: copy.university },
+    };
+}
+
 function updateStructuredData(html, page, baseGraph) {
     const match = html.match(/<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/i);
     if (!match) throw new Error('Could not find JSON-LD in index.html.');
     if (page.type === 'not-found') return html.replace(match[0], '');
 
     const website = baseGraph['@graph'].find((entry) => entry['@type'] === 'WebSite');
-    const person = baseGraph['@graph'].find((entry) => entry['@type'] === 'Person');
+    const person = localizePerson(baseGraph['@graph'].find((entry) => entry['@type'] === 'Person'), page.person);
     const websiteId = website['@id'];
     const personId = person['@id'];
     const graph = page.type === 'home'

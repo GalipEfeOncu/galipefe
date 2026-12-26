@@ -74,6 +74,19 @@ test('sitemap contains only public route paths and escapes project timestamps', 
     assert.doesNotMatch(sitemap, /draft-project|archived-project/);
 });
 
+test('the catalogue page takes the date of its newest project and other static pages have none', () => {
+    const catalog = ['2026-09-24', '2026-12-01', null].map((day, index) => ({
+        docId: `project-${index}`, published: true, archived: false, updatedAt: day && new Date(`${day}T10:00:00.000Z`),
+    }));
+    const lastmodOf = (sitemap, route) => sitemap.split('\n')
+        .find((line) => line.includes(`<loc>${siteUrl}${route}</loc>`)).match(/<lastmod>(.*?)<\/lastmod>/)?.[1];
+    const sitemap = buildSitemap(catalog, siteUrl);
+
+    for (const route of ['/projects', '/tr/projects']) assert.equal(lastmodOf(sitemap, route), '2026-12-01');
+    for (const route of ['/', '/tr', '/contact', '/projects/project-2']) assert.equal(lastmodOf(sitemap, route), undefined);
+    assert.equal(lastmodOf(buildSitemap(null, siteUrl), '/projects'), undefined);
+});
+
 test('static list and detail pages hydrate from the same fixture catalog', () => {
     const publicCatalog = filterPublicProjects(projects);
     const listData = buildPageData({ type: 'projects' }, { lang: 'en' }, publicCatalog);
