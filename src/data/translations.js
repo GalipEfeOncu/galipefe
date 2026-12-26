@@ -2,12 +2,12 @@ export const translations = {
     en: {
         seo: {
             aboutTitle: "Galip Efe Öncü | Software Developer",
-            aboutDesc: "Galip Efe Öncü is a software developer who uses AI tools to turn ideas into working web apps, desktop tools, and AI-powered software.",
+            aboutDesc: "Galip Efe Öncü is a software developer and software engineering student who builds web apps, desktop tools, and AI-powered software.",
             projectsDesc: "Web apps, desktop tools, AI-powered software, and games built by Galip Efe Öncü.",
             contactDesc: "Get in touch with Galip Efe Öncü about a project idea, a job offer, or a question.",
             typingTestDesc: "A private typing-test easter egg in Galip Efe Öncü's portfolio.",
             notFoundTitle: "Page Not Found | Galip Efe Öncü",
-            notFoundDesc: "The requested page could not be found. Return to Galip Efe Öncü's portfolio homepage."
+            notFoundDesc: "There's no page at this address. Head back to Galip Efe Öncü's homepage."
         },
         admin: {
             staticDeploymentNotice: "Firestore is updated immediately. Static project pages and the sitemap show the latest content after the next Vercel deployment.",
@@ -44,7 +44,7 @@ export const translations = {
         hero: {
             welcome: "Hi there, I'm",
             role: "Software Developer",
-            desc: "I use AI tools to turn ideas into working products. I build web apps, desktop tools, and AI-powered software.",
+            desc: "I build web apps, desktop tools, and AI-powered software. I also use AI tools to build them.",
             interests: {
                 gaming: "Gaming",
                 walking: "Walking",
@@ -55,13 +55,13 @@ export const translations = {
         home: {
             showcase: "Featured project",
             tryLive: "Try it live",
-            selectedProjects: "Selected projects",
+            selectedProjects: "Some of my projects",
             allProjects: "All projects"
         },
         about: {
             title: "About Me",
-            bio1: "I'm <strong>{age}</strong> and based in <strong>Konya</strong>, Turkey, with a software engineering background from <strong>Fırat University</strong>. I have built web apps, desktop tools, and games in areas ranging from shared household expenses to requirements analysis.",
-            bio2: "I use AI tools when I code. I decide what gets built, where its limits are, and when it is good enough. That lets me turn an idea into something people can try in a short time.",
+            bio1: "I'm <strong>{age}</strong> and I live in <strong>Konya</strong>, Turkey. I'm in my third year of software engineering at <strong>Fırat University</strong>. So far I've built an app that helps housemates split expenses, a tool that pulls software requirements out of Turkish text, and a few games.",
+            bio2: "I use AI tools when I code, but I decide what gets built and when it's done. That way I can get an idea to a point where people can try it pretty quickly.",
             facts: {
                 locationVal: "Konya, Turkey",
                 universityVal: "Fırat University - Software Eng.",
@@ -115,10 +115,10 @@ export const translations = {
             loadErrorTitle: "Projects are temporarily unavailable",
             loadErrorDesc: "Please try again, or come back shortly.",
             retry: "Try again",
-            staleNotice: "Showing the last saved catalogue while the latest version is unavailable."
+            staleNotice: "Couldn't load the latest version of the projects, so you're seeing the previous one."
         },
         modal: {
-            keyTakeaways: "KEY TAKEAWAYS",
+            keyTakeaways: "WHAT I LEARNED",
             repo: "Repo",
             liveDemo: "Live Demo",
             close: "close",
@@ -134,7 +134,7 @@ export const translations = {
             next: "Next project",
             loading: "Loading project…",
             notFoundTitle: "Project not found",
-            notFoundDescription: "This project is not currently available in the public portfolio."
+            notFoundDescription: "This project isn't on the site right now."
         },
         gallery: {
             label: "Screenshots",
@@ -143,8 +143,8 @@ export const translations = {
             enlarge: "Enlarge image: {title}"
         },
         notFound: {
-            title: "That page isn't here.",
-            description: "The address may be incorrect or the page may have moved.",
+            title: "There's no page here.",
+            description: "The link might be wrong, or the page may have moved.",
             backHome: "Back to homepage"
         },
         typingGame: {
@@ -171,7 +171,7 @@ export const translations = {
             }
         },
         contact: {
-            title: "Let's Connect",
+            title: "Contact",
             subtitle: "Have an idea, a job offer, or a question? Write to me.",
             elsewhere: "Find Me Elsewhere",
             heading: "Say hi.",
@@ -183,8 +183,8 @@ export const translations = {
             formMessagePlaceholder: "What would you like to talk about?",
             formSubmit: "Send message",
             formSubmitting: "Sending...",
-            formSuccess: "Thanks! Your message has been sent successfully.",
-            formError: "Oops! There was a problem submitting your message. Please try mail directly.",
+            formSuccess: "Thanks, I got your message.",
+            formError: "Your message didn't go through. Try again in a bit, or email me.",
             formTitle: "Send me a message",
             availabilityStatus: "open to work",
             availabilityTypes: "full-time · freelance · side projects",
@@ -209,12 +209,12 @@ export const translations = {
     tr: {
         seo: {
             aboutTitle: "Galip Efe Öncü | Yazılım Geliştirici",
-            aboutDesc: "Yazılım geliştirici Galip Efe Öncü, yapay zekâ araçlarını kullanarak fikirleri çalışan web uygulamalarına, masaüstü araçlarına ve yazılımlara dönüştürüyor.",
+            aboutDesc: "Galip Efe Öncü, yazılım geliştirici ve yazılım mühendisliği öğrencisi. Web uygulamaları, masaüstü programları ve yapay zekâ destekli yazılımlar yapıyor.",
             projectsDesc: "Galip Efe Öncü'nün geliştirdiği web uygulamaları, masaüstü araçları, yapay zekâ destekli yazılımlar ve oyunlar.",
             contactDesc: "Proje fikri, iş teklifi veya soruların için Galip Efe Öncü ile iletişime geç.",
             typingTestDesc: "Galip Efe Öncü portfolyosundaki gizli yazma testi easter egg'i.",
             notFoundTitle: "Sayfa Bulunamadı | Galip Efe Öncü",
-            notFoundDesc: "Aradığınız sayfa bulunamadı. Galip Efe Öncü'nün portfolyo ana sayfasına dönebilirsiniz."
+            notFoundDesc: "Böyle bir sayfa yok. Galip Efe Öncü'nün ana sayfasına dönebilirsin."
         },
         admin: {
             staticDeploymentNotice: "Firestore değişiklikleri anında kaydeder. Statik proje sayfaları ve site haritası en son Vercel dağıtımını gösterir.",
@@ -251,7 +251,7 @@ export const translations = {
         hero: {
             welcome: "Merhaba, ben",
             role: "Yazılım Geliştirici",
-            desc: "Yapay zekâ araçlarını kullanarak fikirleri çalışan ürünlere dönüştürüyorum. Web uygulamaları, masaüstü araçları ve yapay zekâ destekli yazılımlar geliştiriyorum.",
+            desc: "Web uygulamaları, masaüstü programları ve yapay zekâ destekli yazılımlar yapıyorum. Bunları yaparken yapay zekâ araçları da kullanıyorum.",
             interests: {
                 gaming: "Oyun",
                 walking: "Yürüyüş",
@@ -261,14 +261,14 @@ export const translations = {
         },
         home: {
             showcase: "Öne çıkan proje",
-            tryLive: "Canlı dene",
-            selectedProjects: "Seçtiğim projeler",
+            tryLive: "Hemen dene",
+            selectedProjects: "Bazı projelerim",
             allProjects: "Tüm projeler"
         },
         about: {
             title: "Hakkımda",
-            bio1: "<strong>{age}</strong> yaşındayım ve <strong>Konya</strong>'dayım. Yazılım mühendisliği altyapım <strong>Fırat Üniversitesi</strong>'nden geliyor. Ortak ev harcamalarından gereksinim analizine kadar farklı alanlarda web uygulamaları, masaüstü araçları ve oyunlar geliştirdim.",
-            bio2: "Kod yazarken yapay zekâ araçlarından yararlanıyorum. Neyin yapılacağına, sınırlarına ve ne zaman yeterince iyi olduğuna ben karar veriyorum. Böylece bir fikri kısa sürede denenebilir bir ürüne dönüştürebiliyorum.",
+            bio1: "<strong>{age}</strong> yaşındayım, <strong>Konya</strong>'da yaşıyorum. <strong>Fırat Üniversitesi</strong>'nde yazılım mühendisliği 3. sınıf öğrencisiyim. Şimdiye kadar ev arkadaşlarının ortak harcamalarını takip eden bir uygulama, Türkçe metinlerden yazılım gereksinimi çıkaran bir araç ve birkaç oyun yaptım.",
+            bio2: "Kod yazarken yapay zekâ araçları kullanıyorum ama ne yapılacağına ve işin ne zaman bittiğine ben karar veriyorum. Böylece aklımdaki bir fikri kısa sürede denenebilir hale getirebiliyorum.",
             facts: {
                 locationVal: "Konya, Türkiye",
                 universityVal: "Fırat Üniversitesi · Yazılım Müh.",
@@ -322,7 +322,7 @@ export const translations = {
             loadErrorTitle: "Projeler geçici olarak görüntülenemiyor",
             loadErrorDesc: "Lütfen yeniden dene veya biraz sonra tekrar gel.",
             retry: "Yeniden dene",
-            staleNotice: "Güncel katalog alınamadığı için son kaydedilen sürüm gösteriliyor."
+            staleNotice: "Projelerin son hali yüklenemedi, önceki halini görüyorsun."
         },
         modal: {
             keyTakeaways: "BU PROJEDE ÖĞRENDİKLERİM",
@@ -331,7 +331,7 @@ export const translations = {
             close: "Kapat",
             statusLabel: "durum",
             role: "PROJEDEKİ ROLÜM",
-            outcome: "ORTAYA ÇIKAN SONUÇ",
+            outcome: "SONUÇ",
             imageFallback: "{title} proje görseli yakında"
         },
         projectDetail: {
@@ -341,7 +341,7 @@ export const translations = {
             next: "Sonraki proje",
             loading: "Proje yükleniyor…",
             notFoundTitle: "Proje bulunamadı",
-            notFoundDescription: "Bu proje şu anda herkese açık portfolyoda bulunmuyor."
+            notFoundDescription: "Bu proje şu an sitede yok."
         },
         gallery: {
             label: "Ekran görüntüleri",
@@ -350,8 +350,8 @@ export const translations = {
             enlarge: "Görseli büyüt: {title}"
         },
         notFound: {
-            title: "Bu sayfa burada değil.",
-            description: "Adres hatalı olabilir veya sayfa başka bir yere taşınmış olabilir.",
+            title: "Böyle bir sayfa yok.",
+            description: "Adres yanlış olabilir ya da sayfa başka bir yere taşınmıştır.",
             backHome: "Ana sayfaya dön"
         },
         typingGame: {
@@ -392,8 +392,8 @@ export const translations = {
             formSuccess: "Teşekkürler, mesajın bana ulaştı.",
             formError: "Mesaj gönderilemedi. Biraz sonra tekrar deneyebilir veya doğrudan e-posta gönderebilirsin.",
             formTitle: "Bana mesaj gönder",
-            availabilityStatus: "iş fırsatlarına açık",
-            availabilityTypes: "tam zamanlı · serbest işler · yan projeler",
+            availabilityStatus: "yeni işlere açığım",
+            availabilityTypes: "tam zamanlı · freelance · yan projeler",
             responseLabel: "geri dönüş",
             responseVal: "genellikle 24 saat içinde",
             timezoneVal: "GMT+3 · İstanbul",
