@@ -6,6 +6,11 @@ function stringList(value) {
         .filter(Boolean);
 }
 
+/** The position after the last project. Deleted projects leave gaps, so the count is not enough. */
+export function nextProjectOrder(projects) {
+    return Math.max(-1, ...projects.map((project) => project.order ?? -1)) + 1;
+}
+
 export function normalizeProjectArrays(project) {
     const data = project && typeof project === 'object' && !Array.isArray(project) ? project : {};
     return {

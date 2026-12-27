@@ -2735,6 +2735,8 @@ footer {
 .admin-publish-state, .admin-unsaved { color: var(--muted); font: 10px var(--mono); }
 .admin-publish-state.live { color: var(--good); }
 .admin-unsaved::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 6px; border-radius: 50%; background: var(--warn); vertical-align: 1px; }
+.admin-stale-draft { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 22px; border-bottom: 1px solid var(--border); background: var(--accent-soft); color: var(--text-2); font-size: 13px; }
+.admin-stale-draft p { flex: 1 1 260px; margin: 0; }
 .admin-tabs { display: flex; gap: 3px; padding: 0 18px; overflow-x: auto; border-bottom: 1px solid var(--border); }
 .admin-tabs button { position: relative; flex: 0 0 auto; padding: 13px 10px 12px; border: 0; background: transparent; color: var(--muted); font-size: 12px; }
 .admin-tabs button::after { content: ""; position: absolute; right: 10px; bottom: -1px; left: 10px; height: 2px; background: transparent; }
