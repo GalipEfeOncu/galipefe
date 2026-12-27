@@ -18,6 +18,7 @@ Bu klasör, kaynak kodu tekrar taramadan sık yapılan değişiklikleri güvenli
 | Biyografi, yaş, facts, ilgi alanı veya profil resmi düzenlemek | [`update-bio.md`](./update-bio.md) |
 | Firebase bağlantısı ve `/admin` akışı | [`firebase-admin.md`](./firebase-admin.md) |
 | Rotalar, state, veri önceliği, CSS, SEO ve deployment | [`ARCHITECTURE.md`](./ARCHITECTURE.md) |
+| Sonraya bırakılan fikirler ve düzeltmeler | [`todo.md`](./todo.md) |
 
 ## Kaynak doğruluğu
 
@@ -36,4 +37,4 @@ Bu klasör, kaynak kodu tekrar taramadan sık yapılan değişiklikleri güvenli
 | Profil veri şeması | `docs/add-skill.md` veya `docs/update-bio.md` |
 | Firebase env değişkeni ya da admin davranışı | `docs/firebase-admin.md`, `docs/ARCHITECTURE.md` |
 
-Dokümanı kısa, doğrulanabilir ve göreve dönük tutun. Kaynak kodun uzun kopyalarını veya geçici yapılacaklar listelerini buraya taşımayın.
+Dokümanı kısa, doğrulanabilir ve göreve dönük tutun. Kaynak kodun uzun kopyalarını buraya taşımayın. Yapılacakları rehberlerin içine değil, yalnızca [`todo.md`](./todo.md) dosyasına yazın.

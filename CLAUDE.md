@@ -61,6 +61,7 @@ npm run preview
 - `BrowserRouter` ve Vite `base: '/'` birlikteliğini koruyun; public route HTML'i, admin/typing-test shell'leri, clean URL'ler ve gerçek 404 davranışı `vercel.json` ile `scripts/prerender.mjs` arasında tutarlı olmalıdır. Bilinmeyen rotalara SPA catch-all rewrite eklemeyin.
 - CSP zorunludur: satır içi script eklemeyin; yeni bir dış kaynak gerekiyorsa `vercel.json` politikasını ve `tests/security-config.test.mjs` testini birlikte güncelleyin.
 - Yeni bağımlılık ancak mevcut araçlarla makul biçimde çözülemeyen bir ihtiyaç varsa eklenebilir; eklenirse lockfile da güncellenmelidir.
+- Yeni doküman dosyalarını İngilizce adlandırın (`add-project.md` gibi).
 - Dokümanlarda ortam değişkenlerinden yalnızca `VITE_` önekli istemci değişkenlerinin adlarını yazın.
 
 ## Göreve göre okuma
@@ -73,6 +74,16 @@ Yalnızca yapılacak işle ilgili rehberi okuyun:
 - Biyografi, yaş, ilgi alanı veya profil resmi: `docs/update-bio.md`
 - Firebase ve `/admin`: `docs/firebase-admin.md`
 - Yeni rota, veri akışı, SEO veya stil mimarisi: `docs/ARCHITECTURE.md`
+
+## Yapılacaklar listesi
+
+Fikirler ve düzeltilmesi gerekenler [`docs/todo.md`](docs/todo.md) dosyasında tutulur.
+
+- Kullanıcı bir işi sonraya bıraktığında ("planlara ekle", "şimdi yapma") maddeyi oraya yazın, işe başlamayın. Kendi fark ettiğiniz sorunu önce kullanıcıya söyleyin, isterse ekleyin.
+- Fikirleri "Fikirler", hataları "Düzeltilecekler" başlığına yazın: kısa ad, eklendiği tarih, ne istendiği ve nedeni.
+- Listedeki bir işe kullanıcı istemeden başlamayın.
+- İş bitince maddeyi işi tamamlayan commit'te silin; "yapıldı" diye işaretleyip bırakmayın, geçmişi git tutar.
+- Repo herkese açık olduğu için gizli bilgi veya henüz kapatılmamış güvenlik açığı ayrıntısı yazmayın.
 
 ## Tamamlanma ölçütü
 
