@@ -5,7 +5,7 @@ export const SCREENSHOTS = {
     tzqxffwgmq7zly31rzwc: [
         { en: 'Shared balance and recent activity', tr: 'Ortak bakiye ve son hareketler' },
         { en: 'Who pays whom at the end of a period', tr: 'Dönem sonunda kimin kime ödeyeceği' },
-        { en: 'Who cleaned what, and when', tr: 'Neyi kim, ne zaman temizledi' },
+        { en: 'Whose turn it is to clean, and who cleaned what', tr: 'Temizlik sırası kimde, neyi kim temizledi' },
         { en: 'Hesaplaş in short', tr: 'Kısaca Hesaplaş' },
     ],
     2: [
