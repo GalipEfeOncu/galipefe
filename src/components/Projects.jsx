@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef, useSyncExternalStore } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { getProjectContent } from '../utils/projectContent';
@@ -7,13 +7,12 @@ import { CATEGORY_KEYS, DEFAULT_FILTERS, filterByCategory, readFilters, selectPr
 import { applyProjectImages } from '../utils/projectImages';
 import { projectPath } from '../utils/projectSlug';
 import { publicProjectService } from '../services/publicProjectService';
+import useIsHydrated from '../hooks/useIsHydrated';
 import useSEO from '../hooks/useSEO';
 import { PROJECT_STATUSES, projectStatusView } from '../utils/projectStatus';
 import Icon from './Icon';
 import ProjectLink from './ProjectLink';
 import StatusBadge from './StatusBadge';
-
-const subscribeToNothing = () => () => {};
 
 function ProjectImage({ project, className, loading = 'lazy', onLoadError }) {
     const [failedImage, setFailedImage] = useState(null);
@@ -41,7 +40,7 @@ export default function Projects({ initialProjects }) {
     const navigate = useNavigate();
     const { search } = useLocation();
     // The static HTML knows no query string, so the filters apply only after hydration.
-    const isHydrated = useSyncExternalStore(subscribeToNothing, () => true, () => false);
+    const isHydrated = useIsHydrated();
     const filters = isHydrated ? readFilters(search) : DEFAULT_FILTERS;
     const setFilter = (change) => {
         // The address is already current when a second click arrives before the re-render.

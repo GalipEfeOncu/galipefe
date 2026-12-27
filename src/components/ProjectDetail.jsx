@@ -30,15 +30,19 @@ function ProjectImage({ project, onLoadError }) {
     const { t } = useLanguage();
     const [failedImage, setFailedImage] = useState(null);
 
-    if (project.image && project.image !== failedImage) {
-        const slug = projectSlug(project);
-        const handleError = () => { setFailedImage(project.image); onLoadError(project); };
-        if (Object.hasOwn(SCREENSHOTS, slug)) {
-            return <ProjectGallery key={slug} project={project} slug={slug} screenshots={SCREENSHOTS[slug]} onCoverError={handleError} />;
-        }
+    const slug = projectSlug(project);
+    const cover = project.image && project.image !== failedImage ? project.image : null;
+    const handleError = () => { setFailedImage(project.image); onLoadError(project); };
+
+    if (Object.hasOwn(SCREENSHOTS, slug)) {
+        // A cover that arrives or fails later changes the slides, so the gallery starts over.
+        return <ProjectGallery key={`${slug}-${Boolean(cover)}`} title={project.title} cover={cover} slug={slug} screenshots={SCREENSHOTS[slug]} onCoverError={handleError} />;
+    }
+
+    if (cover) {
         return (
             <img
-                src={project.image}
+                src={cover}
                 alt={project.title}
                 className="project-detail-image"
                 decoding="async"

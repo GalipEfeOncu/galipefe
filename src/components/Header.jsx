@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import useIsHydrated from '../hooks/useIsHydrated';
 import { localizedPath } from '../utils/localePath';
 import Icon from './Icon';
 
@@ -9,6 +10,9 @@ export default function Header({ theme, toggleTheme }) {
     const { lang, t } = useLanguage();
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const headerRef = useRef(null);
+    // React keeps the static href while hydrating, so the query and hash have to arrive in a later render.
+    const isHydrated = useIsHydrated();
+    const addressSuffix = isHydrated ? `${location.search}${location.hash}` : '';
 
     const navItems = [
         { to: '/', label: t('nav.about') },
@@ -18,7 +22,7 @@ export default function Header({ theme, toggleTheme }) {
 
     const prefetchRoute = (to) => {
         const imports = { '/': () => import('./About'), '/projects': () => import('./Projects'), '/contact': () => import('./Contact') };
-        imports[to]?.();
+        imports[to]?.().catch(() => {}); // The page itself reports a failed download.
     };
 
     useEffect(() => {
@@ -78,7 +82,7 @@ export default function Header({ theme, toggleTheme }) {
                     <div className="dock-group-right">
                         {/* Language Switch Button */}
                         <a
-                            href={`${localizedPath(location.pathname, lang === 'en' ? 'tr' : 'en')}${location.search}${location.hash}`}
+                            href={`${localizedPath(location.pathname, lang === 'en' ? 'tr' : 'en')}${addressSuffix}`}
                             className="dock-btn dock-language-toggle"
                             aria-label={lang === 'en' ? t('header.switchToTurkish') : t('header.switchToEnglish')}
                         >

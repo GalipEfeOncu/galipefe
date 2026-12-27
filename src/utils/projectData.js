@@ -12,7 +12,8 @@ export function normalizeProjectArrays(project) {
         ...data,
         tags: [...new Set(stringList(data.tags))],
         learnings: stringList(data.learnings),
-        learningsTr: stringList(data.learningsTr),
-        learningsEn: stringList(data.learningsEn),
+        // A missing list stays missing: it may fall back to the shared list, a cleared one may not.
+        ...('learningsTr' in data ? { learningsTr: stringList(data.learningsTr) } : {}),
+        ...('learningsEn' in data ? { learningsEn: stringList(data.learningsEn) } : {}),
     };
 }

@@ -22,7 +22,10 @@ export const translations = {
         app: {
             scrollToTop: "Scroll to top",
             skipToContent: "Skip to main content",
-            loadingPage: "Loading page..."
+            loadingPage: "Loading page...",
+            pageErrorTitle: "This page couldn't be loaded",
+            pageErrorDesc: "The site may have just been updated, or your connection dropped. Reloading usually fixes it.",
+            pageErrorReload: "Reload page"
         },
         header: {
             switchToTurkish: "Switch language to Turkish",
@@ -230,7 +233,10 @@ export const translations = {
         app: {
             scrollToTop: "Sayfanın başına dön",
             skipToContent: "Ana içeriğe geç",
-            loadingPage: "Sayfa yükleniyor..."
+            loadingPage: "Sayfa yükleniyor...",
+            pageErrorTitle: "Bu sayfa yüklenemedi",
+            pageErrorDesc: "Site az önce güncellenmiş ya da bağlantın kopmuş olabilir. Sayfayı yenilemek genelde yeterli olur.",
+            pageErrorReload: "Sayfayı yenile"
         },
         header: {
             switchToTurkish: "Dili Türkçe yap",

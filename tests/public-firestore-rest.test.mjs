@@ -33,7 +33,8 @@ test('project documents keep known fields, normalize lists and expose the docume
     assert.equal(project.id, 7);
     assert.equal(project.published, true);
     assert.deepEqual(project.tags, ['Web']);
-    assert.deepEqual(project.learningsTr, []);
+    assert.deepEqual(project.learnings, []);
+    assert.equal('learningsTr' in project, false);
     assert.equal('internalNote' in project, false);
     assert.equal('image' in project, false);
 });

@@ -38,7 +38,7 @@ function Slides({ slides, view, onCoverError }) {
                 decoding="async"
                 fetchPriority={index === 0 ? undefined : 'low'}
                 draggable="false"
-                onError={index === 0 ? onCoverError : undefined}
+                onError={slide.isCover ? onCoverError : undefined}
             />
         );
     });
@@ -57,7 +57,7 @@ function Bar({ slides, view, onStep, rotation = '', onRotate }) {
                     {slides.map((slide, index) => <span key={index} className={index === view.index ? 'active' : undefined} />)}
                 </span>
                 <span className="gallery-caption" aria-live={rotation ? 'off' : 'polite'}>
-                    {view.index === 0 ? t('gallery.label') : slides[view.index].alt} · {view.index + 1}/{slides.length}
+                    {slides[view.index].isCover ? t('gallery.label') : slides[view.index].alt} · {view.index + 1}/{slides.length}
                 </span>
             </div>
             <button type="button" className="gallery-arrow" onClick={() => onStep(1)} aria-label={t('gallery.next')}>
@@ -98,15 +98,15 @@ function LargeView({ slides, view, onStep, onClose }) {
     );
 }
 
-/** The cover with the project's screenshots behind it. Shows each one once by itself, until the visitor takes over. */
-export default function ProjectGallery({ project, slug, screenshots, onCoverError }) {
+/** The cover, if there is one, with the project's screenshots behind it. Shows each one once by itself, until the visitor takes over. */
+export default function ProjectGallery({ title, cover, slug, screenshots, onCoverError }) {
     const { lang, t } = useLanguage();
     const [view, setView] = useState({ index: 0, previous: null, direction: undefined });
     const [isRotating, setIsRotating] = useState(true);
     const [isPaused, setIsPaused] = useState(false);
     const [isLarge, setIsLarge] = useState(false);
     const slides = [
-        { src: project.image, alt: project.title },
+        ...(cover ? [{ src: cover, alt: title, isCover: true }] : []),
         ...screenshots.map((text, index) => ({ src: `${import.meta.env.BASE_URL}${screenshotPath(slug, index)}`, alt: text[lang] })),
     ];
 

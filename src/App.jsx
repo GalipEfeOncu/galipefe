@@ -1,19 +1,21 @@
-import { useState, useEffect, useLayoutEffect, lazy, Suspense, useRef, useSyncExternalStore } from 'react';
+import { useState, useEffect, useLayoutEffect, Suspense, useRef, useSyncExternalStore } from 'react';
 import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Icon from './components/Icon';
+import PageErrorBoundary from './components/PageErrorBoundary';
 import { useLanguage } from './context/LanguageContext';
+import { lazyPage } from './utils/lazyPage';
 import { restoreScroll, savedScroll, saveScroll, takeOverScrollRestoration } from './utils/scrollMemory';
 import { announceRoute, circleFrom, runViewTransition } from './utils/viewTransition';
 
-const About = lazy(() => import('./components/About'));
-const Projects = lazy(() => import('./components/Projects'));
-const Contact = lazy(() => import('./components/Contact'));
-const TypingTest = lazy(() => import('./components/TypingTest'));
-const Admin = lazy(() => import('./components/Admin'));
-const NotFound = lazy(() => import('./components/NotFound'));
-const ProjectDetail = lazy(() => import('./components/ProjectDetail'));
+const About = lazyPage(() => import('./components/About'));
+const Projects = lazyPage(() => import('./components/Projects'));
+const Contact = lazyPage(() => import('./components/Contact'));
+const TypingTest = lazyPage(() => import('./components/TypingTest'));
+const Admin = lazyPage(() => import('./components/Admin'));
+const NotFound = lazyPage(() => import('./components/NotFound'));
+const ProjectDetail = lazyPage(() => import('./components/ProjectDetail'));
 
 let themeWithoutStorage = null;
 
@@ -213,17 +215,19 @@ function App({ prerenderData }) {
             >{t('app.skipToContent')}</a>
             <Header theme={theme} toggleTheme={toggleTheme} />
             <main id="main-content" tabIndex="-1">
-                <Suspense fallback={<PageLoader />}>
-                    <Routes>
-                        <Route path="/" element={<About initialAge={prerenderData?.age} initialProjects={prerenderData?.homeProjects} />} />
-                        <Route path="/projects" element={<Projects initialProjects={prerenderData?.projects} />} />
-                        <Route path="/projects/:slug" element={<ProjectDetail initialProject={prerenderData?.project} initialNeighbors={prerenderData?.neighbors} />} />
-                        <Route path="/contact" element={<Contact />} />
-                        <Route path="/typing-test" element={<TypingTest />} />
-                        <Route path="/admin" element={<Admin />} />
-                        <Route path="*" element={<NotFound />} />
-                    </Routes>
-                </Suspense>
+                <PageErrorBoundary>
+                    <Suspense fallback={<PageLoader />}>
+                        <Routes>
+                            <Route path="/" element={<About initialAge={prerenderData?.age} initialProjects={prerenderData?.homeProjects} />} />
+                            <Route path="/projects" element={<Projects initialProjects={prerenderData?.projects} />} />
+                            <Route path="/projects/:slug" element={<ProjectDetail initialProject={prerenderData?.project} initialNeighbors={prerenderData?.neighbors} />} />
+                            <Route path="/contact" element={<Contact />} />
+                            <Route path="/typing-test" element={<TypingTest />} />
+                            <Route path="/admin" element={<Admin />} />
+                            <Route path="*" element={<NotFound />} />
+                        </Routes>
+                    </Suspense>
+                </PageErrorBoundary>
             </main>
             <Footer year={prerenderData?.year} />
             <button
